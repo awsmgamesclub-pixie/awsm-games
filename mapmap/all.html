@@ -2,30 +2,76 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All mapmaps</title>
 <style>
-:root{--bg:#f6f1e7;--fg:#1d1a16;--mut:#6d665c;--card:#fffaf0;--line:#e2d8c6;--acc:#c2410c}
+:root{--bg:#f6f1e7;--fg:#1d1a16;--mut:#6d665c;--card:#fffaf0;--line:#e2d8c6;--acc:#c2410c;--del:#dc2626;--star:#eab308}
 @media (prefers-color-scheme:dark){:root{--bg:#17140f;--fg:#f1eadc;--mut:#a59c8c;--card:#221e17;--line:#3a3328;--acc:#fb923c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif;overflow-x:hidden}
+main{max-width:760px;margin:0 auto;padding:24px 16px 90px}
 h1{margin:0 0 4px;font-size:28px}p.sub{margin:0 0 20px;color:var(--mut)}
 h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 0 8px}
-a.m{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;color:inherit;text-decoration:none}
-a.m:hover{border-color:var(--acc)}
+.row{position:relative;margin:8px 0;border-radius:12px;overflow:hidden}
+.row.sw{background:var(--del)}
+.row:not(.sw)::after{display:none}
+.row::after{content:"Delete";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#fff;font-weight:700}
+.card{position:relative;z-index:1;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px 12px 14px;touch-action:pan-y;transition:transform .2s}
+.card.drag{transition:none}
+a.m{flex:1;min-width:0;color:inherit;text-decoration:none}
 .t{font-weight:600}.s{color:var(--mut);font-size:14px}
-.src{float:right;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.src{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-top:4px}
+.star{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mut);line-height:1}
+.star.on{color:var(--star)}
+#hidden{margin-top:30px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:99px;display:none;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+#toast button{background:none;border:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.restore{float:right;background:none;border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
 </style></head><body><main>
-<h1>All mapmaps</h1><p class="sub">Every map from both GitHubs. Tap one to open it.</p>
-<div id="out"></div></main>
+<h1>All mapmaps</h1><p class="sub">Every map from both GitHubs. Tap ☆ to keep one at the top, swipe left to delete.</p>
+<div id="out"></div><div id="hid"></div></main>
+<div id="toast"><span id="tmsg"></span><button id="undo">Undo</button></div>
 <script>
 const SNAP={"awsm": [{"slug": "phnom-penh-sights", "title": "Phnom Penh sights", "sub": "7 sights near Baitong Hotel, Nov 2026", "group": "phnom-penh", "tab": "\ud83c\udfdb\ufe0f Sights"}, {"slug": "phnom-penh-electronics", "title": "Phnom Penh electronics", "sub": "5 electronics markets near Baitong Hotel, Nov 2026", "group": "phnom-penh", "tab": "\ud83d\udcf1 Electronics"}, {"slug": "phnom-penh-food", "title": "Phnom Penh food & drinks", "sub": "6 food and drink spots near Baitong Hotel, Nov 2026", "group": "phnom-penh", "tab": "\ud83c\udf5c Food"}, {"slug": "siem-reap-sights", "title": "Siem Reap sights", "sub": "9 sights near The Riverfront Central Hotel, Nov 2026", "group": "siem-reap", "tab": "\ud83c\udfdb\ufe0f Sights"}, {"slug": "siem-reap-food", "title": "Siem Reap food & drinks", "sub": "12 food, coffee and drink spots near The Riverfront Central Hotel, Nov 2026", "group": "siem-reap", "tab": "\ud83c\udf5c Food"}, {"slug": "siem-reap-electronics", "title": "Siem Reap electronics", "sub": "5 phone and gadget shops near The Riverfront Central Hotel, Nov 2026", "group": "siem-reap", "tab": "\ud83d\udcf1 Electronics"}, {"slug": "angkor-tour-day", "title": "Angkor in 3 days (tonight + tour)", "sub": "Tonight's free sunset, then tomorrow's GetYourGuide small-circuit tour", "group": "angkor", "tab": "\ud83c\udf05 Tonight + tour"}, {"slug": "angkor-day-2", "title": "Angkor in 3 days (day 2)", "sub": "Grand circuit: morning temples, pool break, sunset", "group": "angkor", "tab": "\ud83d\uded5 Day 2 grand circuit"}, {"slug": "angkor-day-3", "title": "Angkor in 3 days (day 3)", "sub": "Banteay Srei early, pool break, Angkor Wat properly in the afternoon", "group": "angkor", "tab": "\ud83e\uddf1 Day 3 Banteay Srei + Angkor Wat"}], "curo": [{"slug": "koh-lanta-top-things", "title": "Koh Lanta top things to do", "sub": "9 best days out, Nov 2026", "group": "koh-lanta", "tab": "\u2b50 Top things"}, {"slug": "koh-lanta-sunsets", "title": "Koh Lanta sunsets", "sub": "10 sunset spots, Nov 2026", "group": "koh-lanta", "tab": "\ud83c\udf05 Sunsets"}, {"slug": "koh-lanta-rooftops", "title": "Koh Lanta rooftops & high bars", "sub": "5 up-high drinks spots, Nov 2026", "group": "koh-lanta", "tab": "\ud83c\udf78 Rooftops"}, {"slug": "koh-lanta-spas", "title": "Koh Lanta spas", "sub": "5 spa spots, Nov 2026", "group": "koh-lanta", "tab": "\ud83c\udf3f Spas"}, {"slug": "phuket-airport-stays", "title": "Phuket airport stays", "sub": "8 places near HKT, Nov 2026"}, {"slug": "saigon-all", "title": "Saigon: everything", "sub": "All Saigon maps as switchable layers, Nov 2026", "group": "saigon", "tab": "\ud83d\uddfa\ufe0f All"}, {"slug": "hcmc-hipster-areas", "title": "Saigon hipster areas", "sub": "5 cool neighbourhoods, Nov 2026", "group": "saigon", "tab": "\ud83d\udd76\ufe0f Hipster areas"}, {"slug": "saigon-near-wink", "title": "Cool stuff near Wink Saigon", "sub": "6 spots within ~1 km of Wink, Nov 2026", "group": "saigon", "tab": "\ud83c\udfe8 Near Wink"}, {"slug": "saigon-music-nov-26-27", "title": "Saigon music: Thu 26 & Fri 27 Nov", "sub": "4 venues, club nights & disco, Nov 2026", "group": "saigon", "tab": "\ud83c\udfa7 Music 26\u201327 Nov"}, {"slug": "saigon-usd-cash", "title": "Getting US dollars in Saigon", "sub": "4 places to buy USD cash, Nov 2026", "group": "saigon", "tab": "\ud83d\udcb5 USD cash"}, {"slug": "saigon-sights", "title": "Saigon sights & cool places", "sub": "3 cool places: Burning Monk, \u0110\u1ed7 Ph\u1ee7, B\u00e1nh X\u00e8o 46A", "group": "saigon", "tab": "\ud83c\udfdb\ufe0f Sights"}, {"slug": "saigon-oliver-chi", "title": "Oliver & Chi's Saigon picks", "sub": "6 food, drink & coffee tips from Oliver", "group": "saigon", "tab": "\ud83d\udc8c Oliver & Chi"}, {"slug": "saigon-markets", "title": "Saigon markets", "sub": "7 markets: electronics, fabric, tailors, clothes", "group": "saigon", "tab": "\ud83d\udecd\ufe0f Markets"}]};
 const SRC={awsm:{label:"awsm-games",base:"https://awsmgamesclub-pixie.github.io/awsm-games/mapmap/"},
            curo:{label:"curo-test-zone",base:"https://curopethau-commits.github.io/curo-test-zone/mapmap/"}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nice=g=>g?g.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase()):"Other";
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let stars=load("mm-stars"),gone=load("mm-gone"),all=[],showHid=false,lastGone=null,tt;
+const id=m=>m.k+":"+m.slug;
 async function get(k){try{const r=await fetch(SRC[k].base+"maps/index.json",{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}return SNAP[k]}
-Promise.all(["awsm","curo"].map(get)).then(([a,c])=>{
-  const all=[...a.map(m=>({...m,k:"awsm"})),...c.map(m=>({...m,k:"curo"}))];
-  const groups={};all.forEach(m=>(groups[m.group||"other"]??=[]).push(m));
-  document.getElementById("out").innerHTML=Object.entries(groups).map(([g,ms])=>
-    `<h2>${esc(nice(g==="other"?"":g))}</h2>`+ms.map(m=>`<a class="m" href="${SRC[m.k].base}?m=${encodeURIComponent(m.slug)}"><span class="src">${SRC[m.k].label}</span><div class="t">${esc(m.title)}</div><div class="s">${esc(m.sub)}</div></a>`).join("")).join("");
+function card(m){return `<div class="row" data-id="${esc(id(m))}"><div class="card"><a class="m" href="${SRC[m.k].base}?m=${encodeURIComponent(m.slug)}"><div class="t">${esc(m.title)}</div><div class="s">${esc(m.sub)}</div><span class="src">${SRC[m.k].label}</span></a><button class="star${stars.includes(id(m))?" on":""}" aria-label="Star">${stars.includes(id(m))?"★":"☆"}</button></div></div>`}
+function render(){
+  const live=all.filter(m=>!gone.includes(id(m)));
+  const top=stars.map(s=>live.find(m=>id(m)===s)).filter(Boolean);
+  const rest=live.filter(m=>!stars.includes(id(m)));
+  const groups={};rest.forEach(m=>(groups[m.group||"other"]??=[]).push(m));
+  let h=top.length?`<h2>⭐ Starred</h2>`+top.map(card).join(""):"";
+  h+=Object.entries(groups).map(([g,ms])=>`<h2>${esc(nice(g==="other"?"":g))}</h2>`+ms.map(card).join("")).join("");
+  document.getElementById("out").innerHTML=h;
+  const hid=all.filter(m=>gone.includes(id(m)));
+  document.getElementById("hid").innerHTML=!hid.length?"":`<button id="hidden">${showHid?"Hide":"Show"} ${hid.length} deleted</button>`+
+    (showHid?hid.map(m=>`<div class="card" style="margin:8px 0"><a class="m"><div class="t">${esc(m.title)}</div><div class="s">${esc(m.sub)}</div></a><button class="restore" data-id="${esc(id(m))}">Restore</button></div>`).join(""):"");
+}
+document.addEventListener("click",e=>{
+  const st=e.target.closest(".star");
+  if(st){const i=st.closest(".row").dataset.id;stars=stars.includes(i)?stars.filter(x=>x!==i):[...stars,i];save("mm-stars",stars);render();return}
+  const rs=e.target.closest(".restore");
+  if(rs){gone=gone.filter(x=>x!==rs.dataset.id);save("mm-gone",gone);render();return}
+  if(e.target.id==="hidden"){showHid=!showHid;render();return}
+  if(e.target.id==="undo"&&lastGone){gone=gone.filter(x=>x!==lastGone);save("mm-gone",gone);lastGone=null;document.getElementById("toast").style.display="none";render()}
 });
+function del(i){gone=[...gone,i];stars=stars.filter(x=>x!==i);save("mm-gone",gone);save("mm-stars",stars);lastGone=i;
+  const m=all.find(x=>id(x)===i);document.getElementById("tmsg").textContent=`Deleted “${m?m.title:""}”`;
+  const t=document.getElementById("toast");t.style.display="flex";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",5000);render()}
+// swipe left to delete
+let sx=0,sy=0,dx=0,el=null,horiz=null;
+document.addEventListener("pointerdown",e=>{const c=e.target.closest(".row .card");if(!c||e.target.closest(".star"))return;el=c;sx=e.clientX;sy=e.clientY;dx=0;horiz=null});
+document.addEventListener("pointermove",e=>{if(!el)return;const x=e.clientX-sx,y=e.clientY-sy;
+  if(horiz===null&&(Math.abs(x)>8||Math.abs(y)>8))horiz=Math.abs(x)>Math.abs(y);
+  if(!horiz)return;dx=Math.min(0,x);el.classList.add("drag");el.parentNode.classList.add("sw");el.style.transform=`translateX(${dx}px)`});
+function end(){if(!el)return;const c=el;el=null;c.classList.remove("drag");
+  if(dx<-Math.min(140,c.offsetWidth*.35)){c.style.transform="translateX(-110%)";setTimeout(()=>del(c.closest(".row").dataset.id),180)}
+  else{c.style.transform="";setTimeout(()=>c.parentNode.classList.remove("sw"),200)}}
+document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+document.addEventListener("click",e=>{if(horiz&&e.target.closest("a.m")){e.preventDefault();horiz=null}},true);
+Promise.all(["awsm","curo"].map(get)).then(([a,c])=>{all=[...a.map(m=>({...m,k:"awsm"})),...c.map(m=>({...m,k:"curo"}))];render()});
 </script></body></html>
