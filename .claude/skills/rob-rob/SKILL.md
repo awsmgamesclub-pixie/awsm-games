@@ -43,7 +43,7 @@ Chat attachments come at most 20 per message, named after the phone file number 
 ## Other changes
 - **Remove photos:** `robrob.py remove <id>…`. The files stay in `img/`, which lets you restore a photo from git history later.
 - **Captions, quote notes, country titles:** captions are each item's `note`. Quote notes and titles live in `D.notes`, which is `{id, after, text, kind?}`. `kind: "title"` makes a heading, and `after` is an item id or day key. Rob usually does these himself on the edit link.
-- **Big changes to the page** (layout, filters, effects): the code is in `index.html` after the data line. Keep these working: drag-to-reorder (↕ handle) on the edit link, the sticky 🌿/🪩/🌇 filters, country titles where the place changes, double-tap hearts bursting into the photo's emoji (🦋 for nature), counterapi hearts with `?hearts`, the `?edit` link with autosave and Publish, the lightbox, and lazy loading.
+- **Big changes to the page** (layout, filters, effects): the code is in `index.html` after the data line. Keep these working: drag-to-reorder (↕ handle) on the edit link, the sticky 🌿/🪩/🌇 filters (first tap solos, then taps add/remove) and the 📍 country dropdown that follows the scroll, country titles where the place changes, double-tap hearts bursting into the photo's emoji (🦋 for nature), counterapi hearts with `?hearts`, the `?edit` link with autosave and Publish, the lightbox, and lazy loading.
 
 ## Check, then push
 1. Test with Playwright at 390×844 using a `file://` URL, and route `https://api.counterapi.dev/**` to a stub. Check that there are no page errors, the new photos render in the right section, and the filters still work. Use deviceScaleFactor 1 for checks you only describe; send Rob a screenshot when it helps.

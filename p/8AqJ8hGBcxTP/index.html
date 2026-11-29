@@ -26,11 +26,11 @@
        padding:24px max(24px,env(safe-area-inset-right)) 60px max(24px,env(safe-area-inset-left))}
   header h1{margin:0;font-size:28px}
   header p{color:var(--mut);margin:6px 0 0}
-  nav{display:flex;gap:8px;flex:1;min-width:0;padding:2px 0}
-  nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} nav::-webkit-scrollbar{display:none}
-  nav a{color:var(--fg);text-decoration:none;padding:6px 14px;border-radius:999px;background:#222;font-weight:600;font-size:14px;white-space:nowrap;flex:none}
+  #place{flex:1;min-width:0;max-width:260px;height:42px;appearance:none;-webkit-appearance:none;border:2px solid var(--acc);border-radius:999px;
+         background:#262626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5b324' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+         color:var(--fg);font:700 15px system-ui;padding:0 36px 0 16px;cursor:pointer;text-overflow:ellipsis}
+  #place:focus{outline:none}
   body{overflow-x:hidden} header p{overflow-wrap:anywhere}
-  nav a.on{background:var(--acc);color:#111}
   .day{scroll-margin-top:70px}
   .day>h2,.ctitle{font-size:26px;margin:34px 0 10px}
   .day:not(:has(>h2)){margin-top:12px}
@@ -39,7 +39,7 @@
   .addw{display:contents}
   .day>.dsub{color:var(--mut);margin:0 0 6px}
   h3.grp{color:var(--acc);margin:22px 0 12px;font-size:17px}
-  header,nav,main,.end{max-width:1500px;margin-left:auto;margin-right:auto}
+  header,#top,main,.end{max-width:1500px;margin-left:auto;margin-right:auto}
   /* flowing masonry: photos keep their own shape; more load in as you scroll */
   .g{display:flex;gap:16px;align-items:flex-start}
   .g .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -174,7 +174,7 @@
 <header><h1 id="t"></h1><p id="st"></p>
 
 <p id="status"></p></header>
-<div id="top"><div id="cats"></div><nav id="nav"></nav></div>
+<div id="top"><div id="cats"></div><select id="place" aria-label="Jump to a country"></select></div>
 <main id="m"></main>
 <div id="sentinel"></div>
 
@@ -222,21 +222,23 @@ if (!D.switch) catsOn = new Set(CATS.map(c => c[0]));
 const shown = i => (i.cats && i.cats.length ? i.cats : ['nature']).some(c => catsOn.has(c));
 document.getElementById('t').textContent = D.title;
 document.getElementById('st').textContent = D.subtitle;
-const nav = document.getElementById('nav');
+const nav = document.getElementById('place');
 const grpOf = [];   // day index -> first day of its country run (only that one shows the country title)
 function filterAll() {
   all.length = 0; ALL.forEach(i => { if (shown(i)) all.push(i); }); document.body.dataset.mode = mode;
   nav.innerHTML = ''; grpOf.length = 0; let last = null, start = -1;
   D.days.forEach((d, di) => { if (!all.some(i => i.day === di)) return; const pl = d.place || d.label;
-    if (pl !== last) { last = pl; start = di; const a = document.createElement('a'); a.href = '#day' + (di + 1); a.textContent = pl; a.dataset.d = di; nav.appendChild(a); }
+    if (pl !== last) { last = pl; start = di; const o = document.createElement('option'); o.value = di; o.textContent = '\uD83D\uDCCD ' + pl; nav.appendChild(o); }
     grpOf[di] = start; });
-  const f = nav.querySelector('a'); if (f) f.classList.add('on');
+  nav.style.visibility = nav.options.length ? '' : 'hidden';
 }
 filterAll();
 const catsEl = document.getElementById('cats');
 if (!D.switch) catsEl.style.display = 'none';
 CATS.forEach(([c, em, name]) => { const b = document.createElement('button'); b.className = 'cat'; b.dataset.c = c; b.textContent = em;
-  b.title = name; b.setAttribute('aria-label', name); b.onclick = () => { const n = new Set(catsOn); n.has(c) ? n.delete(c) : n.add(c); setCats(n); }; catsEl.appendChild(b); });
+  b.title = name; b.setAttribute('aria-label', name); b.onclick = () => { let n = new Set(catsOn);
+    if (n.size === CATS.length) n = new Set([c]); else { n.has(c) ? n.delete(c) : n.add(c); if (!n.size) n = new Set(CATS.map(k => k[0])); }
+    setCats(n); }; catsEl.appendChild(b); });
 function paintCats() { catsEl.querySelectorAll('.cat').forEach(b => { const o = catsOn.has(b.dataset.c); b.classList.toggle('off', !o); b.setAttribute('aria-pressed', o); }); }
 function setCats(n) { catsOn = n; try { localStorage.setItem('rr-cats' + location.pathname, JSON.stringify([...n])); } catch (e) {}
   paintCats(); filterAll(); const top = m.getBoundingClientRect().top + scrollY - 70, y = scrollY; rerender(); if (y > top) scrollTo(0, top); }
@@ -372,17 +374,15 @@ addEventListener('resize', () => {
 });
 const more = new IntersectionObserver(es => { if (es[0].isIntersecting && rendered < all.length) addBatch(); }, {rootMargin: '1200px 0px'});
 addBatch(); more.observe(document.getElementById('sentinel'));
-// day pills: render up to that day first, then jump; highlight the day in view
-nav.addEventListener('click', e => {
-  const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const di = +a.dataset.d;
+// country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
+let jumping = 0;
+nav.addEventListener('change', () => { const di = +nav.value;
   while (!daySecs[di] && rendered < all.length) addBatch();
-  daySecs[di].scrollIntoView({behavior: 'smooth'});
-});
+  jumping = Date.now(); daySecs[di].scrollIntoView({behavior: 'smooth'}); });
 addEventListener('scroll', () => {
-  let on = 0; const lim = innerHeight * 2 / 3; daySecs.forEach((s, di) => { if (s && s.getBoundingClientRect().top < (grpOf[di] === di ? lim : 120)) on = di; });
+  let on = 0; const lim = innerHeight * 0.4; daySecs.forEach((s, di) => { if (s && s.getBoundingClientRect().top < (grpOf[di] === di ? lim : 120)) on = di; });
   if (rendered >= all.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 8) daySecs.forEach((s, di) => { if (s) on = di; });
-  on = grpOf[on] ?? on; nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.d === on));
-  const act = nav.querySelector('a.on'); if (act && (act.offsetLeft < nav.scrollLeft || act.offsetLeft + act.offsetWidth > nav.scrollLeft + nav.clientWidth)) nav.scrollLeft = act.offsetLeft - 16;
+  on = grpOf[on] ?? on; if (Date.now() - jumping > 1500 && nav.value !== String(on) && [...nav.options].some(o => o.value === String(on))) nav.value = on;
 }, {passive: true});
 
 // ---- quote notes: shown as quotes between the photos; written in edit mode (local server, or ?remove on any device)

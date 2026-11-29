@@ -61,8 +61,8 @@ Open the page with `?edit` on the end of the link. Each photo gets a caption box
 - Because the phone can now commit, always `git pull` before editing these files anywhere else.
 
 ## Country titles
-The UPLOAD_0nn headings are gone from the page. A day's `place` is shown as a big title only where the country changes, and the pills along the top are one per country run. `label`, `sub` and `date` are still in the data but aren't shown (the full-screen view shows the country).
+The UPLOAD_0nn headings are gone from the page. A day's `place` is shown as a big title only where the country changes, and the 📍 dropdown at the top lists one entry per country run: pick one to jump there, and it follows along as you scroll. `label`, `sub` and `date` are still in the data but aren't shown (the full-screen view shows the country).
 On the edit link, **+ Title** (next to **+ Note**) adds your own heading anywhere. It's stored in `notes` with `"kind": "title"` and autosaves like a note.
 
 ## Emoji filters (replaced Introvert/Outrovert)
-The sticky bar at the top has 🌿 Nature, 🪩 Disco and 🌇 Street, each switched on or off; the choice is remembered in that browser. The welcome pop-up is switched off; add `"popup": true` to the data to bring it back (it asks the same thing: "Show me", or "All of Rob, please"). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.
+The sticky bar at the top has 🌿 Nature, 🪩 Disco and 🌇 Street, each switched on or off: with all on, the first tap shows only that one, then taps add or remove the others (switching the last one off turns all back on). The choice is remembered in that browser. The welcome pop-up is switched off; add `"popup": true` to the data to bring it back (it asks the same thing: "Show me", or "All of Rob, please"). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.
