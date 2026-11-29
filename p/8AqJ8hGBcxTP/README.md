@@ -48,7 +48,7 @@ Keep the JSON valid (double quotes, no trailing commas) or the page goes blank.
 
 ## Hearts
 Double-tap (or double-click) a photo to heart it: a heart pops and explodes into the photo's category emojis (🦋 for nature, 🪩 and/or 🌇). A single tap still opens or closes the photo. Each viewer counts once per photo; their browser remembers it.
-- Counts are stored on Abacus (abacus.jasoncameron.dev, free, no account; `/hit/` and `/get/` + namespace `robrob-8AqJ8hGBcxTP` + photo `id`). counterapi.dev was used first but never worked. On a `?hearts` device a line under the header says whether the counter works and shows the error if not. If that service is down, hearts just don't count; nothing else on the page breaks.
+- Counts: each double-tap posts `{"h": photo id}` to the ntfy.sh topic `robrob-h-7NOh2I-LcyV1` (free, no account, works from phones, keeps messages ~12 hours). Rob's phone, when it has the GitHub key and opens the page with hearts showing, folds them into `hearts.json` here (`{"counts": {id: n}, "t": last ntfy time, "ids": [ids at that second]}`), so totals stay for good. Abacus was used before but phones couldn't reach it ("Failed to fetch"); its old counts are gone. On a `?hearts` device a line under the header says whether hearts work and shows the error if not. If ntfy is down, hearts just don't count; nothing else breaks.
 - To see the counts, open the page once with `?hearts` on the end of the link. That device then always shows a ❤️ number on each photo and in the full-screen view. Nobody else sees the numbers.
 - To stop seeing them on a device, clear the site data for the page.
 

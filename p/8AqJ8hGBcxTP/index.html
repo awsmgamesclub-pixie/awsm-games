@@ -329,19 +329,50 @@ paintCats();
   pk.onclick = e => { if (e.target === pk) done(new Set(CATS.map(c => c[0]))); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pk.hidden) done(new Set(CATS.map(c => c[0]))); }); })();
 
-// ---- hearts: double-tap/double-click a photo. Counts are stored on counterapi.dev (free, no account);
+// ---- hearts: double-tap/double-click a photo. Counts are stored as described below;
 // each viewer can heart a photo once (remembered in their browser). Only a device that has opened the
 // page with ?hearts sees the numbers (it remembers that); everyone else just sees the heart pop.
-const HEART_NS = 'robrob-8AqJ8hGBcxTP', HEART_API = 'https://abacus.jasoncameron.dev/';   // Abacus: free counters, no account
+// Hearts: each double-tap posts {h: photo id} to an ntfy.sh topic (free, no account, works from phones; it keeps
+// messages ~12 hours). Rob's phone (with the GitHub key) folds them into hearts.json next to this page, which keeps the
+// totals for good. Abacus (abacus.jasoncameron.dev) was used before, but phones couldn't reach it ("Failed to fetch").
+const HEART_TOPIC = 'robrob-h-7NOh2I-LcyV1', HEART_FILE = 'p/8AqJ8hGBcxTP/hearts.json';
 let owner = false; try { if (new URLSearchParams(location.search).has('hearts')) localStorage.setItem('rr-owner', '1'); owner = localStorage.getItem('rr-owner') === '1'; } catch (e) {}
 let hearted = {}; try { hearted = JSON.parse(localStorage.getItem('rr-hearted2') || '{}') || {}; } catch (e) {}
 const heartCounts = {};
-let heartErr = '';
-async function heartApi(id, up) {   // returns the count, 0 if never hearted, or null if the counter can't be reached
-  try { const r = await fetch(HEART_API + (up ? 'hit/' : 'get/') + HEART_NS + '/' + encodeURIComponent(id), {cache: 'no-store'});
-    if (r.status === 404 && !up) return 0;
-    if (!r.ok) { heartErr = 'HTTP ' + r.status + ' ' + (await r.text()).slice(0, 80); return null; }
-    const j = await r.json(); heartErr = ''; return +(j.value ?? j.count ?? 0) || 0; } catch (e) { heartErr = String(e.message || e); return null; } }
+let heartErr = '', heartLoad = null, heartArch = null, heartNew = [];
+function heartTally() {   // archive totals + hearts still waiting on ntfy
+  const c = Object.assign({}, heartArch.counts || {}); heartNew.forEach(m => c[m.h] = (c[m.h] || 0) + 1); return c; }
+async function heartPoll() {
+  const r = await fetch('https://ntfy.sh/' + HEART_TOPIC + '/json?poll=1&since=all', {cache: 'no-store'}); if (!r.ok) throw new Error('ntfy HTTP ' + r.status);
+  const t0 = heartArch.t || 0, seen = new Set(heartArch.ids || []);
+  return (await r.text()).split('\n').map(l => { try { const m = JSON.parse(l); if (m.event !== 'message' || m.time < t0 || (m.time === t0 && seen.has(m.id))) return null;
+    const o = JSON.parse(m.message); return typeof o.h === 'string' && o.h.length < 40 ? {id: m.id, t: m.time, h: o.h} : null; } catch (e) { return null; } }).filter(Boolean); }
+async function heartLoadAll() {
+  await null;   // runs after the whole script has loaded (ghTok etc. are defined further down)
+  let a = null;
+  if (ghTok()) { try { a = JSON.parse(b64dec((await gh('/contents/' + HEART_FILE + '?ref=main')).content)); } catch (e) { if (e.status === 404) a = {}; } }
+  if (!a) { const r = await fetch('https://raw.githubusercontent.com/' + GH_REPO + '/main/' + HEART_FILE + '?t=' + Date.now(), {cache: 'no-store'});
+    if (r.status === 404) a = {}; else if (!r.ok) throw new Error('hearts.json HTTP ' + r.status); else a = await r.json(); }
+  heartArch = a; heartNew = await heartPoll(); Object.assign(heartCounts, heartTally());
+  if (ghTok() && heartNew.length) heartSave().catch(() => {}); }
+// fold the waiting hearts into hearts.json (main, then staging follows), re-reading it first so nothing is counted twice
+async function heartSave() {
+  for (let tries = 0; tries < 3; tries++) {
+    let f = null; try { f = await gh('/contents/' + HEART_FILE + '?ref=main'); } catch (e) { if (e.status !== 404) throw e; }
+    heartArch = f ? JSON.parse(b64dec(f.content)) : {}; const add = await heartPoll(); if (!add.length) return;
+    const d = {counts: Object.assign({}, heartArch.counts || {})}; add.forEach(m => d.counts[m.h] = (d.counts[m.h] || 0) + 1);
+    d.t = Math.max(heartArch.t || 0, ...add.map(m => m.t)); d.ids = add.filter(m => m.t === d.t).map(m => m.id).concat(d.t === heartArch.t ? heartArch.ids || [] : []);
+    try { const r = await gh('/contents/' + HEART_FILE, {method: 'PUT', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(Object.assign({message: 'Trip page: save hearts', content: b64enc(JSON.stringify(d) + '\n'), branch: 'main'}, f ? {sha: f.sha} : {}))});
+      heartArch = d; heartNew = [];
+      try { await gh('/git/refs/heads/staging', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sha: r.commit.sha, force: false})}); } catch (e) {}
+      return; } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; } } }
+async function heartApi(id, up) {   // returns the count, 0 if never hearted, or null if hearts can't be reached
+  try {
+    if (up) { const r = await fetch('https://ntfy.sh/' + HEART_TOPIC, {method: 'POST', body: JSON.stringify({h: id})}); if (!r.ok) throw new Error('ntfy HTTP ' + r.status);
+      heartErr = ''; heartCounts[id] = (heartCounts[id] || 0) + 1; return heartCounts[id]; }
+    if (!heartLoad) heartLoad = heartLoadAll(); await heartLoad; heartErr = ''; return heartCounts[id] || 0;
+  } catch (e) { heartErr = String(e.message || e); heartLoad = null; return null; } }
 // owner only: a line under the header saying whether the counter works, so problems can be reported
 if (owner) addEventListener('load', async () => { const h = document.createElement('p'); h.id = 'hstat'; h.style.fontSize = '13px';
   h.textContent = '\u2764\uFE0F Heart counter: checking\u2026'; document.querySelector('header').appendChild(h);
