@@ -40,5 +40,26 @@
     "sub": "5 phone and gadget shops near The Riverfront Central Hotel, Nov 2026",
     "group": "siem-reap",
     "tab": "📱 Electronics"
+  },
+  {
+    "slug": "angkor-tour-day",
+    "title": "Angkor in 3 days (tonight + tour)",
+    "sub": "Tonight's free sunset, then tomorrow's GetYourGuide small-circuit tour",
+    "group": "angkor",
+    "tab": "🌅 Tonight + tour"
+  },
+  {
+    "slug": "angkor-day-2",
+    "title": "Angkor in 3 days (day 2)",
+    "sub": "Grand circuit: morning temples, pool break, sunset",
+    "group": "angkor",
+    "tab": "🛕 Day 2 grand circuit"
+  },
+  {
+    "slug": "angkor-day-3",
+    "title": "Angkor in 3 days (day 3)",
+    "sub": "Banteay Srei early, pool break, Angkor Wat properly in the afternoon",
+    "group": "angkor",
+    "tab": "🧱 Day 3 Banteay Srei + Angkor Wat"
   }
 ]

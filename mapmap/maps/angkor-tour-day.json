@@ -1,0 +1,149 @@
+{
+  "title": "Angkor in 3 days (tonight + tour)",
+  "sub": "Tonight's free sunset, then tomorrow's GetYourGuide small-circuit tour",
+  "tip": "Buy the 3-day pass at the ticket office on Road 60 after 5pm (office shuts ~5:30pm): you get tonight's sunset free and the 3 days start tomorrow. Be there by 4:50pm with the tuk-tuk waiting. Tour pickup is ~4:30am, so early night. Ask the guide if you go inside Angkor Wat after sunrise. Cover shoulders and knees.",
+  "area": "Siem Reap, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "The Riverfront Central Hotel",
+    "short": "Riverfront",
+    "ll": [
+      13.365473,
+      103.861747
+    ],
+    "addr": "River Rd, Phum Boeng (9V86+6MG)"
+  },
+  "places": [
+    {
+      "name": "Pre Rup (tonight's sunset)",
+      "area": "East of Srah Srang",
+      "ll": [
+        13.4348,
+        103.9207
+      ],
+      "notes": [
+        "Tonight: free sunset if you buy the pass after 5pm",
+        "~20 min tuk-tuk from the ticket office, open till ~7pm, less crowded than Bakheng"
+      ],
+      "tags": [
+        "sunset",
+        "tonight"
+      ],
+      "wiki": "Pre Rup"
+    },
+    {
+      "name": "Angkor Wat (sunrise)",
+      "area": "Angkor Park",
+      "ll": [
+        13.412469,
+        103.866986
+      ],
+      "notes": [
+        "Tour starts here for sunrise",
+        "Best spot: left-hand pond facing the temple"
+      ],
+      "tags": [
+        "sunrise",
+        "tour"
+      ],
+      "wiki": "Angkor Wat"
+    },
+    {
+      "name": "Bayon",
+      "area": "Angkor Thom",
+      "ll": [
+        13.441283,
+        103.858904
+      ],
+      "notes": [
+        "216 giant smiling stone faces",
+        "Through the South Gate of Angkor Thom"
+      ],
+      "tags": [
+        "tour",
+        "must-see"
+      ],
+      "wiki": "Bayon"
+    },
+    {
+      "name": "Baphuon",
+      "area": "Angkor Thom",
+      "ll": [
+        13.44386,
+        103.85635
+      ],
+      "notes": [
+        "Huge temple-mountain right next to the Bayon",
+        "Giant reclining Buddha on the back wall"
+      ],
+      "tags": [
+        "tour"
+      ],
+      "wiki": "Baphuon"
+    },
+    {
+      "name": "Terrace of the Elephants",
+      "area": "Angkor Thom",
+      "ll": [
+        13.44581,
+        103.85882
+      ],
+      "notes": [
+        "Royal viewing platform, 300 m of carved elephants"
+      ],
+      "tags": [
+        "tour"
+      ],
+      "wiki": "Terrace of the Elephants"
+    },
+    {
+      "name": "Terrace of the Leper King",
+      "area": "Angkor Thom",
+      "ll": [
+        13.44766,
+        103.85887
+      ],
+      "notes": [
+        "Just north of the Elephants, walk the hidden inner wall"
+      ],
+      "tags": [
+        "tour"
+      ],
+      "wiki": "Terrace of the Leper King"
+    },
+    {
+      "name": "Ta Prohm",
+      "area": "Angkor Park",
+      "ll": [
+        13.434794,
+        103.889304
+      ],
+      "notes": [
+        "The Tomb Raider temple: trees growing through the walls",
+        "Queues at the famous trees"
+      ],
+      "tags": [
+        "tour",
+        "jungle"
+      ],
+      "wiki": "Ta Prohm"
+    },
+    {
+      "name": "Banteay Kdei",
+      "area": "Angkor Park",
+      "ll": [
+        13.42995,
+        103.899
+      ],
+      "notes": [
+        "Last stop: quiet, crumbly, lovely",
+        "Srah Srang lake is just across the road"
+      ],
+      "tags": [
+        "tour",
+        "quiet"
+      ],
+      "wiki": "Banteay Kdei"
+    }
+  ]
+}

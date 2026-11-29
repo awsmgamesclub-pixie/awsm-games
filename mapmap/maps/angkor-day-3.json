@@ -1,0 +1,85 @@
+{
+  "title": "Angkor in 3 days (day 3)",
+  "sub": "Banteay Srei early, pool break, Angkor Wat properly in the afternoon",
+  "tip": "Banteay Srei is ~40 min out, so leave ~7am to beat the coaches (tuk-tuk costs a bit more today). Back to the pool by 12. Angkor Wat from 3pm: the west front lights up in the afternoon. The upper level (Bakan) shuts before sunset and needs shoulders and knees covered.",
+  "area": "Siem Reap, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "The Riverfront Central Hotel",
+    "short": "Riverfront",
+    "ll": [
+      13.365473,
+      103.861747
+    ],
+    "addr": "River Rd, Phum Boeng (9V86+6MG)"
+  },
+  "places": [
+    {
+      "name": "Banteay Srei",
+      "area": "~40 min north",
+      "ll": [
+        13.59883,
+        103.9628
+      ],
+      "notes": [
+        "Pink stone, the finest carvings at Angkor",
+        "Go first thing, gets packed by 10"
+      ],
+      "tags": [
+        "morning",
+        "must-see"
+      ],
+      "wiki": "Banteay Srei"
+    },
+    {
+      "name": "Banteay Samre",
+      "area": "On the way back",
+      "ll": [
+        13.44205,
+        103.95916
+      ],
+      "notes": [
+        "Quiet, well-restored, often empty"
+      ],
+      "tags": [
+        "morning",
+        "quiet"
+      ],
+      "wiki": "Banteay Samré"
+    },
+    {
+      "name": "West Baray (swim option)",
+      "area": "West of Angkor Thom",
+      "ll": [
+        13.42835,
+        103.77803
+      ],
+      "notes": [
+        "Swim where locals do: hammock huts on stilts, grilled fish, coconuts",
+        "South shore, ~20 min from Angkor Thom. Water is murky but fine"
+      ],
+      "tags": [
+        "swim",
+        "local"
+      ],
+      "wiki": "West Baray"
+    },
+    {
+      "name": "Angkor Wat (afternoon + golden hour)",
+      "area": "Angkor Park",
+      "ll": [
+        13.412469,
+        103.866986
+      ],
+      "notes": [
+        "Go inside properly: bas-relief galleries and the upper level",
+        "West front glows in the late sun, stay for golden hour"
+      ],
+      "tags": [
+        "afternoon",
+        "must-see"
+      ],
+      "wiki": "Angkor Wat"
+    }
+  ]
+}

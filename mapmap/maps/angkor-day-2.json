@@ -1,0 +1,115 @@
+{
+  "title": "Angkor in 3 days (day 2)",
+  "sub": "Grand circuit: morning temples, pool break, sunset",
+  "tip": "Out ~6:30am to 12pm, back to the hotel pool 12-3pm, out again 3pm for East Mebon and sunset. Tuk-tuk for the day ~$15-25, tell the driver about the lunch break. Phnom Bakheng caps at ~300 people: arrive by 4pm.",
+  "area": "Siem Reap, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "The Riverfront Central Hotel",
+    "short": "Riverfront",
+    "ll": [
+      13.365473,
+      103.861747
+    ],
+    "addr": "River Rd, Phum Boeng (9V86+6MG)"
+  },
+  "places": [
+    {
+      "name": "Preah Khan",
+      "area": "Grand circuit",
+      "ll": [
+        13.46216,
+        103.87144
+      ],
+      "notes": [
+        "Huge half-ruined temple, long corridors to wander",
+        "Go first, early morning"
+      ],
+      "tags": [
+        "morning",
+        "must-see"
+      ],
+      "wiki": "Preah Khan"
+    },
+    {
+      "name": "Neak Pean",
+      "area": "Grand circuit",
+      "ll": [
+        13.46317,
+        103.89478
+      ],
+      "notes": [
+        "Small temple on an island in a pool, long boardwalk out to it"
+      ],
+      "tags": [
+        "morning"
+      ],
+      "wiki": "Neak Pean"
+    },
+    {
+      "name": "Ta Som",
+      "area": "Grand circuit",
+      "ll": [
+        13.46367,
+        103.91349
+      ],
+      "notes": [
+        "Strangler fig swallowing the east gate",
+        "Quiet, great for photos"
+      ],
+      "tags": [
+        "morning",
+        "jungle"
+      ],
+      "wiki": "Ta Som"
+    },
+    {
+      "name": "East Mebon",
+      "area": "Grand circuit",
+      "ll": [
+        13.44651,
+        103.92015
+      ],
+      "notes": [
+        "After the pool break: stone elephants on the corners"
+      ],
+      "tags": [
+        "afternoon"
+      ],
+      "wiki": "East Mebon"
+    },
+    {
+      "name": "Pre Rup (sunset)",
+      "area": "Grand circuit",
+      "ll": [
+        13.4348,
+        103.9207
+      ],
+      "notes": [
+        "Sunset spot, 2 min from East Mebon",
+        "Already done tonight? Use Phnom Bakheng instead"
+      ],
+      "tags": [
+        "sunset"
+      ],
+      "wiki": "Pre Rup"
+    },
+    {
+      "name": "Phnom Bakheng (alt sunset)",
+      "area": "By Angkor Wat",
+      "ll": [
+        13.42372,
+        103.85594
+      ],
+      "notes": [
+        "Hilltop sunset over Angkor Wat",
+        "Capped at ~300 people, get there by 4pm"
+      ],
+      "tags": [
+        "sunset",
+        "alt"
+      ],
+      "wiki": "Phnom Bakheng"
+    }
+  ]
+}
