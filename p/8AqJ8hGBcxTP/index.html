@@ -173,15 +173,51 @@
   .ecats{display:none;gap:8px;margin:6px 0 2px} .pick .ecats{display:flex}
   .ecats button{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:#262626;font-size:21px;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
   .ecats button.off{opacity:.35;filter:grayscale(1);border-color:#555}
+  /* comments (WIP): public ones show on the page, hidden ones are encrypted so only Rob's phone can read them */
+  #cjump{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--acc);background:#262626;font-size:19px;line-height:1;padding:0;cursor:pointer;display:none;place-items:center;position:relative;color:var(--fg)}
+  #cjump.on{display:grid} #cjump b{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#111;font:700 11px/18px system-ui;padding:0 4px}
+  #cmt{display:none;max-width:720px;margin:40px auto 0;scroll-margin-top:70px} #cmt.on{display:block}
+  #cmt h2{font-size:24px;margin:0 0 4px} #cmt h2 small{font:700 11px system-ui;background:var(--acc);color:#111;border-radius:6px;padding:3px 6px;vertical-align:middle;margin-left:6px}
+  #cmt .csub{color:var(--mut);margin:0 0 14px;font-size:14px}
+  #cform{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  #cform input,#cform textarea{width:100%;background:#111;color:var(--fg);border:1px solid #444;border-radius:10px;padding:10px 12px;font:16px/1.4 system-ui}
+  #cform textarea{min-height:90px;resize:vertical} #cform input:focus,#cform textarea:focus{outline:none;border-color:var(--acc)}
+  #cvis{display:flex;gap:8px} #cvis button{flex:1;min-height:46px;border-radius:10px;border:2px solid #444;background:#222;color:#ccc;font:600 14px system-ui;cursor:pointer;padding:4px 6px}
+  #cvis button.on{border-color:var(--acc);color:var(--fg);background:#2c2c2c}
+  #cvhelp{color:var(--mut);font-size:13px;margin:-2px 0 0}
+  #csend{min-height:48px;border:0;border-radius:999px;background:var(--acc);color:#111;font:700 16px system-ui;cursor:pointer} #csend:disabled{opacity:.45}
+  #cmsg{font-size:14px;color:var(--mut);min-height:1em;margin:0} #cmsg.ok{color:#8fd16a} #cmsg.bad{color:#ff6b6b}
+  .clist{margin:18px 0 0;display:flex;flex-direction:column;gap:10px}
+  .cm{background:var(--card);border-radius:12px;padding:12px 14px} .cm .who{font-weight:700} .cm .when{color:var(--mut);font-size:12px;margin-left:8px}
+  .cm .tx{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd}
+  .cm.hid{border:1px dashed #666} .cm .mod{display:flex;gap:8px;margin-top:10px}
+  .cm .mod button{min-height:40px;border:0;border-radius:8px;padding:0 14px;font:600 13px system-ui;cursor:pointer;background:#333;color:#fff} .cm .mod .del{background:#e5484d}
+  #cown{margin-top:28px} #cown h3{margin:0 0 4px;font-size:17px} #cown .csub{margin:0}
+  #cstat{font-size:13px}
+  .cnone{color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
 <header><h1 id="t"></h1><p id="cred">From the creator of the original <a href="https://journals.worldnomads.com/robrobjos/" target="_blank" rel="noopener">‘The Adventures of Rob-Rob’</a></p><p id="st"></p>
 
 <p id="status"></p></header>
-<div id="top"><div id="cats"></div><select id="place" aria-label="Jump to a country"></select></div>
+<div id="top"><div id="cats"></div><select id="place" aria-label="Jump to a country"></select><button id="cjump" aria-label="Comments">💬</button></div>
 <main id="m"></main>
 <div id="sentinel"></div>
+<section id="cmt" aria-labelledby="cmth">
+  <h2 id="cmth">💬 Comments<small>WIP</small></h2>
+  <p class="csub">Say hi to Rob. Pick <b>Public</b> to show it here, or <b>Only Rob</b> to send it privately.</p>
+  <form id="cform" autocomplete="off">
+    <input id="cname" maxlength="40" placeholder="Your name">
+    <textarea id="ctext" maxlength="1000" placeholder="Write a comment…"></textarea>
+    <div id="cvis" role="radiogroup" aria-label="Who can see it"><button type="button" data-v="pub" role="radio">🌍 Public</button><button type="button" data-v="hid" role="radio">🔒 Only Rob</button></div>
+    <p id="cvhelp"></p>
+    <button id="csend" type="submit">Post comment</button>
+    <p id="cmsg" aria-live="polite"></p>
+  </form>
+  <div id="clist" class="clist"></div>
+  <div id="cown" hidden><h3>🔒 Only you can see these</h3><p class="csub">Hidden comments, readable only on a phone that has your comments key.</p><div id="chid" class="clist"></div></div>
+</section>
 
 <div id="lb" aria-modal="true" role="dialog">
   <img id="lbimg" alt="">
@@ -751,6 +787,113 @@ function endSwipe(e) {
   else if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) closeLb();   // swipe down or up closes
 }
 lb.addEventListener('touchend', endSwipe); lb.addEventListener('touchcancel', endSwipe);
+// ---- comments (WIP). Stored in one JSON Blob (jsonblob.com, free, no account); its id and Rob's public key are D.comments.
+// Public comments are plain text and show on the page. "Only Rob" comments are encrypted in the visitor's browser with
+// Rob's public key (ECDH P-256 + AES-GCM), so only a device holding Rob's private key (localStorage rr-ckey) can read them.
+// The edit link sets it all up by itself the first time (needs the GitHub key). Owner devices (?edit or ?comments) can hide/delete.
+const C_API = 'https://jsonblob.com/api/jsonBlob', cmt = document.getElementById('cmt'), cjump = document.getElementById('cjump');
+let cOwner = false; try { if (new URLSearchParams(location.search).has('comments')) localStorage.setItem('rr-cowner', '1'); cOwner = picking || localStorage.getItem('rr-cowner') === '1'; } catch (e) { cOwner = picking; }
+const cCfg = () => D.comments && D.comments.blob ? D.comments : null;
+let cData = {c: []}, cVis = 'pub', cErr = '', cPriv = null, cBusy = false;
+const ub64 = u => { let s = ''; new Uint8Array(u).forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+const b64u = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const EC = {name: 'ECDH', namedCurve: 'P-256'};
+async function cGet() { const r = await fetch(C_API + '/' + cCfg().blob, {cache: 'no-store', headers: {Accept: 'application/json'}});
+  if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); return j && Array.isArray(j.c) ? j : {c: []}; }
+async function cPut(d) { const r = await fetch(C_API + '/' + cCfg().blob, {method: 'PUT', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(d)});
+  if (!r.ok) throw new Error('HTTP ' + r.status); }
+// read, change, write, then read back to make sure nobody else's write replaced ours (retries a few times)
+async function cEdit(fn, check) { for (let t = 0; t < 4; t++) { const d = await cGet(); fn(d); d.c = d.c.slice(-400); await cPut(d);
+  const back = await cGet(); if (check(back)) { cData = back; return; } await new Promise(r => setTimeout(r, 400 + Math.random() * 800)); }
+  throw new Error('busy, please try again'); }
+async function cEncrypt(obj) {
+  const rob = await crypto.subtle.importKey('jwk', Object.assign({kty: 'EC', crv: 'P-256', ext: true}, D.comments.key), EC, false, []);
+  const eph = await crypto.subtle.generateKey(EC, true, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({name: 'ECDH', public: rob}, eph.privateKey, {name: 'AES-GCM', length: 256}, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, k, new TextEncoder().encode(JSON.stringify(obj)));
+  const pj = await crypto.subtle.exportKey('jwk', eph.publicKey); return {x: pj.x, y: pj.y, iv: ub64(iv), ct: ub64(ct)}; }
+async function cDecrypt(e) {
+  const pub = await crypto.subtle.importKey('jwk', {kty: 'EC', crv: 'P-256', x: e.x, y: e.y, ext: true}, EC, false, []);
+  const k = await crypto.subtle.deriveKey({name: 'ECDH', public: pub}, cPriv, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64u(e.iv)}, k, b64u(e.ct)))); }
+async function cLoadPriv() { try { const j = JSON.parse(localStorage.getItem('rr-ckey') || 'null');
+  if (j && D.comments && j.x === D.comments.key.x) cPriv = await crypto.subtle.importKey('jwk', j, EC, false, ['deriveKey']); } catch (e) {} }
+const cWhen = t => { const s = (Date.now() - t) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago'
+  : new Date(t).toLocaleDateString(undefined, {day: 'numeric', month: 'short'}); };
+function cCard(c, body, hid) { const el = document.createElement('div'); el.className = 'cm' + (hid ? ' hid' : '');
+  el.innerHTML = '<span class="who"></span><span class="when"></span><p class="tx"></p>';
+  el.querySelector('.who').textContent = (hid ? '🔒 ' : '') + ((body.name || '').trim() || 'Someone');
+  el.querySelector('.when').textContent = cWhen(c.t); el.querySelector('.tx').textContent = body.text;
+  if (cOwner) { const m = document.createElement('div'); m.className = 'mod';
+    if (!hid) { const h = document.createElement('button'); h.textContent = 'Hide'; h.title = 'Take it off the page; only you can still read it'; h.onclick = () => cMod(c.id, 'hide', h); m.appendChild(h); }
+    const d = document.createElement('button'); d.className = 'del'; d.textContent = 'Delete'; d.onclick = () => { if (d.dataset.sure) cMod(c.id, 'del', d); else { d.dataset.sure = 1; d.textContent = 'Tap again to delete'; } };
+    m.appendChild(d); el.appendChild(m); }
+  return el; }
+async function cPaint() {
+  const list = document.getElementById('clist'), pub = cData.c.filter(c => c.pub && !c.enc).sort((a, b) => b.t - a.t);
+  list.innerHTML = ''; pub.forEach(c => list.appendChild(cCard(c, c)));
+  if (!pub.length) list.innerHTML = '<p class="cnone">No public comments yet. Be the first!</p>';
+  cjump.querySelector('b') && cjump.querySelector('b').remove();
+  if (pub.length) { const b = document.createElement('b'); b.textContent = pub.length; cjump.appendChild(b); }
+  const own = document.getElementById('cown'); own.hidden = !cOwner; if (!cOwner) return;
+  const hl = document.getElementById('chid'), hids = cData.c.filter(c => c.enc).sort((a, b) => b.t - a.t); hl.innerHTML = '';
+  for (const c of hids) { let body; if (cPriv) { try { body = await cDecrypt(c.enc); } catch (e) { body = {name: '', text: '(could not unlock this one)'}; } }
+    else body = {name: '', text: 'Locked: this phone doesn’t have your comments key.'}; hl.appendChild(cCard(c, body, true)); }
+  if (!hids.length) hl.innerHTML = '<p class="cnone">None yet.</p>';
+}
+async function cMod(id, act, btn) { btn.disabled = true;
+  try { let enc = null; const c0 = cData.c.find(c => c.id === id);
+    if (act === 'hide' && c0) enc = await cEncrypt({name: c0.name, text: c0.text});
+    await cEdit(d => { if (act === 'del') d.c = d.c.filter(c => c.id !== id); else d.c = d.c.map(c => c.id === id ? {id: c.id, t: c.t, enc} : c); },
+      d => act === 'del' ? !d.c.some(c => c.id === id) : d.c.some(c => c.id === id && c.enc));
+    cPaint(); } catch (e) { btn.disabled = false; btn.textContent = 'Failed: ' + (e.message || e); } }
+function cSetVis(v) { cVis = v; document.querySelectorAll('#cvis button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-checked', b.dataset.v === v); });
+  document.getElementById('cvhelp').textContent = v === 'pub' ? 'Everyone who opens the page can read it.' : 'Locked so only Rob can read it. It won’t show on the page.'; }
+document.querySelectorAll('#cvis button').forEach(b => b.onclick = () => cSetVis(b.dataset.v)); cSetVis('pub');
+try { document.getElementById('cname').value = localStorage.getItem('rr-cname') || ''; } catch (e) {}
+document.getElementById('cform').onsubmit = async ev => { ev.preventDefault(); if (cBusy) return;
+  const nm = document.getElementById('cname').value.trim().slice(0, 40), tx = document.getElementById('ctext').value.trim().slice(0, 1000), msg = document.getElementById('cmsg'), btn = document.getElementById('csend');
+  if (!tx) { msg.className = 'bad'; msg.textContent = 'Write something first.'; return; }
+  try { localStorage.setItem('rr-cname', nm); } catch (e) {}
+  cBusy = true; btn.disabled = true; btn.textContent = 'Posting…'; msg.className = ''; msg.textContent = '';
+  try { const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), c = {id, t: Date.now()};
+    if (cVis === 'pub') Object.assign(c, {pub: true, name: nm, text: tx}); else c.enc = await cEncrypt({name: nm, text: tx});
+    await cEdit(d => d.c.push(c), d => d.c.some(x => x.id === id));
+    document.getElementById('ctext').value = ''; msg.className = 'ok';
+    msg.textContent = cVis === 'pub' ? 'Posted ✓' : 'Sent privately to Rob ✓'; cPaint();
+  } catch (e) { msg.className = 'bad'; msg.textContent = 'Couldn’t post it (' + (e.message || e) + '). Please try again in a bit.'; }
+  cBusy = false; btn.disabled = false; btn.textContent = 'Post comment'; };
+cjump.onclick = () => { while (rendered < all.length) addBatch(); cmt.scrollIntoView({behavior: 'smooth'}); };
+function cStatus(t) { if (!cOwner) return; let h = document.getElementById('cstat');
+  if (!h) { h = document.createElement('p'); h.id = 'cstat'; document.querySelector('header').appendChild(h); } h.textContent = t; }
+// first time on the edit link (with the GitHub key): make the blob + this phone's key pair, and write them into the page
+async function cSetup() {
+  if (!picking || cCfg()) return; if (!ghTok()) { cStatus('💬 Comments: connect GitHub (tap Publish once) to switch them on'); return; }
+  cStatus('💬 Comments: switching on…');
+  try {
+    const r = await fetch(C_API, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({c: []})});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const loc = r.headers.get('Location') || r.headers.get('x-jsonblob-id') || ''; const blob = loc.split('/').pop();
+    if (!blob) throw new Error('no blob id came back (Location header hidden)');
+    const kp = await crypto.subtle.generateKey(EC, true, ['deriveKey']), priv = await crypto.subtle.exportKey('jwk', kp.privateKey), pj = await crypto.subtle.exportKey('jwk', kp.publicKey);
+    const cfg = {blob, key: {x: pj.x, y: pj.y}}; let kept = null;
+    await writeSite(src => { const i0 = src.indexOf('const D = '), e = src.indexOf('\n', i0); let raw = src.slice(i0 + 10, e).trim(); const semi = raw.endsWith(';'); if (semi) raw = raw.slice(0, -1);
+      const d = JSON.parse(raw); if (d.comments && d.comments.blob) { kept = d.comments; return src; }
+      d.comments = cfg; return src.slice(0, i0) + 'const D = ' + JSON.stringify(d) + (semi ? ';' : '') + src.slice(e); }, 'Trip page: switch on comments from the edit link');
+    if (kept) { D.comments = kept; } else { D.comments = cfg; try { localStorage.setItem('rr-ckey', JSON.stringify(priv)); } catch (e) {} }
+    await cStart();
+  } catch (e) { cStatus('💬 Comments NOT switched on: ' + (e.message || e) + ' (tell Claude this)'); }
+}
+async function cStart() {
+  if (!cCfg()) { if (picking) cSetup(); return; }
+  cmt.classList.add('on'); cjump.classList.add('on'); await cLoadPriv();
+  try { cData = await cGet(); cErr = ''; } catch (e) { cErr = String(e.message || e); }
+  cPaint();
+  if (cOwner) { const h = cData.c.filter(c => c.enc).length;
+    cStatus(cErr ? '💬 Comments NOT working: ' + cErr + ' (tell Claude this)'
+      : '💬 Comments working ✓ · ' + h + ' hidden' + (cPriv ? '' : ' · this phone has no key to read hidden ones')); }
+}
+cStart();
 </script>
 </body>
 </html>

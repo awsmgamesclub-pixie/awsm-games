@@ -66,3 +66,11 @@ On the edit link, **+ Title** (next to **+ Note**) adds your own heading anywher
 
 ## Emoji filters (replaced Introvert/Outrovert)
 The sticky bar at the top has 🌿 Nature, 🪩 Disco and 🌇 Street, each switched on or off: with all on, the first tap shows only that one, then taps add or remove the others (switching the last one off turns all back on). The choice is remembered in that browser. The welcome pop-up is switched off; add `"popup": true` to the data to bring it back (it asks the same thing: "Show me", or "All of Rob, please"). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.
+
+## Comments (WIP)
+A 💬 Comments section sits at the bottom of the page (the 💬 button in the sticky bar jumps there and shows the public count). Visitors write a name (optional) and a comment, then pick **🌍 Public** (shows on the page for everyone) or **🔒 Only Rob** (never shown on the page).
+- Stored in one JSON Blob on jsonblob.com (free, no account). `D.comments` = `{"blob": "<blob id>", "key": {x, y}}`. Blob content: `{"c": [ {id, t, pub: true, name, text} | {id, t, enc: {x, y, iv, ct}} ]}`, capped at the newest 400.
+- "Only Rob" comments are encrypted in the visitor's browser with Rob's public key (ECDH P-256 + AES-GCM), so the blob only holds scrambled text. The private key lives only on Rob's phone (`localStorage` `rr-ckey`). If that phone's site data is cleared, old hidden comments can't be read any more (public ones are fine).
+- **Switching on:** the first time the `?edit` link opens with the GitHub key connected, it creates the blob and the key pair and writes `D.comments` into the page by itself. Until then the section is hidden from visitors.
+- **Reading hidden ones / moderating:** on `?edit` (or any device opened once with `?comments`) a 🔒 "Only you can see these" list appears under the comments, and every comment gets **Hide** (takes a public one off the page and locks it so only Rob can read it) and **Delete** (tap twice). A status line under the header says whether comments work and shows any error.
+- Limits: anyone who digs into the page could write to the blob directly (no account means no real lock), so it's fine for friends and family but not spam-proof. If jsonblob goes down, the section says it couldn't post and nothing else breaks.
