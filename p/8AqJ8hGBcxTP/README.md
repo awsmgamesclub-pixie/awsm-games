@@ -32,7 +32,7 @@ Each item has:
 | `video` | `img/<id>.mp4` (only on videos) |
 | `w`, `h`, `tw`, `fw` | original size, thumb width, full width |
 | `phone` | `true` for phone shots (lighter card style) |
-| `mode` | `"nature"` = Introvert, `"party"` = Outrovert (the leaf/disco-ball switch under the title). `"both"` shows in Introvert and Outrovert. "The whole Rob" shows everything |
+| `cats` | categories, any of `"nature"` 🌿, `"disco"` 🪩, `"street"` 📷. A photo shows when any of its categories is switched on |
 | `group` | optional sub-heading within a day (`""` for none) |
 | `note` / `details` | caption and small grey line. Leave them `""` to hide them |
 
@@ -60,3 +60,6 @@ Open the page with `?edit` on the end of the link. Each photo gets a caption box
 ## Country titles
 The UPLOAD_0nn headings are gone from the page. A day's `place` is shown as a big title only where the country changes, and the pills along the top are one per country run. `label`, `sub` and `date` are still in the data but aren't shown (the full-screen view shows the country).
 On the edit link, **+ Title** (next to **+ Note**) adds your own heading anywhere. It's stored in `notes` with `"kind": "title"` and autosaves like a note.
+
+## Emoji filters (replaced Introvert/Outrovert)
+The sticky bar at the top has 🌿 Nature, 🪩 Disco and 📷 Street, each switched on or off; the choice is remembered in that browser. The welcome pop-up asks the same thing ("Show me", or "All of Rob, please" for everything). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.
