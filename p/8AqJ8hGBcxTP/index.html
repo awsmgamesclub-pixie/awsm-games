@@ -206,7 +206,7 @@ let notes = (D.notes || []).map(n => Object.assign({}, n));   // quote notes (se
 const ALL = []; D.days.forEach((d, di) => d.items.forEach(i => ALL.push(Object.assign({day: di}, i))));
 const all = [];   // what is showing: ALL filtered by the Nature Boy / Party Boy switch
 // categories: each photo has cats (nature / disco / street); the emojis at the top switch each one on or off
-const CATS = [['nature', '\uD83C\uDF3F', 'Nature'], ['disco', '\uD83E\uDEA9', 'Disco'], ['street', '\uD83D\uDCF7', 'Street']];
+const CATS = [['nature', '\uD83C\uDF3F', 'Nature'], ['disco', '\uD83E\uDEA9', 'Disco'], ['street', '\uD83C\uDF07', 'Street']];
 const mode = 'all';
 let catsOn = new Set(CATS.map(c => c[0]));
 try { const sv = JSON.parse(localStorage.getItem('rr-cats' + location.pathname) || 'null'); if (Array.isArray(sv)) catsOn = new Set(sv.filter(c => CATS.some(k => k[0] === c))); } catch (e) {}

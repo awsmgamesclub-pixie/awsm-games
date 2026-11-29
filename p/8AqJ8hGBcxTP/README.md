@@ -32,7 +32,7 @@ Each item has:
 | `video` | `img/<id>.mp4` (only on videos) |
 | `w`, `h`, `tw`, `fw` | original size, thumb width, full width |
 | `phone` | `true` for phone shots (lighter card style) |
-| `cats` | categories, any of `"nature"` 🌿, `"disco"` 🪩, `"street"` 📷. A photo shows when any of its categories is switched on |
+| `cats` | categories, any of `"nature"` 🌿, `"disco"` 🪩, `"street"` 🌇. A photo shows when any of its categories is switched on |
 | `group` | optional sub-heading within a day (`""` for none) |
 | `note` / `details` | caption and small grey line. Leave them `""` to hide them |
 
@@ -44,7 +44,7 @@ Each item has:
 Keep the JSON valid (double quotes, no trailing commas) or the page goes blank.
 
 ## Hearts
-Double-tap (or double-click) a photo to heart it: a heart pops and explodes into the photo's category emojis (🦋 for nature, 🪩 and/or 📷). A single tap still opens or closes the photo. Each viewer counts once per photo; their browser remembers it.
+Double-tap (or double-click) a photo to heart it: a heart pops and explodes into the photo's category emojis (🦋 for nature, 🪩 and/or 🌇). A single tap still opens or closes the photo. Each viewer counts once per photo; their browser remembers it.
 - Counts are stored on counterapi.dev (free, no account), namespace `robrob-8AqJ8hGBcxTP`, one counter per photo `id`. If that service is down, hearts just don't count; nothing else on the page breaks.
 - To see the counts, open the page once with `?hearts` on the end of the link. That device then always shows a ❤️ number on each photo and in the full-screen view. Nobody else sees the numbers.
 - To stop seeing them on a device, clear the site data for the page.
@@ -62,4 +62,4 @@ The UPLOAD_0nn headings are gone from the page. A day's `place` is shown as a bi
 On the edit link, **+ Title** (next to **+ Note**) adds your own heading anywhere. It's stored in `notes` with `"kind": "title"` and autosaves like a note.
 
 ## Emoji filters (replaced Introvert/Outrovert)
-The sticky bar at the top has 🌿 Nature, 🪩 Disco and 📷 Street, each switched on or off; the choice is remembered in that browser. The welcome pop-up is switched off; add `"popup": true` to the data to bring it back (it asks the same thing: "Show me", or "All of Rob, please"). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.
+The sticky bar at the top has 🌿 Nature, 🪩 Disco and 🌇 Street, each switched on or off; the choice is remembered in that browser. The welcome pop-up is switched off; add `"popup": true` to the data to bring it back (it asks the same thing: "Show me", or "All of Rob, please"). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.
