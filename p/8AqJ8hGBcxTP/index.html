@@ -195,20 +195,23 @@
   #cown{margin-top:28px} #cown h3{margin:0 0 4px;font-size:17px} #cown .csub{margin:0}
   #cstat{font-size:13px}
   .cnone{color:var(--mut);font-size:14px}
+  #canonw{display:flex;align-items:center;gap:10px;color:#ccc;font-size:15px;cursor:pointer;min-height:36px;margin-top:-2px}
+  #cform #canon{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none} #cname:disabled{opacity:.4}
 </style>
 </head>
 <body>
-<header><h1 id="t"></h1><p id="cred">From the creator of the original <a href="https://journals.worldnomads.com/robrobjos/" target="_blank" rel="noopener">‘The Adventures of Rob-Rob’</a></p><p id="st"></p>
+<header><h1 id="t"></h1><p id="cred">Reviving the spirit of the original <a href="https://journals.worldnomads.com/robrobjos/" target="_blank" rel="noopener">‘The Adventures of Rob-Rob’</a></p><p id="st"></p>
 
 <p id="status"></p></header>
 <div id="top"><div id="cats"></div><select id="place" aria-label="Jump to a country"></select><button id="cjump" aria-label="Comments">💬</button></div>
 <main id="m"></main>
 <div id="sentinel"></div>
 <section id="cmt" aria-labelledby="cmth">
-  <h2 id="cmth">💬 Comments<small>WIP</small></h2>
+  <h2 id="cmth">💬 Comments</h2>
   <p class="csub">Say hi to Rob. Pick <b>Public</b> to show it here, or <b>Only Rob</b> to send it privately.</p>
   <form id="cform" autocomplete="off">
     <input id="cname" maxlength="40" placeholder="Your name">
+    <label id="canonw"><input type="checkbox" id="canon"> 🙈 Post anonymously</label>
     <textarea id="ctext" maxlength="1000" placeholder="Write a comment…"></textarea>
     <div id="cvis" role="radiogroup" aria-label="Who can see it"><button type="button" data-v="pub" role="radio">🌍 Public</button><button type="button" data-v="hid" role="radio">🔒 Only Rob</button></div>
     <p id="cvhelp"></p>
@@ -850,11 +853,13 @@ async function cMod(id, act, btn) { btn.disabled = true;
 function cSetVis(v) { cVis = v; document.querySelectorAll('#cvis button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-checked', b.dataset.v === v); });
   document.getElementById('cvhelp').textContent = v === 'pub' ? 'Everyone who opens the page can read it.' : 'Locked so only Rob can read it. It won’t show on the page.'; }
 document.querySelectorAll('#cvis button').forEach(b => b.onclick = () => cSetVis(b.dataset.v)); cSetVis('pub');
-try { document.getElementById('cname').value = localStorage.getItem('rr-cname') || ''; } catch (e) {}
+const cAnon = document.getElementById('canon'), cName = document.getElementById('cname');
+cAnon.onchange = () => { cName.disabled = cAnon.checked; try { localStorage.setItem('rr-canon', cAnon.checked ? '1' : ''); } catch (e) {} };
+try { cName.value = localStorage.getItem('rr-cname') || ''; cAnon.checked = localStorage.getItem('rr-canon') === '1'; cName.disabled = cAnon.checked; } catch (e) {}
 document.getElementById('cform').onsubmit = async ev => { ev.preventDefault(); if (cBusy) return;
-  const nm = document.getElementById('cname').value.trim().slice(0, 40), tx = document.getElementById('ctext').value.trim().slice(0, 1000), msg = document.getElementById('cmsg'), btn = document.getElementById('csend');
+  const nm = cAnon.checked ? 'Anonymous' : cName.value.trim().slice(0, 40), tx = document.getElementById('ctext').value.trim().slice(0, 1000), msg = document.getElementById('cmsg'), btn = document.getElementById('csend');
   if (!tx) { msg.className = 'bad'; msg.textContent = 'Write something first.'; return; }
-  try { localStorage.setItem('rr-cname', nm); } catch (e) {}
+  if (!cAnon.checked) try { localStorage.setItem('rr-cname', nm); } catch (e) {}
   cBusy = true; btn.disabled = true; btn.textContent = 'Posting…'; msg.className = ''; msg.textContent = '';
   try { const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), c = {id, t: Date.now()};
     if (cVis === 'pub') Object.assign(c, {pub: true, name: nm, text: tx}); else c.enc = await cEncrypt({name: nm, text: tx});
