@@ -193,8 +193,6 @@
   #cform{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
   #cform input,#cform textarea{width:100%;background:#111;color:var(--fg);border:1px solid #444;border-radius:10px;padding:10px 12px;font:16px/1.4 system-ui}
   #cform textarea{min-height:90px;resize:vertical} #cform input:focus,#cform textarea:focus{outline:none;border-color:var(--acc)}
-  #cvis{display:flex;gap:8px} #cvis button{flex:1;min-height:46px;border-radius:10px;border:2px solid #444;background:#222;color:#ccc;font:600 14px system-ui;cursor:pointer;padding:4px 6px}
-  #cvis button.on{border-color:var(--acc);color:var(--fg);background:#2c2c2c}
   #cvhelp{color:var(--mut);font-size:13px;margin:-2px 0 0}
   #csend{min-height:48px;border:0;border-radius:999px;background:var(--acc);color:#111;font:700 16px system-ui;cursor:pointer} #csend:disabled{opacity:.45}
   #cmsg{font-size:14px;color:var(--mut);min-height:1em;margin:0} #cmsg.ok{color:#8fd16a} #cmsg.bad{color:#ff6b6b}
@@ -223,7 +221,7 @@
   .cm .on{display:flex;align-items:center;gap:8px;margin-top:8px;border:0;background:none;padding:0;color:var(--mut);font:12px system-ui;cursor:pointer}
   .cm .on img{width:40px;height:40px;object-fit:cover;border-radius:6px}
   #canonw{display:flex;align-items:center;gap:10px;color:#ccc;font-size:15px;cursor:pointer;min-height:36px;margin-top:-2px}
-  #cform #canon{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none} #cname:disabled{opacity:.4}
+  #cform #cpriv{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none}
 </style>
 </head>
 <body>
@@ -237,10 +235,9 @@
   <h2 id="cmth">💬 Comments</h2>
   <p class="csub">Say hi to Rob. Pick <b>Public</b> to show it here, or <b>Only Rob</b> to send it privately.</p>
   <form id="cform" autocomplete="off">
-    <input id="cname" maxlength="40" placeholder="Your name">
-    <label id="canonw"><input type="checkbox" id="canon"> 🙈 Post anonymously</label>
+    <input id="cname" maxlength="40" placeholder="Your name (optional)">
     <textarea id="ctext" maxlength="1000" placeholder="Write a comment…"></textarea>
-    <div id="cvis" role="radiogroup" aria-label="Who can see it"><button type="button" data-v="pub" role="radio">🌍 Public</button><button type="button" data-v="hid" role="radio">🔒 Only Rob</button></div>
+    <label id="canonw"><input type="checkbox" id="cpriv"> 🔒 Only Rob will see this</label>
     <p id="cvhelp"></p>
     <button id="csend" type="submit">Post comment</button>
     <p id="cmsg" aria-live="polite"></p>
@@ -970,16 +967,16 @@ async function cMod(c0, act, btn) { btn.disabled = true;
       else { d.c = d.c.filter(c => c.id !== c0.id); d.c.push(Object.assign({id: c0.id, t: c0.t, enc}, c0.p ? {p: c0.p} : {})); } },
       act === 'del' ? 'Trip page: delete a comment' : 'Trip page: hide a comment');
     cPaint(); } catch (e) { btn.disabled = false; btn.textContent = 'Failed: ' + (e.message || e); } }
-function cSetVis(v) { cVis = v; document.querySelectorAll('#cvis button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-checked', b.dataset.v === v); });
-  document.getElementById('cvhelp').textContent = v === 'pub' ? 'Everyone who opens the page can read it.' : 'Locked so only Rob can read it. It won’t show on the page.'; }
-document.querySelectorAll('#cvis button').forEach(b => b.onclick = () => cSetVis(b.dataset.v)); cSetVis('pub');
-const cAnon = document.getElementById('canon'), cName = document.getElementById('cname');
-cAnon.onchange = () => { cName.disabled = cAnon.checked; try { localStorage.setItem('rr-canon', cAnon.checked ? '1' : ''); } catch (e) {} };
-try { cName.value = localStorage.getItem('rr-cname') || ''; cAnon.checked = localStorage.getItem('rr-canon') === '1'; cName.disabled = cAnon.checked; } catch (e) {}
+// one tickbox: ticked = only Rob can read it (encrypted, never shown on the page), unticked = public. No name = "Anonymous".
+const cPrivBox = document.getElementById('cpriv'), cName = document.getElementById('cname');
+function cSetVis() { cVis = cPrivBox.checked ? 'hid' : 'pub';
+  document.getElementById('cvhelp').textContent = cPrivBox.checked ? 'Locked so only Rob can read it. It won\u2019t show on the page.' : 'Everyone who opens the page can read it. Leave your name empty to post anonymously.'; }
+cPrivBox.onchange = cSetVis; cSetVis();
+try { cName.value = localStorage.getItem('rr-cname') || ''; } catch (e) {}
 document.getElementById('cform').onsubmit = async ev => { ev.preventDefault(); if (cBusy) return;
-  const nm = cAnon.checked ? '' : cName.value.trim().slice(0, 40), tx = document.getElementById('ctext').value.trim().slice(0, 1000), msg = document.getElementById('cmsg'), btn = document.getElementById('csend');
+  const nm = cName.value.trim().slice(0, 40), tx = document.getElementById('ctext').value.trim().slice(0, 1000), msg = document.getElementById('cmsg'), btn = document.getElementById('csend');
   if (!tx) { msg.className = 'bad'; msg.textContent = 'Write something first.'; return; }
-  if (!cAnon.checked) try { localStorage.setItem('rr-cname', nm); } catch (e) {}
+  try { localStorage.setItem('rr-cname', nm); } catch (e) {}
   cBusy = true; btn.disabled = true; btn.textContent = 'Posting…'; msg.className = ''; msg.textContent = '';
   try { const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), hid = cVis !== 'pub';
     const c = hid ? {v: 1, id, enc: await cEncrypt({name: nm, text: tx})} : {v: 1, id, pub: true, name: nm, text: tx}; if (cPhoto) c.p = cPhoto;
@@ -1007,7 +1004,7 @@ async function cStart() {
   cmt.classList.add('on'); cjump.classList.add('on'); document.body.classList.add('con'); window.rrCOpen = cOpen; window.rrCCount = cCount;
   if (picking && !D.comments.key) { cStatus('💬 Comments: switching on private ones…');
     try { await cMakeKey(); } catch (e) { cErr = 'key: ' + (e.message || e); } }
-  document.querySelector('#cvis [data-v=hid]').style.display = D.comments.key ? '' : 'none';
+  document.getElementById('canonw').style.display = D.comments.key ? '' : 'none';
   await cLoadPriv();
   const [a, l] = await Promise.allSettled([cGetArch(), cGetLive()]);
   if (a.status === 'fulfilled') cArch = {c: (a.value.c || []).map(c => cClean(c)).filter(Boolean), del: a.value.del || []}; else cErr = (cErr ? cErr + '; ' : '') + (a.reason.message || a.reason);
