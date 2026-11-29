@@ -1,0 +1,211 @@
+{
+  "title": "Siem Reap food & drinks",
+  "sub": "Best eats, coffee and drinks near The Riverfront Central Hotel, Nov 2026",
+  "tip": "Short on time? Coffee at Brother Bong, lunch at Golden Pumpkin, dinner at Haven, then cocktails at Miss Wong. Haven and Sugar Palm are shut Mondays, Miss Wong too, and Cuisine Wat Damnak is shut Sundays and dinner only, so book.",
+  "area": "Siem Reap, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "The Riverfront Central Hotel",
+    "short": "Riverfront",
+    "ll": [
+      13.365473,
+      103.861747
+    ],
+    "addr": "River Rd, Phum Boeng (9V86+6MG)"
+  },
+  "places": [
+    {
+      "name": "HAVEN",
+      "area": "Chocolate Rd",
+      "ll": [
+        13.349663,
+        103.860934
+      ],
+      "notes": [
+        "Best-rated in town: modern Khmer in a garden",
+        "Training restaurant for young Cambodians. Closed Mondays"
+      ],
+      "tags": [
+        "khmer",
+        "garden",
+        "good cause"
+      ]
+    },
+    {
+      "name": "Cuisine Wat Damnak",
+      "area": "Wat Damnak",
+      "ll": [
+        13.34963,
+        103.860142
+      ],
+      "notes": [
+        "The splurge: Khmer tasting menu, dinner only 6-11pm",
+        "Book ahead, closed Sundays"
+      ],
+      "tags": [
+        "khmer",
+        "splurge",
+        "book ahead"
+      ]
+    },
+    {
+      "name": "The Sugar Palm",
+      "area": "Wat Bo",
+      "ll": [
+        13.35228,
+        103.860153
+      ],
+      "notes": [
+        "Classic Khmer in a wooden house, the fish amok is the one (takes 40 min)",
+        "Lunch and dinner, closed Mondays"
+      ],
+      "tags": [
+        "khmer",
+        "amok"
+      ]
+    },
+    {
+      "name": "Golden Pumpkin",
+      "area": "Taphul Rd",
+      "ll": [
+        13.358934,
+        103.852671
+      ],
+      "notes": [
+        "Cheap, hugely popular Khmer, good easy lunch",
+        "7am-10pm"
+      ],
+      "tags": [
+        "khmer",
+        "cheap"
+      ]
+    },
+    {
+      "name": "Mahob Cuisine",
+      "area": "Traing village",
+      "ll": [
+        13.373113,
+        103.863098
+      ],
+      "notes": [
+        "Posh Khmer, try beef with red ants",
+        "North up the river, 11:30am-10:30pm"
+      ],
+      "tags": [
+        "khmer",
+        "adventurous"
+      ]
+    },
+    {
+      "name": "Brother Bong Cafe",
+      "area": "Wat Bo",
+      "ll": [
+        13.359198,
+        103.861594
+      ],
+      "notes": [
+        "Proper roastery coffee, 10 min walk south along the river",
+        "7:15am-5pm"
+      ],
+      "tags": [
+        "coffee",
+        "walk"
+      ]
+    },
+    {
+      "name": "The Little Red Fox",
+      "area": "Hup Guan St",
+      "ll": [
+        13.35737,
+        103.856577
+      ],
+      "notes": [
+        "Popular espresso and breakfast spot near the Old Market",
+        "7am-5pm"
+      ],
+      "tags": [
+        "coffee",
+        "breakfast"
+      ]
+    },
+    {
+      "name": "Miss Wong",
+      "area": "The Lane, St 26",
+      "ll": [
+        13.354193,
+        103.858406
+      ],
+      "notes": [
+        "1920s Shanghai cocktail bar, red lanterns, dim sum",
+        "5pm-midnight, closed Mondays"
+      ],
+      "tags": [
+        "cocktails",
+        "date"
+      ]
+    },
+    {
+      "name": "Asana Old Wooden House",
+      "area": "Street 07",
+      "ll": [
+        13.355422,
+        103.854498
+      ],
+      "notes": [
+        "Cocktails in an old Khmer wooden house, own gin",
+        "4pm-midnight"
+      ],
+      "tags": [
+        "cocktails",
+        "local gin"
+      ]
+    },
+    {
+      "name": "HomeBrew Siem Reap",
+      "area": "Funky Lane",
+      "ll": [
+        13.356107,
+        103.850474
+      ],
+      "notes": [
+        "Tiny Khmer couple microbrewery, $5 for 6 tasters",
+        "Try the Dark Palm Ale and Pink Velvet. 4:30-11pm"
+      ],
+      "tags": [
+        "craft beer",
+        "cheap"
+      ]
+    },
+    {
+      "name": "IB Taphouse (Wat Bo Rd)",
+      "area": "Wat Bo",
+      "ll": [
+        13.352687,
+        103.858178
+      ],
+      "notes": [
+        "Japanese-style craft beer, coffee beer over ice cream",
+        "4-11pm, closed Mondays"
+      ],
+      "tags": [
+        "craft beer"
+      ]
+    },
+    {
+      "name": "Akas Rooftop Sky Bar",
+      "area": "Old Market",
+      "ll": [
+        13.358363,
+        103.856739
+      ],
+      "notes": [
+        "Rooftop with a pool for a sundowner",
+        "Open till midnight"
+      ],
+      "tags": [
+        "rooftop",
+        "sunset"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "title": "Siem Reap electronics",
+  "sub": "Phone, gadget and repair shops, each with time from The Riverfront Central Hotel, Nov 2026",
+  "tip": "Nearest is the cluster on National Road 6, a 6-7 min walk south of the hotel (Dara and MONi side by side). Haggle and test anything before you pay. Siem Reap is small for electronics, so for big buys Phnom Penh is better.",
+  "area": "Siem Reap, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "The Riverfront Central Hotel",
+    "short": "Riverfront",
+    "ll": [
+      13.365473,
+      103.861747
+    ],
+    "addr": "River Rd, Phum Boeng (9V86+6MG)"
+  },
+  "places": [
+    {
+      "name": "Dara Phone Shop",
+      "area": "National Road 6",
+      "ll": [
+        13.360557,
+        103.862312
+      ],
+      "notes": [
+        "Best-rated phone shop, chargers, cases, SIMs, repairs",
+        "7:30am-9pm"
+      ],
+      "tags": [
+        "phones",
+        "walk"
+      ]
+    },
+    {
+      "name": "MONi Phone Shop",
+      "area": "National Road 6",
+      "ll": [
+        13.360615,
+        103.862011
+      ],
+      "notes": [
+        "Next door to Dara, phones and accessories",
+        "8am-8:30pm"
+      ],
+      "tags": [
+        "phones",
+        "walk"
+      ]
+    },
+    {
+      "name": "Xiaomi Store",
+      "area": "Sivatha Blvd",
+      "ll": [
+        13.360705,
+        103.85498
+      ],
+      "notes": [
+        "Official Xiaomi: phones, power banks, earbuds",
+        "9am-7:30pm"
+      ],
+      "tags": [
+        "official"
+      ]
+    },
+    {
+      "name": "UFO Store",
+      "area": "Wat Bo Rd",
+      "ll": [
+        13.355651,
+        103.85967
+      ],
+      "notes": [
+        "Gadgets, cables and accessories",
+        "8am-8pm"
+      ],
+      "tags": [
+        "gadgets"
+      ]
+    },
+    {
+      "name": "Lucky Mall",
+      "area": "Sivatha Blvd",
+      "ll": [
+        13.362033,
+        103.855491
+      ],
+      "notes": [
+        "Mostly empty now but the supermarket and a few stalls have basics",
+        "Air-con fallback"
+      ],
+      "tags": [
+        "aircon"
+      ]
+    }
+  ]
+}

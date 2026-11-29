@@ -19,5 +19,26 @@
     "sub": "6 food and drink spots near Baitong Hotel, Nov 2026",
     "group": "phnom-penh",
     "tab": "🍜 Food"
+  },
+  {
+    "slug": "siem-reap-sights",
+    "title": "Siem Reap sights",
+    "sub": "9 sights near The Riverfront Central Hotel, Nov 2026",
+    "group": "siem-reap",
+    "tab": "🏛️ Sights"
+  },
+  {
+    "slug": "siem-reap-food",
+    "title": "Siem Reap food & drinks",
+    "sub": "12 food, coffee and drink spots near The Riverfront Central Hotel, Nov 2026",
+    "group": "siem-reap",
+    "tab": "🍜 Food"
+  },
+  {
+    "slug": "siem-reap-electronics",
+    "title": "Siem Reap electronics",
+    "sub": "5 phone and gadget shops near The Riverfront Central Hotel, Nov 2026",
+    "group": "siem-reap",
+    "tab": "📱 Electronics"
   }
 ]

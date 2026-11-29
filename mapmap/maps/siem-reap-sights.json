@@ -1,0 +1,177 @@
+{
+  "title": "Siem Reap sights",
+  "sub": "The main things to see, each with time from The Riverfront Central Hotel, Nov 2026",
+  "tip": "Angkor temples need a pass from the Angkor ticket office (not sold at the temples), so get it the day before or on the way. Sunrise at Angkor Wat means leaving the hotel around 4:45am by tuk-tuk; Bayon and Ta Prohm open 7:30am-5:30pm. Prek Toal is a full day: book through a tour or the hotel, go early for the birds. Dress code at temples: shoulders and knees covered.",
+  "area": "Siem Reap, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "The Riverfront Central Hotel",
+    "short": "Riverfront",
+    "ll": [
+      13.365473,
+      103.861747
+    ],
+    "addr": "River Rd, Phum Boeng (9V86+6MG)"
+  },
+  "places": [
+    {
+      "name": "Angkor Wat",
+      "area": "Angkor Park",
+      "ll": [
+        13.412469,
+        103.866986
+      ],
+      "notes": [
+        "The big one, go for sunrise (stand on the left of the main path by the pond)",
+        "Or come ~5:30pm: you can walk the moat and causeway for sunset"
+      ],
+      "tags": [
+        "must-see",
+        "sunrise",
+        "pass"
+      ],
+      "wiki": "Angkor Wat"
+    },
+    {
+      "name": "Bayon Temple",
+      "area": "Angkor Thom",
+      "ll": [
+        13.441283,
+        103.858904
+      ],
+      "notes": [
+        "216 giant smiling stone faces, quieter in the afternoon",
+        "Watch out for the monkeys, they grab stuff"
+      ],
+      "tags": [
+        "must-see",
+        "pass"
+      ],
+      "wiki": "Bayon"
+    },
+    {
+      "name": "Ta Prohm",
+      "area": "Angkor Park",
+      "ll": [
+        13.434794,
+        103.889304
+      ],
+      "notes": [
+        "The Tomb Raider temple: huge trees growing through the walls",
+        "Queues at the famous trees, go late afternoon"
+      ],
+      "tags": [
+        "must-see",
+        "jungle",
+        "pass"
+      ],
+      "wiki": "Ta Prohm"
+    },
+    {
+      "name": "Prek Toal bird sanctuary",
+      "area": "Tonle Sap lake",
+      "ll": [
+        13.199801,
+        103.628036
+      ],
+      "notes": [
+        "Huge water-bird colonies (storks, pelicans) via floating village Prek Toal",
+        "Full-day boat trip, go early, book through a tour or the hotel"
+      ],
+      "tags": [
+        "birds",
+        "day trip",
+        "boat"
+      ],
+      "wiki": "Prek Toal Bird Sanctuary"
+    },
+    {
+      "name": "Angkor National Museum",
+      "area": "Charles de Gaulle Rd",
+      "ll": [
+        13.36645,
+        103.86012
+      ],
+      "notes": [
+        "Right by the hotel, air-con, great before the temples",
+        "Gallery of 1,000 Buddhas. Open 8:30am-6pm"
+      ],
+      "tags": [
+        "walk",
+        "aircon"
+      ],
+      "wiki": "Angkor National Museum"
+    },
+    {
+      "name": "Phare, The Cambodian Circus",
+      "area": "Ring Road",
+      "ll": [
+        13.353881,
+        103.839244
+      ],
+      "notes": [
+        "Best night out in town: acrobatics, live music, a real story",
+        "Side seats are fine, book ahead"
+      ],
+      "tags": [
+        "evening",
+        "book ahead"
+      ],
+      "url": "https://pharecircus.org",
+      "wiki": "Phare, the Cambodian Circus"
+    },
+    {
+      "name": "Wat Bo",
+      "area": "Wat Bo",
+      "ll": [
+        13.356313,
+        103.861752
+      ],
+      "notes": [
+        "Peaceful working monastery, monks and old murals",
+        "Short walk down the river from the hotel"
+      ],
+      "tags": [
+        "free",
+        "walk",
+        "quiet"
+      ],
+      "wiki": "Wat Bo"
+    },
+    {
+      "name": "Old Market & Pub Street",
+      "area": "Old Market",
+      "ll": [
+        13.353782,
+        103.855192
+      ],
+      "notes": [
+        "Psar Chas market for souvenirs and food stalls (7am-9pm)",
+        "Pub Street right next door for neon, bars and noise at night"
+      ],
+      "tags": [
+        "market",
+        "nightlife"
+      ],
+      "wiki": "Psar Chaa"
+    },
+    {
+      "name": "Kampong Phluk floating village",
+      "area": "Tonle Sap lake",
+      "ll": [
+        13.212293,
+        103.9744
+      ],
+      "notes": [
+        "Stilt houses and flooded forest, best as a sunset boat trip",
+        "Watch the add-on fees (mangrove canoe, donations)"
+      ],
+      "tags": [
+        "half day",
+        "boat",
+        "sunset"
+      ],
+      "wiki": "Kampong Phluk"
+    }
+  ]
+}
