@@ -62,4 +62,4 @@ The UPLOAD_0nn headings are gone from the page. A day's `place` is shown as a bi
 On the edit link, **+ Title** (next to **+ Note**) adds your own heading anywhere. It's stored in `notes` with `"kind": "title"` and autosaves like a note.
 
 ## Emoji filters (replaced Introvert/Outrovert)
-The sticky bar at the top has 🌿 Nature, 🪩 Disco and 📷 Street, each switched on or off; the choice is remembered in that browser. The welcome pop-up asks the same thing ("Show me", or "All of Rob, please" for everything). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.
+The sticky bar at the top has 🌿 Nature, 🪩 Disco and 📷 Street, each switched on or off; the choice is remembered in that browser. The welcome pop-up is switched off; add `"popup": true` to the data to bring it back (it asks the same thing: "Show me", or "All of Rob, please"). `"switch": false` in the data hides the emojis and the pop-up and shows everything. The old `mode` field is gone; every item has `cats` instead.

@@ -234,7 +234,7 @@ function setCats(n) { catsOn = n; try { localStorage.setItem('rr-cats' + locatio
   paintCats(); filterAll(); const top = m.getBoundingClientRect().top + scrollY - 70, y = scrollY; rerender(); if (y > top) scrollTo(0, top); }
 paintCats();
 // welcome pop-up: pick which emojis you want (every time the page opens; not on the edit link)
-(() => { const pk = document.getElementById('pick'); if (!D.switch) { pk.hidden = true; return; }
+(() => { const pk = document.getElementById('pick'); if (!D.switch || !D.popup) { pk.hidden = true; return; }   // pop-up is off unless the data says "popup": true
   const sel = new Set(), go = document.getElementById('pkGo'), box = document.getElementById('pkcats');
   CATS.forEach(([c, em, name]) => { const b = document.createElement('button'); b.className = 'pkc'; b.innerHTML = `<span>${em}</span>${name}`;
     b.onclick = () => { sel.has(c) ? sel.delete(c) : sel.add(c); b.classList.toggle('on', sel.has(c));
