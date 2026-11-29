@@ -274,7 +274,8 @@ function burst(x, y, kinds) {   // the heart pops, then explodes into the photo'
               {duration: dur, easing: 'cubic-bezier(.15,.7,.35,1)', fill: 'forwards'}).onfinish = () => c.remove(); } }, 325); }
 async function heart(id, x, y) {
   const it = ALL.find(i => i.id === id), cs = (it && it.cats && it.cats.length ? it.cats : ['nature']);
-  burst(x, y, cs.map(c => (CATS.find(k => k[0] === c) || CATS[0])[1])); if (hearted[id]) return; hearted[id] = 1;
+  const BURST = {nature: '\uD83E\uDD8B'};   // nature bursts into butterflies; the others use their own emoji
+  burst(x, y, cs.map(c => BURST[c] || (CATS.find(k => k[0] === c) || CATS[0])[1])); if (hearted[id]) return; hearted[id] = 1;
   try { localStorage.setItem('rr-hearted', JSON.stringify(hearted)); } catch (e) {}
   const n = await heartApi(id, true); if (n == null) return; heartCounts[id] = n;
   if (owner) { const c = document.getElementById('c' + id); if (c) paintCount(c.querySelector('.ph'), n); if (cur >= 0 && all[cur].id === id) lbCount(id); } }
