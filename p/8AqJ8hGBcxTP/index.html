@@ -195,10 +195,9 @@
   #cown{margin-top:28px} #cown h3{margin:0 0 4px;font-size:17px} #cown .csub{margin:0}
   #cstat{font-size:13px}
   .cnone{color:var(--mut);font-size:14px}
-  /* videos (WIP): play muted on their own while on screen; 🔇/🔊 switches the sound on */
+  /* videos: play muted on their own while on screen; 🔇/🔊 switches the sound on */
   article .ph video.av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
   .snd{position:absolute;right:10px;bottom:10px;z-index:3;height:40px;min-width:40px;border:0;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:600 18px/1 system-ui;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 10px}
-  .snd small{font:700 9px system-ui;background:var(--acc);color:#111;border-radius:4px;padding:2px 4px}
   .cbtn{display:none;margin-top:8px;border:1px solid #bbb;background:transparent;color:#444;border-radius:999px;padding:0 12px;min-height:34px;font:600 13px system-ui;cursor:pointer;align-items:center;gap:5px}
   body.con .cbtn{display:inline-flex} article:not(.phone) .cbtn{color:#ccc;border-color:#555}
   #lbcm{display:none} body.con #lbcm{display:inline-block}
@@ -372,7 +371,7 @@ const BATCH = 12; let rendered = 0, curDay = -1, curGroup = null, grid = null;
 const m = document.getElementById('m');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const im = e.target;
   if (im.dataset.srcset) { im.sizes = '(max-width: 600px) 100vw, 500px'; im.srcset = im.dataset.srcset; }
-  im.src = im.dataset.src; io.unobserve(im); } }), {rootMargin: '900px 0px'});
+  im.src = im.dataset.src; io.unobserve(im); } }), {rootMargin: '2500px 0px'});   // load photos well before they scroll into view
 function addBatch() {
   const stop = Math.min(all.length, rendered + BATCH);
   for (; rendered < stop; rendered++) {
@@ -431,18 +430,20 @@ function addBatch() {
   }
 }
 const daySecs = [];
-// ---- videos (WIP): each feed video plays muted and loops while it's on screen; the 🔇 button turns its sound on
+// ---- videos: each feed video plays muted and loops while it's on screen; the 🔇 button turns its sound on
 // (one at a time). Tapping the video still opens it full screen, where it plays with sound.
 let vidSound = null;
 const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
   if (e.isIntersecting && e.intersectionRatio >= .5) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else { v.pause(); if (v === vidSound) setSound(null); } }), {threshold: [0, .5]});
+// start downloading videos a few screens before they arrive, so they're ready to play
+const vpre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; v.preload = 'auto'; if (!v.src) { v.src = v.dataset.src; v.load(); } vpre.unobserve(v); } }), {rootMargin: '2000px 0px'});
 function setSound(v) { if (vidSound && vidSound !== v) vidSound.muted = true; vidSound = v; if (v) { v.muted = false; v.play().catch(() => { v.muted = true; vidSound = null; paintSnd(); }); }
   paintSnd(); }
 function paintSnd() { document.querySelectorAll('.snd').forEach(b => { const on = b._v === vidSound; b.firstChild.textContent = on ? '\uD83D\uDD0A' : '\uD83D\uDD07'; b.setAttribute('aria-label', on ? 'Sound off' : 'Sound on'); }); }
 function autoVid(ph, i) {
   const v = document.createElement('video'); v.className = 'av'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
-  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = i.thumb; v.dataset.src = i.video; ph.appendChild(v); vio.observe(v);
-  const b = document.createElement('button'); b.className = 'snd'; b._v = v; b.innerHTML = '<span></span><small>WIP</small>';
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = i.thumb; v.dataset.src = i.video; ph.appendChild(v); vio.observe(v); vpre.observe(v);
+  const b = document.createElement('button'); b.className = 'snd'; b._v = v; b.innerHTML = '<span></span>';
   b.onclick = ev => { ev.stopPropagation(); setSound(vidSound === v ? null : v); }; ph.appendChild(b); paintSnd(); }
 const nCols = () => innerWidth <= 600 ? 1 : innerWidth < 1000 ? 2 : 3;
 function makeGrid() {
@@ -465,7 +466,7 @@ addEventListener('resize', () => {
     if (grid === g) grid = ng;
   });
 });
-const more = new IntersectionObserver(es => { if (es[0].isIntersecting && rendered < all.length) addBatch(); }, {rootMargin: '1200px 0px'});
+const more = new IntersectionObserver(es => { if (es[0].isIntersecting && rendered < all.length) addBatch(); }, {rootMargin: '3500px 0px'});
 addBatch(); more.observe(document.getElementById('sentinel'));
 // country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
 let jumping = 0;
@@ -758,7 +759,7 @@ function show(k, fromHistory) {
   document.getElementById('lbdet').textContent = (i.details || '');
   lbCount(i.id);
   lb.classList.add('on'); document.body.style.overflow = 'hidden'; if (editing) paintLb();
-  const nx = all[(cur + 1) % all.length]; if (!nx.video) { const p = new Image(); p.src = nx.full; }
+  [1, 2, -1].forEach(o => { const nx = all[(cur + o + all.length) % all.length]; if (!nx.video) { const p = new Image(); p.src = nx.full; } });   // full-size photos either side are ready before you swipe
 }
 function hideLb() { lb.classList.remove('on', 'vid'); lbimg.style.transform = ''; lbvid.pause(); document.body.style.overflow = ''; cur = -1; }
 function closeLb() { if (!lb.classList.contains('on')) return; (history.state && history.state.rr === 'photo') ? history.back() : hideLb(); }

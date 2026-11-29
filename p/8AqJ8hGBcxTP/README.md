@@ -75,5 +75,8 @@ Every photo has a 💬 button under it (and in the full-screen view) that opens 
 - **Moderating:** on `?edit` a 🔒 "Only you can see these" list appears, and every comment gets **Hide** (takes a public one off the page and locks it so only Rob can read it) and **Delete** (tap twice). Both edit `comments.json` through the GitHub key. A status line under the header says whether comments work and shows any error.
 - Limits: there's no account, so it isn't spam-proof; delete anything unwanted. jsonblob.com was tried first but browsers can't reach it ("Failed to fetch").
 
-## Videos autoplay (WIP)
-In the feed, each video plays by itself, muted and on loop, while at least half of it is on screen, and pauses when you scroll away. The 🔇 button on it turns its sound on (only one video has sound at a time). Tapping the video opens it full screen, where it plays with sound and also loops. The button carries a small WIP tag until this is shipped.
+## Videos autoplay
+In the feed, each video plays by itself, muted and on loop, while at least half of it is on screen, and pauses when you scroll away. The 🔇 button on it turns its sound on (only one video has sound at a time). Tapping the video opens it full screen, where it plays with sound and also loops.
+
+## Loading ahead
+Photos start loading about 2,500px (a few screens) before they scroll into view, more cards are added about 3,500px ahead, videos start downloading about 2,000px ahead, and the full-screen view preloads the next two and the previous photo.
