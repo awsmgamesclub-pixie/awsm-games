@@ -13,7 +13,7 @@ Rob's travel photo page, published with GitHub Pages:
 "pay this" in a voice-typed message means "post this". Rob writes from a phone without a laptop, so keep replies short, plain and mobile-friendly. Push changes live without asking (his standing preference), then give the link.
 
 ## Before anything
-1. `git pull origin main` first. Rob's phone commits straight to `main` and `staging` from the edit link (captions autosave every few seconds), so the repo changes under you.
+1. `git pull origin main` first. Rob's phone commits straight to `main` (and moves `staging` along) from the edit link (captions autosave every few seconds), so the repo changes under you.
 2. Read `p/8AqJ8hGBcxTP/README.md`: it explains the page data and is the source of truth for how the page works. Update it whenever you change how the page works.
 3. Only touch `p/8AqJ8hGBcxTP/`. Never touch `p/qiEMDSfsdYUv/` (an older camera-only page).
 
@@ -48,7 +48,7 @@ Chat attachments come at most 20 per message, named after the phone file number 
 ## Check, then push
 1. Test with Playwright at 390×844 using a `file://` URL, and route `https://api.counterapi.dev/**` to a stub. Check that there are no page errors, the new photos render in the right section, and the filters still work. Use deviceScaleFactor 1 for checks you only describe; send Rob a screenshot when it helps.
 2. Commit with a short message, then `git push origin HEAD:main HEAD:staging`.
-3. If `staging` is rejected (its history drifts because the phone commits to each branch separately): merge instead of forcing. Run `git checkout -B _stg origin/staging && git merge --no-edit <your commit>`, confirm `git diff --quiet HEAD <your commit>`, then `git push origin _stg:staging`. Never force-push.
+3. If `staging` is rejected (the edit link normally moves `staging` to `main`'s commit, but it falls back to writing `staging` separately if they ever drift): merge instead of forcing. Run `git checkout -B _stg origin/staging && git merge --no-edit <your commit>`, confirm `git diff --quiet HEAD <your commit>`, then `git push origin _stg:staging`. Never force-push.
 4. If `main` is rejected, Rob's phone saved something: `git fetch` and rebase on `origin/main`, then push again.
 5. This network can't open github.io, so say the live page updates within a minute or two instead of claiming you checked it.
 

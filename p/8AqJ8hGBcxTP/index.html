@@ -510,16 +510,23 @@ async function gh(path, opt = {}) {
   if (!r.ok) { const t = await r.text(); const err = new Error(r.status + ' ' + t.slice(0, 200)); err.status = r.status; throw err; }
   return r.json();
 }
+// write to main, then move staging to the same commit (so the two branches never drift apart);
+// if staging can't simply follow (someone changed it separately), write the file there as well
+async function writeSite(change, message) {
+  const put = async br => { for (let tries = 0; ; tries++) {
+    try { const f = await gh(`/contents/${GH_FILE}?ref=${br}`);
+      return await gh(`/contents/${GH_FILE}`, {method: 'PUT', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message, content: b64enc(change(b64dec(f.content))), sha: f.sha, branch: br})});
+    } catch (e) { if (e.status === 409 && tries < 2) continue; throw e; } } };
+  const r = await put('main');
+  try { await gh('/git/refs/heads/staging', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sha: r.commit.sha, force: false})}); }
+  catch (e) { await put('staging'); }
+}
 async function doPublish() {
   const btn = document.getElementById('pbok'); btn.disabled = true; btn.textContent = 'Publishing…';
   const n = changeList().length;
   try {
-    for (const br of GH_BRANCHES) {
-      const f = await gh(`/contents/${GH_FILE}?ref=${br}`);
-      const out = applyChanges(b64dec(f.content));
-      await gh(`/contents/${GH_FILE}`, {method: 'PUT', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({message: `Trip page: ${n} change${n > 1 ? 's' : ''} from the edit link`, content: b64enc(out), sha: f.sha, branch: br})});
-    }
+    await writeSite(src => applyChanges(src), `Trip page: ${n} change${n > 1 ? 's' : ''} from the edit link`);
     markSaved(Object.assign({}, caps), notes.map(n => Object.assign({}, n)));
     try { ['rr-remove', 'rr-notes', 'rr-caps'].forEach(k => localStorage.removeItem(k + location.pathname)); } catch (e) {}
     pubShow(`<h2>Published ✅</h2><p>Your changes are saved to the site. The live page updates in about a minute.</p>
@@ -552,14 +559,7 @@ async function runAuto() {
   autoBusy = true; autoState = 'saving'; pickStatus();
   const cp = Object.assign({}, caps), ns = notes.map(n => Object.assign({}, n));
   try {
-    for (const br of GH_BRANCHES) {
-      for (let tries = 0; ; tries++) {
-        try { const f = await gh(`/contents/${GH_FILE}?ref=${br}`);
-          await gh(`/contents/${GH_FILE}`, {method: 'PUT', headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({message: 'Trip page: notes autosaved from the edit link', content: b64enc(applyChanges(b64dec(f.content), cp, ns, new Set())), sha: f.sha, branch: br})});
-          break; } catch (e) { if (e.status === 409 && tries < 2) continue; throw e; }
-      }
-    }
+    await writeSite(src => applyChanges(src, cp, ns, new Set()), 'Trip page: notes autosaved from the edit link');
     markSaved(cp, ns);
     const left = {}; Object.keys(caps).forEach(id => { if (caps[id] !== cp[id]) left[id] = caps[id]; });
     try { Object.keys(left).length ? localStorage.setItem('rr-caps' + location.pathname, JSON.stringify(left)) : localStorage.removeItem('rr-caps' + location.pathname);
