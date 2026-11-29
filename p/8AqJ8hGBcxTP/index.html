@@ -26,6 +26,7 @@
        padding:24px max(24px,env(safe-area-inset-right)) 60px max(24px,env(safe-area-inset-left))}
   header h1{margin:0;font-size:28px}
   header p{color:var(--mut);margin:6px 0 0}
+  #cred a{color:var(--acc);text-decoration:none;font-weight:600} #cred a:hover{text-decoration:underline}
   #place{flex:1;min-width:0;max-width:260px;height:42px;appearance:none;-webkit-appearance:none;border:2px solid var(--acc);border-radius:999px;
          background:#262626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5b324' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
          color:var(--fg);font:700 15px system-ui;padding:0 36px 0 16px;cursor:pointer;text-overflow:ellipsis}
@@ -176,6 +177,7 @@
 </head>
 <body>
 <header><h1 id="t"></h1><p id="st"></p>
+<p id="cred">From the creator of the original <a href="https://journals.worldnomads.com/robrobjos/" target="_blank" rel="noopener">‘The Adventures of Rob-Rob’</a></p>
 
 <p id="status"></p></header>
 <div id="top"><div id="cats"></div><select id="place" aria-label="Jump to a country"></select></div>
