@@ -1,6 +1,6 @@
 ---
 name: rob-rob
-description: Add photos, videos, captions, country titles or other changes to Rob's trip photo page "The Adventures of Rob Rob" (p/8AqJ8hGBcxTP in awsm-games) and push it live. Use whenever Rob says "post/add/pay/put this to The Adventures of Rob Rob" (or "Rob Rob", "the trip page", "my photo page"), sends trip photos to add, or asks for a change to that page.
+description: Add photos, videos, captions, country titles or other changes to Rob's trip photo page "The Adventures of Rob Rob" (p/8AqJ8hGBcxTP in awsm-games) and push it live. Use whenever Rob says "send this to The Adventures of Rob Rob" (or post/add/put/pay, a voice-typing slip for send) (or "Rob Rob", "the trip page", "my photo page"), sends trip photos to add, or asks for a change to that page.
 ---
 
 # The Adventures of Rob Rob
@@ -10,7 +10,7 @@ Rob's travel photo page, published with GitHub Pages:
 - Edit link (Rob's captions, quote notes, titles, removals): https://awsmgamesclub-pixie.github.io/awsm-games/p/8AqJ8hGBcxTP/?edit
 - Hearts count link (only Rob's phone): add `?hearts` to the live link
 
-"pay this" in a voice-typed message means "post this". Rob writes from a phone without a laptop, so keep replies short, plain and mobile-friendly. Push changes live without asking (his standing preference), then give the link.
+"Send this to The Adventures of Rob Rob" is his main phrase; "pay this" is voice typing for "send this". Rob writes from a phone without a laptop, so keep replies short, plain and mobile-friendly. Push changes live without asking (his standing preference), then give the link.
 
 ## Before anything
 1. `git pull origin main` first. Rob's phone commits straight to `main` (and moves `staging` along) from the edit link (captions autosave every few seconds), so the repo changes under you.
