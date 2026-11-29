@@ -17,7 +17,7 @@
   h1 { font-size:18px; margin:0 0 4px; }
   .wip { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; vertical-align:middle; margin-left:6px; }
   p.sub { margin:0 0 12px; color:var(--muted); font-size:13px; }
-  p.tip { margin:0 0 12px; font-size:13px; padding:8px 10px; border-radius:8px; background:var(--card); border:1px solid var(--line); }
+  p.tip { white-space:pre-line; margin:0 0 12px; font-size:13px; padding:8px 10px; border-radius:8px; background:var(--card); border:1px solid var(--line); }
   ol { list-style:none; padding:0; margin:0; }
   li { padding:10px; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; background:var(--card); cursor:pointer; display:flex; gap:10px; }
   li:hover { border-color:var(--accent); }
@@ -190,7 +190,7 @@ function framePin(ll) {
   map.panBy([pt.x - W / 2, pt.y - (hdrH() + Math.max(60, (H - hdrH() - bottom) / 2))]);
 }
 
-if (!slug) showHome(); else fetch('maps/' + slug + '.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(build).catch(err => { console.error(err); $('title').textContent = 'Map not found'; showHome(); });
+if (!slug) showHome(); else fetch('maps/' + slug + '.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(groupUp).then(build).catch(err => { console.error(err); $('title').textContent = 'Map not found'; showHome(); });
 
 // No ?m= : list every map from maps/index.json
 function showHome() {
@@ -211,6 +211,21 @@ function showSwitch() {
     $('switch').innerHTML = sibs.map(m => `<a href="?m=${esc(m.slug)}"${m.slug === slug ? ' class="on"' : ''}>${esc(m.tab || m.title)}</a>`).join('');
     $('switch').hidden = false;
   }).catch(() => {});
+}
+
+// Maps in the same "group" open together: each map becomes a label you switch on or off, and several
+// can be on at once (e.g. 🏛️ Sights + 🍜 Food). The map you opened starts on by itself; your picks are remembered.
+function groupUp(data) {
+  if (data.layers) return data;
+  return fetch('maps/index.json').then(r => r.json()).then(all => {
+    const me = all.find(m => m.slug === slug);
+    const sibs = me && me.group ? all.filter(m => m.group === me.group) : [];
+    if (sibs.length < 2) return data;
+    const words = sibs.map(m => m.title.split(' ')), common = [];
+    for (let k = 0; words.every(w => w[k] && w[k] === words[0][k]); k++) common.push(words[0][k]);
+    return { title: common.join(' ') || data.title, sub: 'Tap the labels to show one or more at once.', area: data.area, noteLabel: data.noteLabel,
+      wip: data.wip, layers: sibs.map(m => ({ slug: m.slug, name: m.tab || m.title })), _group: me.group, _start: me.tab || me.title };
+  }).catch(() => data);
 }
 
 // A map with "layers": [{slug, name}] pulls in other maps as colour layers you can switch on and off.
@@ -237,12 +252,15 @@ function build(data) {
         const idx = data._layers.push({ name, col: L_.color || st.c, txt: st.t, rad: st.r, emo: /[a-z0-9]/i.test(emo) ? '' : emo }) - 1;
         (m.places || []).forEach(p => data.places.push(Object.assign({}, p, { _layer: idx })));
         if (!data.home && m.home) data.home = m.home;
+        if (data._group && m.tip) data._tips = (data._tips || []).concat(name + ': ' + m.tip);
+        if (data._group && m.wip !== false) data.wip = undefined;
       });
+      if (data._tips) data.tip = data._tips.join('\n\n');
       data._merged = true;
       build(data);
     });
   }
-  showSwitch();
+  if (!data._group) showSwitch();
   document.body.classList.add('mapview');
   if (data._layers) document.body.classList.add('layered');
   const places = data.places;
@@ -267,9 +285,10 @@ function build(data) {
     return `🛺 ~${Math.round(d * 2.6 + 4)} min tuk-tuk from ${home.short || home.name} (${d.toFixed(1)} km)`;
   };
   const list = $('list'), card = $('card');
-  const KEY = 'robrob-mapmap-been-' + slug;
+  const KEY = 'robrob-mapmap-been-' + (data._group || slug);
   let been = {};
   try { been = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  if (data._group) (data.layers || []).forEach(l => { try { Object.assign(been, JSON.parse(localStorage.getItem('robrob-mapmap-been-' + l.slug)) || {}); } catch (e) {} });   // keep ticks from before maps were grouped
   const markers = [], items = [];
   let openIdx = -1;
 
@@ -427,9 +446,10 @@ function build(data) {
   window._places = places;
   updateStrip(true);
   if (layers) {
-    const LKEY = 'robrob-mapmap-layers-' + slug;
-    let off = {};
-    try { off = JSON.parse(localStorage.getItem(LKEY)) || {}; } catch (e) {}
+    const LKEY = 'robrob-mapmap-layers-' + (data._group || slug);
+    let off = null;
+    try { off = JSON.parse(localStorage.getItem(LKEY)); } catch (e) {}
+    if (!off || typeof off !== 'object') { off = {}; if (data._start) layers.forEach(l => { if (l.name !== data._start) off[l.name] = true; }); }
     const box = $('layers');
     box.innerHTML = layers.map((l, li) => `<button type="button" data-l="${li}" style="${lstyle(l)}">${esc(l.name)}</button>`).join('');
     box.hidden = false;
