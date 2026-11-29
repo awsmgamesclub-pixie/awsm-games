@@ -321,8 +321,8 @@ function addBatch() {
     if (!grid) { grid = makeGrid(); daySecs[curDay].appendChild(grid); }
     const a = document.createElement('article');
     const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
-    if (i.phone) a.classList.add('phone');
-    a.innerHTML = `<div class="ph"><img alt="">${i.video ? '<div class="play"><span></span></div>' : ''}${i.phone ? '<span class="pbadge">' + PH + 'Phone</span>' : ''}</div><div class="meta"><p></p><div class="det"></div></div>`;
+    a.classList.add('phone');   // every card gets the same snapshot frame, so phone vs camera isn't shown
+    a.innerHTML = `<div class="ph"><img alt="">${i.video ? '<div class="play"><span></span></div>' : ''}</div><div class="meta"><p></p><div class="det"></div></div>`;
     const im = a.querySelector('img'); im.dataset.src = i.thumb; im.onload = () => im.classList.add('ld'); io.observe(im);
     if (!i.video && i.fw) im.dataset.srcset = `${i.thumb} ${i.tw}w, ${i.full} ${i.fw}w`;
     if (i.w && i.h) im.style.aspectRatio = i.w + '/' + i.h;   // reserve space so the page doesn't jump while loading
@@ -655,7 +655,7 @@ function show(k, fromHistory) {
   else { lb.classList.remove('vid'); lbimg.src = i.full; }
   document.getElementById('lbn').textContent = `${D.days[i.day].place || D.days[i.day].label} · ${cur + 1}/${all.length}`;
   document.getElementById('lbnote').textContent = i.note;
-  document.getElementById('lbdet').textContent = (i.phone ? '📱 ' : '') + (i.details || '');
+  document.getElementById('lbdet').textContent = (i.details || '');
   lbCount(i.id);
   lb.classList.add('on'); document.body.style.overflow = 'hidden'; if (editing) paintLb();
   const nx = all[(cur + 1) % all.length]; if (!nx.video) { const p = new Image(); p.src = nx.full; }
