@@ -83,3 +83,4 @@ Photos start loading about 2,500px (a few screens) before they scroll into view,
 
 ## Pixel Rob
 `img/rob-dance.gif` sits next to the title: a 24×30 pixel Rob (curly hair, shades, olive overshirt, white tee, navy shorts, cream sandals, pink phone) shown at 2×. It loops through dance, chill (one sip of a cocktail), wildlife (binoculars, a bird flies past), relax (swaying in a hammock between two palms, Zzz) and work (laptop), about 13 seconds in all. It's drawn by a script kept in the project files (`rob-sprite/make2.py`). It sits in the header, so it scrolls away with the page (it is not sticky).
+Pixel Rob is also the favicon (`img/favicon-32.png`, `img/favicon-64.png`), the home-screen icon (`img/apple-touch-icon.png`, `img/icon-512.png`) and the link-share picture (`img/og.png`, 1200×630, set with the og:/twitter: tags in the head). These are still frames from the dance; previews in chat apps can take a while to refresh because they cache old link previews.
