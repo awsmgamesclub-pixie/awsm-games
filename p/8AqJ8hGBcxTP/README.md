@@ -36,6 +36,9 @@ Each item has:
 | `group` | optional sub-heading within a day (`""` for none) |
 | `note` / `details` | caption and small grey line. Leave them `""` to hide them |
 
+## Reordering (edit link)
+On `?edit` every card has a ↕ handle (top left). Drag it up or down; near the top or bottom of the screen the page scrolls by itself. Drop it on the top or bottom half of another photo to go before or after it (it can move into another day). The new order autosaves to the site like captions, as the order of that day's `items`. Pending orders are kept on the phone as `rr-order` until saved.
+
 ## Common edits
 - **Remove a photo:** delete its `{...}` item from `items` (watch the commas). Delete its files in `img/`, `img/full/` and any `.mp4`. Then fix that day's `sub` count (e.g. `"3 photos · 1 video"`).
 - **Caption a photo:** set its `note`.
