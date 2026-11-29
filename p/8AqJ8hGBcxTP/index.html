@@ -195,6 +195,10 @@
   #cown{margin-top:28px} #cown h3{margin:0 0 4px;font-size:17px} #cown .csub{margin:0}
   #cstat{font-size:13px}
   .cnone{color:var(--mut);font-size:14px}
+  /* videos (WIP): play muted on their own while on screen; 🔇/🔊 switches the sound on */
+  article .ph video.av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+  .snd{position:absolute;right:10px;bottom:10px;z-index:3;height:40px;min-width:40px;border:0;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:600 18px/1 system-ui;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 10px}
+  .snd small{font:700 9px system-ui;background:var(--acc);color:#111;border-radius:4px;padding:2px 4px}
   .cbtn{display:none;margin-top:8px;border:1px solid #bbb;background:transparent;color:#444;border-radius:999px;padding:0 12px;min-height:34px;font:600 13px system-ui;cursor:pointer;align-items:center;gap:5px}
   body.con .cbtn{display:inline-flex} article:not(.phone) .cbtn{color:#ccc;border-color:#555}
   #lbcm{display:none} body.con #lbcm{display:inline-block}
@@ -234,7 +238,7 @@
 
 <div id="lb" aria-modal="true" role="dialog">
   <img id="lbimg" alt="">
-  <video id="lbvid" controls playsinline preload="metadata"></video>
+  <video id="lbvid" controls playsinline loop preload="metadata"></video>
   <div class="nav prev" title="Previous"></div><div class="nav next" title="Next"></div>
   <div class="top"><button id="lbback" aria-label="Back to the album">‹ Album</button><button id="lbx" aria-label="Close photo">×</button></div>
   <div class="bar">
@@ -389,10 +393,11 @@ function addBatch() {
     const a = document.createElement('article');
     const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
     a.classList.add('phone');   // every card gets the same snapshot frame, so phone vs camera isn't shown
-    a.innerHTML = `<div class="ph"><img alt="">${i.video ? '<div class="play"><span></span></div>' : ''}</div><div class="meta"><p></p><div class="det"></div></div>`;
+    a.innerHTML = `<div class="ph"><img alt=""></div><div class="meta"><p></p><div class="det"></div></div>`;
     const im = a.querySelector('img'); im.dataset.src = i.thumb; im.onload = () => im.classList.add('ld'); io.observe(im);
     if (!i.video && i.fw) im.dataset.srcset = `${i.thumb} ${i.tw}w, ${i.full} ${i.fw}w`;
     if (i.w && i.h) im.style.aspectRatio = i.w + '/' + i.h;   // reserve space so the page doesn't jump while loading
+    if (i.video) autoVid(a.querySelector('.ph'), i);
     a.querySelector('p').textContent = i.note; a.querySelector('.det').textContent = i.details || '';
     a.onclick = e => tapOrHeart(a, e, i.id, () => show(k)); a._k = k; a.id = 'c' + i.id;
     if (owner) showCount(a.querySelector('.ph'), i.id);
@@ -426,6 +431,19 @@ function addBatch() {
   }
 }
 const daySecs = [];
+// ---- videos (WIP): each feed video plays muted and loops while it's on screen; the 🔇 button turns its sound on
+// (one at a time). Tapping the video still opens it full screen, where it plays with sound.
+let vidSound = null;
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting && e.intersectionRatio >= .5) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else { v.pause(); if (v === vidSound) setSound(null); } }), {threshold: [0, .5]});
+function setSound(v) { if (vidSound && vidSound !== v) vidSound.muted = true; vidSound = v; if (v) { v.muted = false; v.play().catch(() => { v.muted = true; vidSound = null; paintSnd(); }); }
+  paintSnd(); }
+function paintSnd() { document.querySelectorAll('.snd').forEach(b => { const on = b._v === vidSound; b.firstChild.textContent = on ? '\uD83D\uDD0A' : '\uD83D\uDD07'; b.setAttribute('aria-label', on ? 'Sound off' : 'Sound on'); }); }
+function autoVid(ph, i) {
+  const v = document.createElement('video'); v.className = 'av'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = i.thumb; v.dataset.src = i.video; ph.appendChild(v); vio.observe(v);
+  const b = document.createElement('button'); b.className = 'snd'; b._v = v; b.innerHTML = '<span></span><small>WIP</small>';
+  b.onclick = ev => { ev.stopPropagation(); setSound(vidSound === v ? null : v); }; ph.appendChild(b); paintSnd(); }
 const nCols = () => innerWidth <= 600 ? 1 : innerWidth < 1000 ? 2 : 3;
 function makeGrid() {
   const g = document.createElement('div'); g.className = 'g'; g._h = [];
@@ -733,7 +751,7 @@ function show(k, fromHistory) {
   cur = (k + all.length) % all.length; const i = all[cur];
   if (!fromHistory) { const st = {rr: 'photo', k: cur}; opening ? history.pushState(st, '') : history.replaceState(st, ''); }
   lbvid.pause();
-  if (i.video) { lb.classList.add('vid'); lbvid.poster = i.full; if (lbvid.getAttribute('src') !== i.video) lbvid.src = i.video; }
+  if (i.video) { lb.classList.add('vid'); lbvid.poster = i.full; if (lbvid.getAttribute('src') !== i.video) lbvid.src = i.video; setSound(null); lbvid.muted = false; lbvid.play().catch(() => { lbvid.muted = true; lbvid.play().catch(() => {}); }); }
   else { lb.classList.remove('vid'); lbimg.src = i.full; }
   document.getElementById('lbn').textContent = `${D.days[i.day].place || D.days[i.day].label} · ${cur + 1}/${all.length}`;
   document.getElementById('lbnote').textContent = i.note;
