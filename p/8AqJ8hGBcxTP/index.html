@@ -258,12 +258,11 @@ async function heartApi(id, up) {
 function paintCount(el, n) { let b = el.querySelector('.hc'); if (!n) { if (b) b.remove(); return; }
   if (!b) { b = document.createElement('span'); b.className = 'hc'; el.appendChild(b); } b.textContent = '\u2764\uFE0F ' + n; }
 async function showCount(el, id) { if (!(id in heartCounts)) heartCounts[id] = await heartApi(id, false); paintCount(el, heartCounts[id]); }
-function burst(x, y) {   // the heart pops, then explodes into chickens
+function burst(x, y, kinds) {   // the heart pops, then explodes into the photo's category emojis
   const h = document.createElement('div'); h.className = 'burst'; h.textContent = '\u2764\uFE0F'; document.body.appendChild(h);
   const at = (sc, dx = 0, dy = 0, r = 0) => `translate(${x + dx}px,${y + dy}px) translate(-50%,-50%) rotate(${r}deg) scale(${sc})`;
   h.animate([{transform: at(.3), opacity: 0}, {transform: at(1.2), opacity: 1, offset: .35}, {transform: at(.95), opacity: 1, offset: .6},
              {transform: at(1.6), opacity: 0}], {duration: 775, easing: 'ease-out', fill: 'forwards'}).onfinish = () => h.remove();
-  const kinds = ['\uD83D\uDC14', '\uD83D\uDC14', '\uD83D\uDC14', '\uD83D\uDC25', '\uD83D\uDC23', '\uD83D\uDC13'];   // hens, chicks, a rooster
   setTimeout(() => { for (let n = 0; n < 26; n++) {
     const c = document.createElement('div'); c.className = 'chick'; c.textContent = kinds[n % kinds.length];
     c.style.fontSize = (20 + Math.random() * 22) + 'px'; document.body.appendChild(c);
@@ -273,7 +272,9 @@ function burst(x, y) {   // the heart pops, then explodes into chickens
                {transform: at(1, ex * .75, ey * .75 - 40, spin * .6) + ` scaleX(${flip})`, opacity: 1, offset: .55},
                {transform: at(.9, ex, ey + 120, spin) + ` scaleX(${flip})`, opacity: 0}],
               {duration: dur, easing: 'cubic-bezier(.15,.7,.35,1)', fill: 'forwards'}).onfinish = () => c.remove(); } }, 325); }
-async function heart(id, x, y) { burst(x, y); if (hearted[id]) return; hearted[id] = 1;
+async function heart(id, x, y) {
+  const it = ALL.find(i => i.id === id), cs = (it && it.cats && it.cats.length ? it.cats : ['nature']);
+  burst(x, y, cs.map(c => (CATS.find(k => k[0] === c) || CATS[0])[1])); if (hearted[id]) return; hearted[id] = 1;
   try { localStorage.setItem('rr-hearted', JSON.stringify(hearted)); } catch (e) {}
   const n = await heartApi(id, true); if (n == null) return; heartCounts[id] = n;
   if (owner) { const c = document.getElementById('c' + id); if (c) paintCount(c.querySelector('.ph'), n); if (cur >= 0 && all[cur].id === id) lbCount(id); } }
