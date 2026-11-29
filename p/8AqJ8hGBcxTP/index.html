@@ -37,7 +37,11 @@
   body{overflow-x:hidden} header p{overflow-wrap:anywhere}
   nav a.on{background:var(--acc);color:#111}
   .day{scroll-margin-top:60px}
-  .day>h2{font-size:24px;margin:34px 0 2px}
+  .day>h2,.ctitle{font-size:26px;margin:34px 0 10px}
+  .day:not(:has(>h2)){margin-top:12px}
+  input.ctin{display:block;width:100%;min-height:48px;background:#1a1a1a;color:var(--fg);border:1px dashed #555;border-radius:10px;padding:8px 12px;font:700 22px system-ui;box-sizing:border-box}
+  .ctwrap{margin:30px 0 10px} .ctwrap .qdel{margin-top:8px;border:0;border-radius:8px;padding:8px 12px;font:600 13px system-ui;cursor:pointer;background:#333;color:#fff}
+  .addw{display:contents}
   .day>.dsub{color:var(--mut);margin:0 0 6px}
   h3.grp{color:var(--acc);margin:22px 0 12px;font-size:17px}
   header,nav,main,.end{max-width:1500px;margin-left:auto;margin-right:auto}
@@ -215,10 +219,13 @@ const shown = i => mode === 'all' || i.mode === 'both' || (i.mode || 'nature') =
 document.getElementById('t').textContent = D.title;
 document.getElementById('st').textContent = D.subtitle;
 const nav = document.getElementById('nav');
+const grpOf = [];   // day index -> first day of its country run (only that one shows the country title)
 function filterAll() {
   all.length = 0; ALL.forEach(i => { if (shown(i)) all.push(i); }); document.body.dataset.mode = mode;
-  nav.innerHTML = ''; D.days.forEach((d, di) => { if (!all.some(i => i.day === di)) return;
-    const a = document.createElement('a'); a.href = '#day' + (di + 1); a.textContent = d.label; a.dataset.d = di; nav.appendChild(a); });
+  nav.innerHTML = ''; grpOf.length = 0; let last = null, start = -1;
+  D.days.forEach((d, di) => { if (!all.some(i => i.day === di)) return; const pl = d.place || d.label;
+    if (pl !== last) { last = pl; start = di; const a = document.createElement('a'); a.href = '#day' + (di + 1); a.textContent = pl; a.dataset.d = di; nav.appendChild(a); }
+    grpOf[di] = start; });
   const f = nav.querySelector('a'); if (f) f.classList.add('on');
 }
 filterAll();
@@ -294,7 +301,7 @@ function addBatch() {
     if (i.day !== curDay) {
       curDay = i.day; curGroup = null; const d = D.days[curDay];
       const sec = document.createElement('section'); sec.className = 'day'; sec.id = 'day' + (curDay + 1);
-      sec.innerHTML = '<h2></h2><p class="dsub"></p>'; sec.querySelector('h2').textContent = d.label; sec.querySelector('.dsub').textContent = [d.place ? '📍 ' + d.place : '', d.sub].filter(Boolean).join(' · ');
+      if (grpOf[curDay] === curDay) { sec.innerHTML = '<h2></h2>'; sec.querySelector('h2').textContent = d.place || d.label; }
       m.appendChild(sec); daySecs[curDay] = sec;
       sec.appendChild(addBtn(d.key)); notesAfter(d.key).forEach(n => sec.appendChild(quoteEl(n)));
     }
@@ -362,16 +369,27 @@ nav.addEventListener('click', e => {
   daySecs[di].scrollIntoView({behavior: 'smooth'});
 });
 addEventListener('scroll', () => {
-  let on = 0; daySecs.forEach((s, di) => { if (s && s.getBoundingClientRect().top < 120) on = di; });
-  nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.d === on));
+  let on = 0; const lim = innerHeight * 2 / 3; daySecs.forEach((s, di) => { if (s && s.getBoundingClientRect().top < (grpOf[di] === di ? lim : 120)) on = di; });
+  if (rendered >= all.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 8) daySecs.forEach((s, di) => { if (s) on = di; });
+  on = grpOf[on] ?? on; nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.d === on));
   const act = nav.querySelector('a.on'); if (act && (act.offsetLeft < nav.scrollLeft || act.offsetLeft + act.offsetWidth > nav.scrollLeft + nav.clientWidth)) nav.scrollLeft = act.offsetLeft - 16;
 }, {passive: true});
 
 // ---- quote notes: shown as quotes between the photos; written in edit mode (local server, or ?remove on any device)
 function notesAfter(key) { return notes.filter(n => n.after === key && (editing || n.text.trim())); }
-function addBtn(after) { const b = document.createElement('button'); b.className = 'addq'; b.textContent = '+ Note';
-  b.onclick = ev => { ev.stopPropagation(); const n = {id: 'q' + Date.now().toString(36), after, text: ''}; notes.push(n); saveNotes(); rerender(n.id); }; return b; }
+function addBtn(after) { const w = document.createElement('span'); w.className = 'addw';
+  [['+ Note', null], ['+ Title', 'title']].forEach(([lbl, kind]) => { const b = document.createElement('button'); b.className = 'addq'; b.textContent = lbl;
+    b.onclick = ev => { ev.stopPropagation(); const n = {id: 'q' + Date.now().toString(36), after, text: ''}; if (kind) n.kind = kind; notes.push(n); saveNotes(); rerender(n.id); };
+    w.appendChild(b); }); return w; }
 function quoteEl(n) {
+  if (n.kind === 'title') {   // a heading such as a new country, written from the edit link
+    if (!editing) { const h = document.createElement('h2'); h.className = 'ctitle'; h.textContent = n.text; return h; }
+    const w = document.createElement('div'); w.className = 'ctwrap'; w.dataset.q = n.id; const t = document.createElement('input'); t.className = 'ctin'; t.value = n.text;
+    t.placeholder = 'Title, e.g. a country'; t.onclick = ev => ev.stopPropagation();
+    let tm; t.oninput = () => { n.text = t.value; clearTimeout(tm); tm = setTimeout(saveNotes, 500); }; t.onblur = () => { clearTimeout(tm); saveNotes(); };
+    const del = document.createElement('button'); del.className = 'qdel'; del.textContent = 'Delete title';
+    del.onclick = () => { notes = notes.filter(x => x !== n); saveNotes(); w.remove(); };
+    w.append(t, del); return w; }
   const q = document.createElement('div'); q.className = 'quote'; q.dataset.q = n.id;
   if (!editing) { q.textContent = n.text; return q; }
   q.classList.add('ed'); const t = document.createElement('textarea'); t.value = n.text; t.placeholder = 'Write a note. It shows as a quote here, between the photos.';
@@ -389,7 +407,7 @@ function rerender(focusId) {   // rebuild what is on screen (after adding a note
   const y = scrollY, upto = rendered; m.innerHTML = ''; daySecs.length = 0; rendered = 0; curDay = -1; curGroup = null; grid = null;
   do addBatch(); while (rendered < upto);
   document.querySelectorAll('article').forEach(a => paintCard(a, a.id.slice(1))); scrollTo(0, y);
-  if (focusId) { const t = document.querySelector(`[data-q="${focusId}"] textarea`); if (t) { t.focus({preventScroll: true}); t.scrollIntoView({block: 'center'}); } }
+  if (focusId) { const t = document.querySelector(`[data-q="${focusId}"] textarea, [data-q="${focusId}"] input`); if (t) { t.focus({preventScroll: true}); t.scrollIntoView({block: 'center'}); } }
 }
 function notesChanged() { return notes.filter(n => { const o = (D.notes || []).find(x => x.id === n.id); return n.text.trim() && (!o || o.text !== n.text); }); }
 // ---- edit mode: only when this page is served by the local save server (never on the public site)
@@ -483,7 +501,7 @@ function applyChanges(src, cp = caps, ns = notes, gone = new Set(removed)) {
     day.sub = [ph ? `${ph} photo${ph > 1 ? 's' : ''}` : '', v ? `${v} video${v > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
   });
   d.days = d.days.filter(day => day.items.length);
-  d.notes = ns.filter(n => n.text.trim()).map(n => ({id: n.id, after: n.after, text: n.text.trim()}));
+  d.notes = ns.filter(n => n.text.trim()).map(n => Object.assign({id: n.id, after: n.after, text: n.text.trim()}, n.kind ? {kind: n.kind} : {}));
   return src.slice(0, i0) + 'const D = ' + JSON.stringify(d) + (semi ? ';' : '') + src.slice(e);
 }
 async function gh(path, opt = {}) {
@@ -524,7 +542,7 @@ function autoSave() { clearTimeout(autoT); autoState = 'typing'; pickStatus(); a
 function markSaved(cp, ns) {   // what is now on the site becomes the new starting point
   ALL.forEach(i => { if (i.id in cp) i.note = cp[i.id].trim(); });
   D.days.forEach(d => d.items.forEach(i => { if (i.id in cp) i.note = cp[i.id].trim(); }));
-  D.notes = ns.filter(n => n.text.trim()).map(n => ({id: n.id, after: n.after, text: n.text.trim()}));
+  D.notes = ns.filter(n => n.text.trim()).map(n => Object.assign({id: n.id, after: n.after, text: n.text.trim()}, n.kind ? {kind: n.kind} : {}));
 }
 async function runAuto() {
   autoT = null;
@@ -570,7 +588,7 @@ function show(k, fromHistory) {
   lbvid.pause();
   if (i.video) { lb.classList.add('vid'); lbvid.poster = i.full; if (lbvid.getAttribute('src') !== i.video) lbvid.src = i.video; }
   else { lb.classList.remove('vid'); lbimg.src = i.full; }
-  document.getElementById('lbn').textContent = `${D.days[i.day].label} · ${cur + 1}/${all.length}`;
+  document.getElementById('lbn').textContent = `${D.days[i.day].place || D.days[i.day].label} · ${cur + 1}/${all.length}`;
   document.getElementById('lbnote').textContent = i.note;
   document.getElementById('lbdet').textContent = (i.phone ? '📱 ' : '') + (i.details || '');
   lbCount(i.id);

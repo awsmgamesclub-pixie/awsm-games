@@ -56,3 +56,7 @@ Open the page with `?edit` on the end of the link. Each photo gets a caption box
 - Removing a photo takes it out of the data and fixes the day's count. The image files stay in `img/` (unused).
 - **Copy for Claude** is the fallback: it copies the changes as text to paste into a chat.
 - Because the phone can now commit, always `git pull` before editing these files anywhere else.
+
+## Country titles
+The UPLOAD_0nn headings are gone from the page. A day's `place` is shown as a big title only where the country changes, and the pills along the top are one per country run. `label`, `sub` and `date` are still in the data but aren't shown (the full-screen view shows the country).
+On the edit link, **+ Title** (next to **+ Note**) adds your own heading anywhere. It's stored in `notes` with `"kind": "title"` and autosaves like a note.
