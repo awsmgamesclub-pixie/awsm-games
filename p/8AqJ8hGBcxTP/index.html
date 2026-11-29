@@ -264,13 +264,21 @@ paintCats();
 // ---- hearts: double-tap/double-click a photo. Counts are stored on counterapi.dev (free, no account);
 // each viewer can heart a photo once (remembered in their browser). Only a device that has opened the
 // page with ?hearts sees the numbers (it remembers that); everyone else just sees the heart pop.
-const HEART_NS = 'robrob-8AqJ8hGBcxTP', HEART_API = 'https://api.counterapi.dev/v1/' + HEART_NS + '/';
+const HEART_NS = 'robrob-8AqJ8hGBcxTP', HEART_API = 'https://abacus.jasoncameron.dev/';   // Abacus: free counters, no account
 let owner = false; try { if (new URLSearchParams(location.search).has('hearts')) localStorage.setItem('rr-owner', '1'); owner = localStorage.getItem('rr-owner') === '1'; } catch (e) {}
-let hearted = {}; try { hearted = JSON.parse(localStorage.getItem('rr-hearted') || '{}') || {}; } catch (e) {}
+let hearted = {}; try { hearted = JSON.parse(localStorage.getItem('rr-hearted2') || '{}') || {}; } catch (e) {}
 const heartCounts = {};
-async function heartApi(id, up) {
-  try { const r = await fetch(HEART_API + encodeURIComponent(id) + (up ? '/up' : ''), {cache: 'no-store'});
-    if (!r.ok) return 0; const j = await r.json(); return +j.count || 0; } catch (e) { return null; } }
+let heartErr = '';
+async function heartApi(id, up) {   // returns the count, 0 if never hearted, or null if the counter can't be reached
+  try { const r = await fetch(HEART_API + (up ? 'hit/' : 'get/') + HEART_NS + '/' + encodeURIComponent(id), {cache: 'no-store'});
+    if (r.status === 404 && !up) return 0;
+    if (!r.ok) { heartErr = 'HTTP ' + r.status + ' ' + (await r.text()).slice(0, 80); return null; }
+    const j = await r.json(); heartErr = ''; return +(j.value ?? j.count ?? 0) || 0; } catch (e) { heartErr = String(e.message || e); return null; } }
+// owner only: a line under the header saying whether the counter works, so problems can be reported
+if (owner) addEventListener('load', async () => { const h = document.createElement('p'); h.id = 'hstat'; h.style.fontSize = '13px';
+  h.textContent = '\u2764\uFE0F Heart counter: checking\u2026'; document.querySelector('header').appendChild(h);
+  const n = await heartApi('p-75572', false);
+  h.textContent = n == null ? '\u2764\uFE0F Heart counter NOT working: ' + heartErr + ' (tell Claude this)' : '\u2764\uFE0F Heart counter working \u2713 (counts show on photos that have hearts)'; });
 function paintCount(el, n) { let b = el.querySelector('.hc'); if (!n) { if (b) b.remove(); return; }
   if (!b) { b = document.createElement('span'); b.className = 'hc'; el.appendChild(b); } b.textContent = '\u2764\uFE0F ' + n; }
 async function showCount(el, id) { if (!(id in heartCounts)) heartCounts[id] = await heartApi(id, false); paintCount(el, heartCounts[id]); }
@@ -292,8 +300,8 @@ async function heart(id, x, y) {
   const it = ALL.find(i => i.id === id), cs = (it && it.cats && it.cats.length ? it.cats : ['nature']);
   const BURST = {nature: '\uD83E\uDD8B'};   // nature bursts into butterflies; the others use their own emoji
   burst(x, y, cs.map(c => BURST[c] || (CATS.find(k => k[0] === c) || CATS[0])[1])); if (hearted[id]) return; hearted[id] = 1;
-  try { localStorage.setItem('rr-hearted', JSON.stringify(hearted)); } catch (e) {}
-  const n = await heartApi(id, true); if (n == null) return; heartCounts[id] = n;
+  try { localStorage.setItem('rr-hearted2', JSON.stringify(hearted)); } catch (e) {}
+  const n = await heartApi(id, true); if (n == null) { delete hearted[id]; try { localStorage.setItem('rr-hearted2', JSON.stringify(hearted)); } catch (e) {} return; } heartCounts[id] = n;
   if (owner) { const c = document.getElementById('c' + id); if (c) paintCount(c.querySelector('.ph'), n); if (cur >= 0 && all[cur].id === id) lbCount(id); } }
 function lbCount(id) { const s = document.getElementById('lbhc'); s.textContent = '';
   if (owner) Promise.resolve(id in heartCounts ? heartCounts[id] : heartApi(id, false)).then(n => { heartCounts[id] = n; if (cur >= 0 && all[cur].id === id) s.textContent = n ? '\u2764\uFE0F ' + n : ''; }); }
