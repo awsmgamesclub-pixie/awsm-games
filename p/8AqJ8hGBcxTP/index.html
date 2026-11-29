@@ -168,6 +168,10 @@
   #ghost img{display:block;width:100%}
   body.dragmode{user-select:none;-webkit-user-select:none}
   #pub button.go{background:var(--acc);color:#111} #pub button:disabled{opacity:.5} #pub .small{font-size:12px;color:#999}
+  /* edit link: category emojis under each photo */
+  .ecats{display:none;gap:8px;margin:6px 0 2px} .pick .ecats{display:flex}
+  .ecats button{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:#262626;font-size:21px;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
+  .ecats button.off{opacity:.35;filter:grayscale(1);border-color:#555}
 </style>
 </head>
 <body>
@@ -209,6 +213,7 @@ const D = {"title":"The Adventures of Rob Rob","subtitle":"Camera and phone, day
 let editing = false; const removed = new Set();   // edit mode state (local only)
 const pickMode = ['edit', 'remove', 'notes'].some(k => new URLSearchParams(location.search).has(k)); let picking = false;
 let caps = {}; try { caps = JSON.parse(localStorage.getItem('rr-caps' + location.pathname) || '{}') || {}; } catch (e) {}
+let cate = {}; try { cate = JSON.parse(localStorage.getItem('rr-cate' + location.pathname) || '{}') || {}; } catch (e) {}   // category edits: id -> [cats]
 let notes = (D.notes || []).map(n => Object.assign({}, n));   // quote notes (see below)
 // flatten: every item knows its day + group; the viewer browses across days
 const ALL = []; D.days.forEach((d, di) => d.items.forEach(i => ALL.push(Object.assign({day: di}, i))));
@@ -337,6 +342,16 @@ function addBatch() {
       c.value = i.id in caps ? caps[i.id] : (i.note || ''); c.onclick = ev => ev.stopPropagation();
       c.oninput = () => { caps[i.id] = c.value; try { localStorage.setItem('rr-caps' + location.pathname, JSON.stringify(caps)); } catch (e) {} autoSave(); };
       a.querySelector('.meta').appendChild(c);
+      const ec = document.createElement('div'); ec.className = 'ecats';
+      const curCats = () => (cate[i.id] || i.cats || ['nature']);
+      CATS.forEach(([cat, em, name]) => { const eb = document.createElement('button'); eb.textContent = em; eb.title = name; eb.setAttribute('aria-label', name);
+        const paint = () => { const on = curCats().includes(cat); eb.classList.toggle('off', !on); eb.setAttribute('aria-pressed', on); }; paint(); eb._paint = paint;
+        eb.onclick = ev => { ev.stopPropagation(); const n = new Set(curCats()); n.has(cat) ? n.delete(cat) : n.add(cat);
+          if (!n.size) return;   // every photo keeps at least one
+          cate[i.id] = CATS.map(k => k[0]).filter(k => n.has(k)); try { localStorage.setItem('rr-cate' + location.pathname, JSON.stringify(cate)); } catch (x) {}
+          ec.querySelectorAll('button').forEach(x => x._paint()); autoSave(); };
+        ec.appendChild(eb); });
+      a.querySelector('.meta').appendChild(ec);
       const dg = document.createElement('button'); dg.className = 'drag'; dg.textContent = '\u2195'; dg.title = 'Drag to move'; dg.setAttribute('aria-label', 'Drag to move');
       dg.onclick = ev => ev.stopPropagation(); dg.onpointerdown = ev => startDrag(ev, a, i); a.appendChild(dg); }
     a.querySelector('.meta').appendChild(addBtn(i.id));
@@ -425,10 +440,12 @@ function paintCard(a, id) { if (!a) return; a.classList.toggle('removed', remove
 function status() { const k = all.length - [...removed].filter(id => all.some(i => i.id === id)).length;
   document.getElementById('status').innerHTML = `Editing: <b>${k}</b> of ${all.length} kept · removed photos are left out next time the shared page is published · saved automatically`; }
 // ?remove on the shared link: pick photos to take out from any device; kept in this browser, then copied to Claude
+const catKey = c => CATS.map(k => k[0]).filter(k => (c || ['nature']).includes(k)).join();
+function catsChanged() { return ALL.filter(i => i.id in cate && catKey(cate[i.id]) !== catKey(i.cats)); }
 function capsChanged() { return ALL.filter(i => i.id in caps && caps[i.id].trim() !== (i.note || '').trim()); }
 function pickStatus() {
   const r = [...removed].filter(id => all.some(i => i.id === id)), b = document.getElementById('pickcopy');
-  const c = notesChanged().length, k = capsChanged().length + orderChanged().length, parts = [];
+  const c = notesChanged().length, k = capsChanged().length + orderChanged().length + catsChanged().length, parts = [];
   if (r.length) parts.push(`${r.length} photo${r.length > 1 ? 's' : ''} to remove: tap Publish`);
   const txt = c || k || notesDeleted(), st = {typing: 'Typing… saves when you pause', saving: 'Saving to the site…',
     saved: 'Saved to the site \u2713', local: 'Notes saved on this phone. Tap Publish once to connect, then they save to the site by themselves',
@@ -442,6 +459,7 @@ document.getElementById('pickcopy').onclick = async () => {
   if (r.length) t += 'Remove these from Rob Rob and republish: ' + r.join(', ');
   const c = notesChanged(); if (c.length) t += (t ? '\n\n' : '') + 'Add these quote notes to Rob Rob and republish:\n' + c.map(n => `after ${n.after}: "${n.text.trim()}"`).join('\n');
   const k = capsChanged(); if (k.length) t += (t ? '\n\n' : '') + 'Set these captions on Rob Rob and republish:\n' + k.map(i => `${i.id}: "${caps[i.id].trim()}"`).join('\n');
+  const ce = catsChanged(); if (ce.length) t += (t ? '\n\n' : '') + 'Set these categories on Rob Rob and republish:\n' + ce.map(i => `${i.id}: ${cate[i.id].join(', ')}`).join('\n');
   const o = orderChanged(); if (o.length) t += (t ? '\n\n' : '') + 'Set this photo order on Rob Rob and republish:\n' + o.map(k => `${k}: ${ord[k].join(', ')}`).join('\n');
   let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
   if (ok) { b.textContent = 'Copied, now paste it to Claude'; setTimeout(() => b.textContent = 'Copy for Claude', 4000); } else prompt('Copy this and paste it to Claude:', t);
@@ -537,6 +555,7 @@ function changeList() {
   r.forEach(id => out.push(`Remove photo <b>${esc(id)}</b>`));
   k.forEach(i => out.push(caps[i.id].trim() ? `Caption on <b>${esc(i.id)}</b>: "${esc(caps[i.id].trim())}"` : `Clear the caption on <b>${esc(i.id)}</b>`));
   c.forEach(n => out.push(`Quote note after <b>${esc(n.after)}</b>: "${esc(n.text.trim())}"`));
+  catsChanged().forEach(i => out.push(`Categories on <b>${esc(i.id)}</b>: ${cate[i.id].map(c => (CATS.find(k => k[0] === c) || ['', c])[1]).join(' ')}`));
   orderChanged().forEach(k => out.push(`New photo order in <b>${esc((D.days.find(d => d.key === k) || {}).label || k)}</b>`));
   if (notesDeleted()) out.push('Delete the quote notes you removed');
   return out;
@@ -554,13 +573,13 @@ function confirmPub() {
 }
 const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
 function b64enc(t) { const u = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
-function applyChanges(src, cp = caps, ns = notes, gone = new Set(removed), o = ord) {
+function applyChanges(src, cp = caps, ns = notes, gone = new Set(removed), o = ord, ce = cate) {
   const i0 = src.indexOf('const D = '), e = src.indexOf('\n', i0); if (i0 < 0) throw new Error('page data line not found');
   let raw = src.slice(i0 + 10, e).trim(); const semi = raw.endsWith(';'); if (semi) raw = raw.slice(0, -1);
   const d = JSON.parse(raw); applyOrder(d, o);
   d.days.forEach(day => {
     day.items = day.items.filter(it => !gone.has(it.id));
-    day.items.forEach(it => { if (it.id in cp) it.note = cp[it.id].trim(); });
+    day.items.forEach(it => { if (it.id in cp) it.note = cp[it.id].trim(); if (it.id in ce) it.cats = ce[it.id].slice(); });
     const v = day.items.filter(it => it.video).length, ph = day.items.length - v;
     day.sub = [ph ? `${ph} photo${ph > 1 ? 's' : ''}` : '', v ? `${v} video${v > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
   });
@@ -591,8 +610,8 @@ async function doPublish() {
   const n = changeList().length;
   try {
     await writeSite(src => applyChanges(src), `Trip page: ${n} change${n > 1 ? 's' : ''} from the edit link`);
-    markSaved(Object.assign({}, caps), notes.map(n => Object.assign({}, n)), JSON.parse(JSON.stringify(ord)));
-    try { ['rr-remove', 'rr-notes', 'rr-caps', 'rr-order'].forEach(k => localStorage.removeItem(k + location.pathname)); } catch (e) {}
+    markSaved(Object.assign({}, caps), notes.map(n => Object.assign({}, n)), JSON.parse(JSON.stringify(ord)), JSON.parse(JSON.stringify(cate)));
+    try { ['rr-remove', 'rr-notes', 'rr-caps', 'rr-order', 'rr-cate'].forEach(k => localStorage.removeItem(k + location.pathname)); } catch (e) {}
     pubShow(`<h2>Published ✅</h2><p>Your changes are saved to the site. The live page updates in about a minute.</p>
       <div class="row"><button class="go" id="pbok">OK</button></div>`);
     document.getElementById('pbok').onclick = () => { [...removed].forEach(id => { const a = document.getElementById('c' + id); if (a) a.remove(); }); removed.clear(); pubClose(); pickStatus(); };
@@ -610,22 +629,25 @@ document.getElementById('pickpub').onclick = confirmPub;
 // ---- autosave: captions and quote notes go to the site ~3s after you stop typing (removals still wait for Publish)
 let autoState = '', autoT = null, autoBusy = false, autoAgain = false;
 function autoSave() { clearTimeout(autoT); autoState = 'typing'; pickStatus(); autoT = setTimeout(runAuto, 3000); }
-function markSaved(cp, ns, os = {}) {   // what is now on the site becomes the new starting point
+function markSaved(cp, ns, os = {}, ce = {}) {   // what is now on the site becomes the new starting point
   Object.keys(os).forEach(k => { savedOrd[k] = os[k].join(); if (ord[k] && ord[k].join() === savedOrd[k]) delete ord[k]; }); saveOrd();
-  ALL.forEach(i => { if (i.id in cp) i.note = cp[i.id].trim(); });
+  ALL.forEach(i => { if (i.id in cp) i.note = cp[i.id].trim(); if (i.id in ce) i.cats = ce[i.id].slice(); });
+  D.days.forEach(d => d.items.forEach(i => { if (i.id in ce) i.cats = ce[i.id].slice(); }));
   D.days.forEach(d => d.items.forEach(i => { if (i.id in cp) i.note = cp[i.id].trim(); }));
   D.notes = ns.filter(n => n.text.trim()).map(n => Object.assign({id: n.id, after: n.after, text: n.text.trim()}, n.kind ? {kind: n.kind} : {}));
 }
 async function runAuto() {
   autoT = null;
-  if (!(capsChanged().length || notesChanged().length || notesDeleted() || orderChanged().length)) { autoState = autoState === 'typing' ? '' : autoState; pickStatus(); return; }
+  if (!(capsChanged().length || notesChanged().length || notesDeleted() || orderChanged().length || catsChanged().length)) { autoState = autoState === 'typing' ? '' : autoState; pickStatus(); return; }
   if (!ghTok()) { autoState = 'local'; pickStatus(); return; }
   if (autoBusy) { autoAgain = true; return; }
   autoBusy = true; autoState = 'saving'; pickStatus();
-  const cp = Object.assign({}, caps), ns = notes.map(n => Object.assign({}, n)), os = JSON.parse(JSON.stringify(ord));
+  const cp = Object.assign({}, caps), ns = notes.map(n => Object.assign({}, n)), os = JSON.parse(JSON.stringify(ord)), ce = JSON.parse(JSON.stringify(cate));
   try {
-    await writeSite(src => applyChanges(src, cp, ns, new Set(), os), 'Trip page: edits autosaved from the edit link');
-    markSaved(cp, ns, os);
+    await writeSite(src => applyChanges(src, cp, ns, new Set(), os, ce), 'Trip page: edits autosaved from the edit link');
+    markSaved(cp, ns, os, ce);
+    try { const lc = {}; Object.keys(cate).forEach(id => { if (catKey(cate[id]) !== catKey(ce[id])) lc[id] = cate[id]; }); cate = lc;
+      Object.keys(lc).length ? localStorage.setItem('rr-cate' + location.pathname, JSON.stringify(lc)) : localStorage.removeItem('rr-cate' + location.pathname); } catch (x) {}
     const left = {}; Object.keys(caps).forEach(id => { if (caps[id] !== cp[id]) left[id] = caps[id]; });
     try { Object.keys(left).length ? localStorage.setItem('rr-caps' + location.pathname, JSON.stringify(left)) : localStorage.removeItem('rr-caps' + location.pathname);
       if (!notesChanged().length && !notesDeleted()) localStorage.removeItem('rr-notes' + location.pathname); } catch (e) {}

@@ -35,7 +35,7 @@ Chat attachments come at most 20 per message, named after the phone file number 
    - `disco`: bars, cocktails, beer, parties, DJs, live music, fire shows, nights out, most selfies with drinks or friends.
    - `street`: city streets, alleys, shops, markets, street food, coffee spots, traffic, skylines, signs, architecture.
 
-   Look at every photo and choose; several categories are fine.
+   Look at every photo and choose; several categories are fine. Rob can fix any of them himself with the emoji buttons under each photo on the edit link.
 4. **Add:** `python3 .claude/skills/rob-rob/robrob.py add <DAYKEY> <path>=<number>:<cats> …` (for example `…/abc-image.jpg=75601:street,disco`). It makes the 1000px thumb and 2560px full image, inserts the photos in number order and fixes the counts.
 5. **Captions:** leave them empty (`note: ""`). Rob writes his own on the edit link. Only fill one in if he gives you the words.
 6. **Videos:** `robrob.py addvideo <DAYKEY> <file.mp4>=<number>:<cats>` (needs ffmpeg for the poster frame). Chat attachments arrive as still images, so if Rob says a photo "is a video", he has to get the actual video file to you some other way.
