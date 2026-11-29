@@ -81,5 +81,5 @@ In the feed, each video plays by itself, muted and on loop, while at least half 
 ## Loading ahead
 Photos start loading about 2,500px (a few screens) before they scroll into view, more cards are added about 3,500px ahead, videos start downloading about 2,000px ahead, and the full-screen view preloads the next two and the previous photo.
 
-## Pixel Rob (WIP)
-`img/rob-dance.gif` sits next to the title: a 24×30 pixel Rob (curly hair, shades, olive overshirt, white tee, navy shorts, cream sandals, pink phone) shown at 2×. It loops through dance, chill (one sip of a cocktail), wildlife (binoculars, a bird flies past), relax (swaying in a hammock between two palms, Zzz) and work (laptop), about 13 seconds in all. It's drawn by a script kept in the project files (`rob-sprite/make2.py`); a small WIP tag sits on it until shipped.
+## Pixel Rob
+`img/rob-dance.gif` sits next to the title: a 24×30 pixel Rob (curly hair, shades, olive overshirt, white tee, navy shorts, cream sandals, pink phone) shown at 2×. It loops through dance, chill (one sip of a cocktail), wildlife (binoculars, a bird flies past), relax (swaying in a hammock between two palms, Zzz) and work (laptop), about 13 seconds in all. It's drawn by a script kept in the project files (`rob-sprite/make2.py`). It sits in the header, so it scrolls away with the page (it is not sticky).

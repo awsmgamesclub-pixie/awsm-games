@@ -195,10 +195,9 @@
   #cown{margin-top:28px} #cown h3{margin:0 0 4px;font-size:17px} #cown .csub{margin:0}
   #cstat{font-size:13px}
   .cnone{color:var(--mut);font-size:14px}
-  /* pixel Rob next to the title (WIP): dances, chills, watches wildlife, relaxes, works, repeat */
+  /* pixel Rob next to the title (not sticky; scrolls away with the header): dances, chills, watches wildlife, relaxes, works, repeat */
   .ttl{display:flex;align-items:center;gap:10px} .robsp{flex:none;position:relative;line-height:0}
   .robsp img{width:48px;height:60px;image-rendering:pixelated;image-rendering:crisp-edges}
-  .robsp small{position:absolute;right:-6px;bottom:-4px;font:700 9px/1 system-ui;background:var(--acc);color:#111;border-radius:4px;padding:2px 4px}
   /* videos: play muted on their own while on screen; 🔇/🔊 switches the sound on */
   article .ph video.av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
   .snd{position:absolute;right:10px;bottom:10px;z-index:3;height:40px;min-width:40px;border:0;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:600 18px/1 system-ui;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 10px}
@@ -217,7 +216,7 @@
 </style>
 </head>
 <body>
-<header><div class="ttl"><h1 id="t"></h1><span class="robsp" title="Rob: dance, chill, wildlife, relax, work, repeat"><img src="img/rob-dance.gif" alt="Pixel Rob dancing" width="48" height="60"><small>WIP</small></span></div><p id="cred">Reviving the spirit of the original <a href="https://journals.worldnomads.com/robrobjos/" target="_blank" rel="noopener">‘The Adventures of Rob-Rob’</a></p><p id="st"></p>
+<header><div class="ttl"><h1 id="t"></h1><span class="robsp" title="Rob: dance, chill, wildlife, relax, work, repeat"><img src="img/rob-dance.gif" alt="Pixel Rob dancing" width="48" height="60"></span></div><p id="cred">Reviving the spirit of the original <a href="https://journals.worldnomads.com/robrobjos/" target="_blank" rel="noopener">‘The Adventures of Rob-Rob’</a></p><p id="st"></p>
 
 <p id="status"></p></header>
 <div id="top"><div id="cats"></div><select id="place" aria-label="Jump to a country"></select><button id="cjump" aria-label="Comments">💬</button></div>
