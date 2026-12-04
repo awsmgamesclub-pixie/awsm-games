@@ -31,11 +31,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="stage">
 <style>
 .left{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 32%;min-height:0;position:relative}
-#bb{width:auto;height:100%;max-width:100%;filter:drop-shadow(0 1.2em 1em rgba(0,0,0,.45))}
+#boxes{display:flex;justify-content:center;align-items:flex-end;gap:.4em;width:100%;height:100%}
+.bx{flex:1 1 0;max-width:22em;height:100%;display:flex;flex-direction:column;align-items:center;opacity:.55;transition:opacity .3s,transform .3s}
+.bx.on{opacity:1;transform:translateY(-.2em)}
+.bx svg{flex:1;min-height:0;width:100%;filter:drop-shadow(0 .8em .7em rgba(0,0,0,.45))}
+.bx .hat{display:none}.bx.megan .hat{display:block}
+.nm{font:400 24px Bungee,Impact,sans-serif;fill:#2a1040}
 .spk{transform-box:fill-box;transform-origin:center;transition:transform .09s ease-out}
 .thump .spk{transform:scale(1.13)}
-#mouth{transform-box:fill-box;transform-origin:center;transition:transform .08s}
-.talk #mouth{animation:yap .18s infinite alternate}
+.mouth{transform-box:fill-box;transform-origin:center;transition:transform .08s}
+.talk .mouth{animation:yap .18s infinite alternate}
 @keyframes yap{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
 .hat{transform-box:fill-box;transform-origin:bottom center;animation:bob 1.3s ease-in-out infinite alternate}
 @keyframes bob{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
@@ -48,23 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div class="wrap">
 <h1>Megan's Birthday Beatbox <span class="wip">WIP</span></h1>
  <div class="left" id="left">
-  <svg id="bb" viewBox="0 0 320 270" aria-label="Boombox in a party hat">
-   <defs>
-    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7cbc"/><stop offset="1" stop-color="#e0247f"/></linearGradient>
-    <radialGradient id="coneG"><stop offset="0" stop-color="#5a5a6e"/><stop offset=".6" stop-color="#22222e"/><stop offset="1" stop-color="#0e0e16"/></radialGradient>
-   </defs>
-   <g class="hat"><polygon points="160,4 132,78 188,78" fill="#ffd23f"/><polygon points="160,4 146,40 174,40" fill="#3ee0b5"/><circle cx="160" cy="6" r="9" fill="#fff"/><rect x="126" y="74" width="68" height="9" rx="4" fill="#fff"/></g>
-   <path d="M95 104 Q95 80 120 80 H200 Q225 80 225 104" fill="none" stroke="#3b1452" stroke-width="12" stroke-linecap="round"/>
-   <rect x="14" y="100" width="292" height="160" rx="26" fill="url(#bodyG)"/>
-   <rect x="14" y="100" width="292" height="14" rx="7" fill="#ffffff" opacity=".25"/>
-   <g class="spk"><circle cx="76" cy="182" r="52" fill="#3b1452"/><circle cx="76" cy="182" r="44" fill="url(#coneG)"/><circle cx="76" cy="182" r="14" fill="#ffd23f"/></g>
-   <g class="spk"><circle cx="244" cy="182" r="52" fill="#3b1452"/><circle cx="244" cy="182" r="44" fill="url(#coneG)"/><circle cx="244" cy="182" r="14" fill="#ffd23f"/></g>
-   <circle cx="142" cy="146" r="11" fill="#fff"/><circle cx="178" cy="146" r="11" fill="#fff"/>
-   <circle cx="144" cy="148" r="5.5" fill="#2a1040"/><circle cx="180" cy="148" r="5.5" fill="#2a1040"/>
-   <rect id="mouth" x="134" y="178" width="52" height="34" rx="10" fill="#2a1040" stroke="#fff" stroke-width="4"/>
-   <circle cx="148" cy="195" r="6" fill="#ff4fa3"/><circle cx="172" cy="195" r="6" fill="#ff4fa3"/>
-   <rect x="128" y="226" width="64" height="12" rx="6" fill="#3ee0b5"/>
-  </svg>
+  <div id="boxes"></div>
   <div class="mic">🎤 Listening…</div>
  </div>
 <style>
@@ -108,7 +97,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 </style>
 <div id="start">
  <h2>Megan's Birthday Beatbox</h2>
- <p>Answer a few questions and the boombox makes up a birthday rap about you!</p>
+ <p>Answer a few questions and the boombox makes up a birthday rap about you. Pass the phone round: every friend gets their own boombox, then they all sing together!</p>
  <div class="vrow"><label for="voiceSel">Rapper voice</label><select id="voiceSel"></select><button type="button" id="tryV">▶ Try</button></div>
  <button id="startBtn">▶ Drop the beat</button>
 </div>
@@ -225,16 +214,15 @@ function answerRap(raw,key,name){
  const R=cap(raw),a=f?[name+" picked "+R+", yeah, "+R+"!",cap(f)]:[R+"! "+R+"! Say it loud!",name+", that's a choice to make us proud!"];
  return a.concat(["What a pick, what a pick, give a cheer,","the best answer of the whole year!"]);
 }
-function finale(name,A){
- const L=["Now let's wrap it up, here's the birthday rap!","Everybody clap, clap, clap!"];
- L.push(name+" loves "+A.animal+" and "+A.colour+" too,",A.food+" for dinner, that's how we do!");
- L.push(A.fun+" all day and "+A.power+" for fun,",name+", you're shining like the sun!");
- L.push(name.toLowerCase()==='megan'?"Happy birthday, Megan, this is your day!":"And Megan, it's your birthday, hip hip hooray!","Happy birthday, Megan! Hip hip hooray!");
- return L;
-}
+function recap(name,A){return[
+ name+" loves "+A.animal+" and "+A.colour+" too,",A.food+" for dinner, that's how we do!",
+ A.fun+" all day and "+A.power+" for fun,",name+", you're shining like the sun!"]}
+const OUTRO=n=>[n+", that's your verse, you rapped it so well,","who's joining next? Ring the party bell!"];
+const ASK_FRIEND="A new boombox joins the party! What's your name?";
+const SONG=["Happy birthday to you","Happy birthday to you","Happy birthday dear Megan","Happy birthday to you!"];
 /* ============ end of edit area ============ */
 
-const $=s=>document.querySelector(s),stage=$('#stage'),lyr=$('#lyrics'),chipsEl=$('#chips'),form=$('#ask'),ans=$('#ans'),left=$('#left');
+const $=s=>document.querySelector(s),stage=$('#stage'),lyr=$('#lyrics'),chipsEl=$('#chips'),form=$('#ask'),ans=$('#ans'),left=$('#left'),boxesEl=$('#boxes');
 function cap(s){return s.replace(/(^|\s)\S/g,c=>c.toUpperCase())}
 function fit(){const w=innerWidth,h=innerHeight,p=w>h,W=p?h:w,H=p?w:h;
  Object.assign(stage.style,{width:W+'px',height:H+'px',transformOrigin:'top left',transform:p?'rotate(90deg) translateY(-100%)':'none'});
@@ -247,7 +235,7 @@ const KICK=[0,7,10],SNARE=[4,12];
 function noiseBuf(){const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
 let NB;
 function kick(t){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.35);v.gain.setValueAtTime(1,t);v.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(v).connect(master);o.start(t);o.stop(t+.42);
- setTimeout(()=>{left.classList.add('thump');setTimeout(()=>left.classList.remove('thump'),110)},Math.max(0,(t-ac.currentTime)*1000))}
+ setTimeout(()=>{boxesEl.classList.add('thump');setTimeout(()=>boxesEl.classList.remove('thump'),110)},Math.max(0,(t-ac.currentTime)*1000))}
 function hit(t,f,type,len,vol){const s=ac.createBufferSource();s.buffer=NB;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const v=ac.createGain();v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(fl).connect(v).connect(master);s.start(t);s.stop(t+len+.02)}
 function snare(t){hit(t,1800,'bandpass',.22,.8);const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=190;v.gain.setValueAtTime(.4,t);v.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(v).connect(master);o.start(t);o.stop(t+.13)}
 function tick(){if(!beatOn)return;while(nextT<ac.currentTime+.12){const s=step%16;
@@ -269,12 +257,58 @@ function pickVoice(){VOICES=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.
 sel.onchange=()=>{voice=VOICES.find(x=>x.name===sel.value)||voice;try{localStorage.setItem('mbbVoice',voice.name)}catch(e){}};
 $('#tryV').onclick=()=>{speechSynthesis.cancel();say("Yo Megan, it's your birthday!")};
 if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(text){return new Promise(r=>{if(!('speechSynthesis'in window)){setTimeout(r,1500);return}
- const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang='en-GB';u.rate=1.08;u.pitch=1.05;
+function vFor(p){if(!p||p.i===0||!VOICES.length)return voice;const top=VOICES.slice(0,Math.min(6,VOICES.length)),base=Math.max(0,top.indexOf(voice));return top[(base+p.i)%top.length]}
+function say(text,p=P){return new Promise(r=>{if(!('speechSynthesis'in window)){setTimeout(r,1500);return}
+ const u=new SpeechSynthesisUtterance(text),v=vFor(p);if(v)u.voice=v;u.lang='en-GB';u.rate=p&&p.rate||1.14;u.pitch=p?p.pitch:1.05;
  let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*95);speechSynthesis.speak(u)})}
 function addLine(t,cls){lyr.querySelectorAll('.now').forEach(p=>p.classList.remove('now'));const p=document.createElement('p');p.textContent=t;p.className=cls||'now';lyr.appendChild(p);while(lyr.children.length>7)lyr.firstChild.remove()}
-async function rap(lines,party){left.classList.add('talk');master.gain.value=.55;
- for(let l of lines){l=l.charAt(0).toUpperCase()+l.slice(1);addLine(l);if(party)burst(18);await say(l)}left.classList.remove('talk');master.gain.value=.9}
+async function rap(lines,party,p=P){setActive(p);p.el.classList.add('talk');master.gain.value=.55;
+ for(let n=0;n<lines.length;n++){let l=lines[n];l=l.charAt(0).toUpperCase()+l.slice(1);await onBeat();addLine(l);if(party)burst(18);await say(l,p);
+  if(n%2===1){const w=(l.match(/([A-Za-z']+)[^A-Za-z']*$/)||[])[1];if(w&&w.length>2){scratch();await say(w+'!',{i:p.i+1,pitch:Math.max(.5,p.pitch*.62),rate:1.3})}}}p.el.classList.remove('talk');master.gain.value=.9}
+async function speak(t,p=P){addLine(t,'q');p.el.classList.add('talk');await say(t,p);p.el.classList.remove('talk')}
+
+/* wait for the next beat so each line lands on the kick (TTS starts a touch late, so aim early) */
+function onBeat(){if(!beatOn||!ac)return Promise.resolve();const k=(4-step%4)%4,t=nextT+k*S16-ac.currentTime-.12;return new Promise(r=>setTimeout(r,Math.max(0,t*1000)))}
+function scratch(){if(!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=NB;f.type='bandpass';f.Q.value=4;
+ f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(3000,t+.09);f.frequency.exponentialRampToValueAtTime(500,t+.2);v.gain.setValueAtTime(.5,t);v.gain.exponentialRampToValueAtTime(.001,t+.22);
+ s.connect(f).connect(v).connect(master);s.start(t);s.stop(t+.25)}
+/* ---- boomboxes: one per rapper ---- */
+const COLS=[['#ff7cbc','#e0247f'],['#6ff0cf','#14a882'],['#ffe27a','#eaa800'],['#b99bff','#7444ec'],['#ffb27a','#ee6a12'],['#7cc8ff','#1d78dc']],PITCH=[1.05,1.3,.88,1.2,.96,1.4];
+let players=[],P=null;
+function boxSVG(i){const [a,b]=COLS[i%6];return `<svg viewBox="0 0 320 270" aria-hidden="true"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="cg${i}"><stop offset="0" stop-color="#5a5a6e"/><stop offset=".6" stop-color="#22222e"/><stop offset="1" stop-color="#0e0e16"/></radialGradient></defs>
+<g class="hat"><polygon points="160,4 132,78 188,78" fill="${i%6===2?'#ff4fa3':'#ffd23f'}"/><polygon points="160,4 146,40 174,40" fill="#3ee0b5"/><circle cx="160" cy="6" r="9" fill="#fff"/><rect x="126" y="74" width="68" height="9" rx="4" fill="#fff"/></g>
+<path d="M95 104 Q95 80 120 80 H200 Q225 80 225 104" fill="none" stroke="#3b1452" stroke-width="12" stroke-linecap="round"/>
+<rect x="14" y="100" width="292" height="160" rx="26" fill="url(#bg${i})"/><rect x="14" y="100" width="292" height="14" rx="7" fill="#fff" opacity=".25"/><rect x="88" y="104" width="144" height="31" rx="9" fill="#fff" opacity=".95"/><text class="nm" x="160" y="128" text-anchor="middle">?</text>
+${[76,244].map(x=>`<g class="spk"><circle cx="${x}" cy="182" r="52" fill="#3b1452"/><circle cx="${x}" cy="182" r="44" fill="url(#cg${i})"/><circle cx="${x}" cy="182" r="14" fill="#ffd23f"/></g>`).join('')}
+<circle cx="142" cy="146" r="11" fill="#fff"/><circle cx="178" cy="146" r="11" fill="#fff"/><circle cx="144" cy="148" r="5.5" fill="#2a1040"/><circle cx="180" cy="148" r="5.5" fill="#2a1040"/>
+<rect class="mouth" x="134" y="178" width="52" height="34" rx="10" fill="#2a1040" stroke="#fff" stroke-width="4"/><circle cx="148" cy="195" r="6" fill="#ff4fa3"/><circle cx="172" cy="195" r="6" fill="#ff4fa3"/>
+<rect x="128" y="226" width="64" height="12" rx="6" fill="#3ee0b5"/></svg>`}
+function addPlayer(){const i=players.length,el=document.createElement('div');el.className='bx';el.innerHTML=boxSVG(i);boxesEl.appendChild(el);
+ const p={i,el,name:'',A:{},pitch:PITCH[i%6]};players.push(p);setActive(p);return p}
+function nameBox(p){const t=p.el.querySelector('.nm');t.textContent=p.name.toUpperCase();t.removeAttribute('textLength');
+ if(p.name.length>8){t.setAttribute('textLength','134');t.setAttribute('lengthAdjust','spacingAndGlyphs')}
+ p.el.classList.toggle('megan',/^megan\b/i.test(p.name))}
+function setActive(p){P=p;players.forEach(x=>x.el.classList.toggle('on',x===p))}
+function pop(el,t){setTimeout(()=>{el.classList.add('thump');setTimeout(()=>el.classList.remove('thump'),160)},Math.max(0,(t-ac.currentTime)*1000))}
+
+/* ---- the birthday choir: every boombox sings a part ---- */
+function vox(t,midi,dur,vol,[f1,f2]){const f=440*2**((midi-69)/12),o=ac.createOscillator(),o2=ac.createOscillator(),l=ac.createOscillator(),ld=ac.createGain(),g=ac.createGain();
+ o.type=o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.004;l.frequency.value=5.5;ld.gain.value=f*.012;l.connect(ld);ld.connect(o.frequency);ld.connect(o2.frequency);
+ const b1=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),m2=ac.createGain();b1.type=b2.type='bandpass';b1.frequency.value=f1;b1.Q.value=5;b2.frequency.value=f2;b2.Q.value=8;m2.gain.value=.6;
+ [o,o2].forEach(x=>{x.connect(b1);x.connect(b2)});b1.connect(g);b2.connect(m2).connect(g);g.connect(master);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,t+dur*.8);g.gain.linearRampToValueAtTime(0,t+dur);
+ [o,o2,l].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
+const MEL=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
+const CH=[[0,'C'],[4,'G'],[10,'C'],[16,'F'],[20,'C'],[22,'G'],[23,'C'],[26,'']],TONE={C:[64,48,67],G:[62,43,74],F:[65,41,72]};
+async function song(){beat(false);master.gain.value=.9;const B=60/108,t0=ac.currentTime+.4,AH=[730,1090],OO=[320,870];
+ players.forEach(p=>p.el.classList.add('talk','on'));
+ let b=0;const lead=players[0].el;for(const [m,d] of MEL){vox(t0+b*B,m,d*B*.95,.2,AH);pop(lead,t0+b*B);b+=d}
+ for(let k=0;k<3;k++){const p=players[k+1],vol=p?.12:.06;
+  for(let c=0;c<CH.length-1;c++){const [s,n]=CH[c],e=CH[c+1][0];vox(t0+s*B,TONE[n][k],(e-s)*B*.97,vol,OO);if(p)pop(p.el,t0+s*B)}}
+ for(let k=4;k<players.length;k++){let bb=0;for(const [m,d] of MEL){pop(players[k].el,t0+bb*B);bb+=d}}
+ [0,6,12,19].forEach((s,i)=>setTimeout(()=>{addLine('♪ '+SONG[i]+' ♪');burst(25)},(t0-ac.currentTime+s*B)*1000));
+ await new Promise(r=>setTimeout(r,(t0-ac.currentTime+26*B)*1000+400));
+ players.forEach(p=>p.el.classList.remove('talk'));beat(true)}
 
 /* ---- listening ---- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR,rec=null,waiting=null;
@@ -287,7 +321,7 @@ $('#micBtn').onclick=()=>{micOK=!!SR;beat(false);listen()};
 if(!SR)$('#micBtn').style.display='none';
 function ask(chips){return new Promise(r=>{waiting=r;chipsEl.innerHTML='';chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>submit(c);chipsEl.appendChild(b)});
  form.classList.remove('off');ans.value='';if(micOK){beat(false);listen()}})}
-function submit(t){t=(t||'').trim();if(!t||!waiting)return;stopListen();const r=waiting;waiting=null;form.classList.add('off');chipsEl.innerHTML='';beat(true);r(t)}
+function submit(t){t=(t||'').trim();if(!t||!waiting)return;stopListen();const r=waiting;waiting=null;form.classList.add("off");ans.value="";chipsEl.innerHTML="";beat(true);r(t)}
 form.onsubmit=e=>{e.preventDefault();submit(ans.value)};
 
 function cleanName(t){t=t.toLowerCase().replace(/[^a-z\s'-]/g,'').replace(/^(hi|hello|hey|yo)\s+/,'').replace(/^(my name is|my name's|i'm|i am|it's|its|this is|we're rapping about|rapping about|call me)\s+/,'').trim();
@@ -303,17 +337,24 @@ function burst(n){for(let i=0;i<n;i++)bits.push({x:Math.random()*fx.width,y:-10,
 (function loop(){g.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.y<fx.height+20);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.a+=.1;g.save();g.translate(b.x,b.y);g.rotate(b.a);g.fillStyle=b.c;g.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);g.restore()}requestAnimationFrame(loop)})();
 
 /* ---- game ---- */
-async function game(){
- lyr.innerHTML='';await rap(INTRO,true);
- addLine(ASK_NAME,'q');left.classList.add('talk');await say(ASK_NAME);left.classList.remove('talk');
- const name=cleanName(await ask(['Megan']));
- await rap(nameRap(name),true);
- const A={};
- for(const q of QUESTIONS){const text=q.ask.replaceAll('{name}',name);addLine(text,'q');left.classList.add('talk');await say(text);left.classList.remove('talk');
-  const {raw,key}=cleanAns(await ask(q.chips));A[q.id]=raw;await rap(answerRap(raw,key,name),true)}
- horn();burst(120);await rap(finale(name,A),true);burst(160);horn();
- chipsEl.innerHTML='';const b=document.createElement('button');b.type='button';b.textContent='🎤 Rap again with a friend';b.style.background='var(--pink)';b.onclick=()=>{chipsEl.innerHTML='';game()};chipsEl.appendChild(b);
-}
+async function game(){lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();await rap(INTRO,true,p);await turn(p)}
+async function turn(p){setActive(p);
+ await speak(p.i===0?ASK_NAME:ASK_FRIEND,p);
+ const name=cleanName(await ask(p.i===0?['Megan']:[]));p.name=name;nameBox(p);
+ await rap(nameRap(name),true,p);
+ for(const q of QUESTIONS){await speak(q.ask.replaceAll('{name}',name),p);
+  const {raw,key}=cleanAns(await ask(q.chips));p.A[q.id]=raw;await rap(answerRap(raw,key,name),true,p)}
+ await rap(OUTRO(name),true,p);menu(false)}
+function menu(done){chipsEl.innerHTML='';
+ const add=(t,bg,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='background:'+bg+';color:#fff;font-size:1.15em;padding:.5em 1em';b.onclick=()=>{chipsEl.innerHTML='';fn()};chipsEl.appendChild(b)};
+ if(players.length<6)add('➕ Add a friend','var(--pink)',()=>turn(addPlayer()));
+ if(!done)add('🎉 Party finale!','#7444ec',partyFinale);else add('🔁 New party','#7444ec',game)}
+async function partyFinale(){const host=players[0];horn();burst(120);
+ await rap(["Now let's wrap it up, here's the birthday rap!","Every boombox, clap, clap, clap!"],true,host);
+ for(const p of players)await rap(recap(p.name,p.A),true,p);
+ await speak("All together now!",host);await song();
+ for(const p of players){setActive(p);p.el.classList.add('talk');burst(30);await say("Hip hip hooray!",p);p.el.classList.remove('talk')}
+ horn();burst(200);addLine("Happy birthday, Megan! 🎂");players.forEach(p=>p.el.classList.add('on'));menu(true)}
 $('#startBtn').onclick=async()=>{
  try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf();await ac.resume()}catch(e){}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
