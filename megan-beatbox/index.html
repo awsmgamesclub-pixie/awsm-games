@@ -139,6 +139,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 #recPlay{background:rgba(255,255,255,.15);color:#fff;padding:0 1em}
 #recSend{background:var(--mint);color:var(--bg);padding:0 1.1em;font-size:1.05em}
 .recinfo{opacity:.8;font-size:.9em}
+#addBtn{background:var(--pink);color:#fff;font-size:1.15em;min-height:3em;border-radius:1em;box-shadow:0 .22em 0 #a3105a;flex:none}
 .mlist.wallx{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));align-content:start;gap:.9em .5em;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;padding:.3em .1em}
 .ch{display:flex;flex-direction:column;align-items:center;gap:.15em;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;min-height:0}
 .ch .who{font:400 .78em/1.1 Bungee,Impact,sans-serif;color:var(--yel);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -182,6 +183,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
  <div class="mh"><h2>🎂 Megan's 11th Birthday Rap Card</h2><button type="button" id="mClose" aria-label="Close messages">✕</button></div>
  <p class="mstat" id="mStat">Connecting…</p>
  <div class="mlist floor" id="mList"></div>
+ <button type="button" id="addBtn">🎙 Add your birthday message</button>
  <div id="detail" hidden></div>
  <div class="rec" id="rec">
   <div class="recto" id="recTo" hidden></div>
@@ -556,8 +558,7 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   c.insertAdjacentHTML('beforeend',boxSVG(97+k,true));c.querySelector('.nm').textContent='♪ 11 ♪';
   const r=(kids[n.id]||[]).length,bb=document.createElement('div');bb.className='bub';bb.textContent=r?'💬 '+r:'';c.appendChild(bb);
   c.onclick=()=>openDetail(n.id);place(c,SLOTS[k]||{x:10+((k*37)%80),y:16,s:.25});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
- const add=document.createElement('button');add.type='button';add.className='ch add';add.innerHTML='<b>+</b><span></span>';add.querySelector('span').textContent=setupNeeded?'Needs setup':tops.length?'Add yours':'Be the first!';
- add.onclick=startAdd;place(add,SLOTS[tops.length]||{x:50,y:16,s:.3});add.style.zIndex=99;mList.appendChild(add);
+
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
 async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();getPlayer();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
@@ -619,7 +620,7 @@ function playNext(id){const {tops}=lists(),i=id==='megan'?-1:tops.findIndex(x=>x
 function startReply(n){replyTo=n.id;recTo.hidden=false;recTo.innerHTML='';const s=document.createElement('span');s.textContent='↩ Replying to '+n.n;const x=document.createElement('button');x.type='button';x.textContent='cancel';x.onclick=()=>{replyTo=null;recTo.hidden=true;resetRec()};recTo.append(s,x);
  recBtn.textContent='🎙 Record a reply';updRec();if(!recName.value)recName.focus()}
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
-function updRec(){const on=!!(replyTo||pendingFacts||adding);recName.hidden=!on;recBtn.hidden=false;$('#rec').hidden=!on}
+function updRec(){const on=!!(replyTo||pendingFacts||adding);recName.hidden=!on;recBtn.hidden=false;$('#rec').hidden=!on;$('#addBtn').hidden=on||setupNeeded}
 function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;updRec();recBtn.textContent=replyTo?'🎙 Record a reply':'🎙 Record your message';recInfo.textContent=replyTo?'Any language. Tap to start, tap to stop.':'Rap over the beat or just say happy 11th birthday, in any language. Tap to start, tap to stop.';if(0)recInfo.textContent='Rap it, sing it or just say it, any language. Start with: “Yo Megan, it\'s your 11th birthday!”'}
 /* get-ready countdown before recording, with ideas; tap again to start straight away */
 let goNow=null;const ANIMALS=['🦓','🐶','🐱','🦁','🐼','🐧','🐬','🦄','🐸','🦊','🐨','🐙','🐯','🦒','🐰'];
@@ -664,9 +665,9 @@ recSend.onclick=async()=>{if(!recBlob)return;const nm=recName.value.trim();if(!n
   if(wasNew){askCarryOn(id,nm)}else{adding=false;recTo.hidden=true;resetRec()}}
  catch(e){recInfo.textContent=(e===401||e===403)?'⚠️ Messages need a one-time database setup first.':'Could not send. Check your connection and try again.'}
  recSend.disabled=false};
-let adding=false,cardNote=null;
+let adding=false,cardNote=null;$('#addBtn').onclick=()=>startAdd();
 function startAdd(){if(setupNeeded)return;closeDetail();adding=true;replyTo=null;pendingFacts=null;recTo.hidden=true;resetRec();if(!recName.value)recName.focus()}
-function askCarryOn(id,nm){adding=false;resetRec();$('#rec').hidden=false;recName.hidden=true;recBtn.hidden=true;recInfo.textContent='';
+function askCarryOn(id,nm){adding=false;resetRec();$('#rec').hidden=false;$('#addBtn').hidden=true;recName.hidden=true;recBtn.hidden=true;recInfo.textContent='';
  recTo.hidden=false;recTo.innerHTML='';const t=document.createElement('span');t.textContent='🎂 Sent! Play the Beatbox and add your favourite things?';
  const y=document.createElement('button');y.type='button';y.textContent="Yes, let's play";y.style.cssText='background:var(--mint);color:var(--bg);text-decoration:none;padding:0 1em;border-radius:.7em;min-height:2.6em';
  const n=document.createElement('button');n.type='button';n.textContent='No thanks';
