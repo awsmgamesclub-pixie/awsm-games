@@ -149,7 +149,24 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 #recSend{background:var(--mint);color:var(--bg);padding:0 1.1em;font-size:1.05em}
 #recCont{background:#7444ec;color:#fff;padding:0 1em;font-size:1.05em}
 .recrow{flex-wrap:wrap}
-.recinfo{opacity:.8;font-size:.9em}
+.recinfo{opacity:.8;font-size:.9em;text-align:center;min-height:1.2em}
+#rec{position:absolute;inset:0;z-index:40;background:rgba(20,6,32,.65);display:flex;align-items:flex-end;justify-content:center;padding:1em}
+.rsheet{position:relative;width:100%;max-width:26em;background:var(--card);border-radius:1.3em;padding:1.3em 1.1em 1.1em;display:flex;flex-direction:column;align-items:center;gap:.75em;box-shadow:0 -.5em 2em rgba(0,0,0,.4)}
+.rsheet .x{position:absolute;top:.5em;right:.5em;background:rgba(255,255,255,.15);color:#fff;min-width:2.6em}
+#recHead{font:400 1.35em/1.15 Bungee,Impact,sans-serif;color:var(--yel);margin:.2em 2em 0;text-align:center}
+#recName{font:900 1.3em Nunito;text-align:center;padding:.5em;border-radius:.8em;border:.15em solid var(--pink);width:100%;min-height:2.6em}
+#recNext,#recSend{background:var(--pink);color:#fff;font-size:1.3em;width:100%;min-height:2.8em;border-radius:.9em;box-shadow:0 .2em 0 #a3105a}
+#recSend{background:var(--mint);color:var(--bg);box-shadow:0 .2em 0 #0f8a6a}
+#recBtn{flex:none!important;width:7.5em;height:7.5em;min-height:7.5em;border-radius:50%;background:var(--pink);color:#fff;font:900 1.25em/1.2 Nunito;box-shadow:0 0 0 .4em rgba(255,79,163,.25)}
+#typeLink,#recCont{background:none;color:var(--mint);text-decoration:underline;min-height:2.4em;font-size:1em}
+#recCont{color:#c9b6ff}
+.recrow button{background:rgba(255,255,255,.12);color:#fff;padding:0 1em}
+#rec[data-step=name] :is(#recBtn,#recText,#typeLink,#recSend,.recrow,#recCont){display:none!important}
+#rec[data-step=rec] :is(#recName,#recNext,#recText,#recSend,.recrow,#recCont){display:none!important}
+#rec[data-step=type] :is(#recName,#recNext,#recBtn,#typeLink,.recrow){display:none!important}
+#rec[data-step=done] :is(#recName,#recNext,#recBtn,#recText,#typeLink){display:none!important}
+#rec[data-step=sent] .rsheet>:not(#recHead,#recInfo){display:none!important}
+#rec.reply #recCont{display:none!important}
 #addBtn{display:none!important;background:var(--pink);color:#fff;font-size:1.15em;min-height:3em;border-radius:1em;box-shadow:0 .22em 0 #a3105a;flex:none}
 .mlist.wallx{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));align-content:start;gap:.9em .5em;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;padding:.3em .1em}
 .ch{display:flex;flex-direction:column;align-items:center;gap:.15em;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;min-height:0}
@@ -171,6 +188,8 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 @keyframes dspin{0%{transform:perspective(400px) rotateY(0)}100%{transform:perspective(400px) rotateY(360deg)}}
 .floor .ch.add{width:5.5em;min-height:0;height:3em;border-radius:50%;transform:translate(-50%,-80%);border-color:var(--mint)}
 .floor .ch.add b{animation:pulse 1.33s infinite}
+.fq{position:absolute;left:var(--x);top:-8%;width:62%;transform:translateX(-50%);z-index:1;pointer-events:none;text-align:center;font:italic 900 .95em/1.25 Nunito;color:#fff;text-shadow:0 .1em .4em rgba(0,0,0,.6);opacity:0;animation:qfall 16s linear var(--d) infinite}
+@keyframes qfall{0%{top:-8%;opacity:0}12%{opacity:.75}70%{opacity:.45}100%{top:92%;opacity:0}}
 .spot{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*1em);width:12.5em;height:5em;border-radius:50%;border:.2em solid var(--mint);color:#fff;
  background:radial-gradient(ellipse at 50% 50%,rgba(62,224,181,.6),rgba(62,224,181,.15) 60%,rgba(62,224,181,0) 72%);box-shadow:0 0 1.4em rgba(62,224,181,.8),inset 0 0 1em rgba(62,224,181,.6);
  display:flex;align-items:center;justify-content:center;animation:spotglow 1.33s ease-in-out infinite alternate;padding:0}
@@ -201,13 +220,23 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
  <div class="mlist floor" id="mList"></div>
  <button type="button" id="addBtn">🎙 Add your birthday message</button>
  <div id="detail" hidden></div>
- <div class="rec" id="rec">
-  <div class="recto" id="recTo" hidden></div>
-  <input id="recName" placeholder="Your name, e.g. Uncle Rob" maxlength="24" aria-label="Your name">
-  <textarea id="recText" rows="2" maxlength="400" placeholder="✍️ Don't want to rap? Type your message here instead" aria-label="Type your message"></textarea>
-  <div class="recrow"><button type="button" id="recBtn">🎙 Record your rap</button><button type="button" id="recPlay" hidden>▶ Hear it</button><button type="button" id="recSend" hidden>Send 💌</button><button type="button" id="recCont" hidden>Continue ➜</button></div>
-  <div class="recinfo" id="recInfo">Rap it, sing it or just say it, any language. Start with: “Yo Megan, it's your 11th birthday!”</div>
+ <div class="rec" id="rec" hidden data-step="name">
+  <div class="rsheet">
+   <button type="button" class="x" id="recX" aria-label="Cancel">✕</button>
+   <div class="recto" id="recTo" hidden></div>
+   <h3 id="recHead">What's your name?</h3>
+   <input id="recName" placeholder="e.g. Uncle Rob" maxlength="24" aria-label="Your name" enterkeyhint="next">
+   <button type="button" id="recNext">Next ➜</button>
+   <button type="button" id="recBtn">🎙<br>Record</button>
+   <textarea id="recText" rows="3" maxlength="400" placeholder="Type your birthday message…" aria-label="Type your message"></textarea>
+   <button type="button" id="typeLink">✍️ or type it instead</button>
+   <button type="button" id="recSend">Send 💌</button>
+   <div class="recrow"><button type="button" id="recPlay">▶ Hear it</button><button type="button" id="recRedo">↺ Redo</button></div>
+   <button type="button" id="recCont">🎮 Play the game too</button>
+   <div class="recinfo" id="recInfo"></div>
+  </div>
  </div>
+
 </div>
 </div>
 
@@ -586,6 +615,9 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   const r=(kids[n.id]||[]).length,par=n.r&&notes[n.r],bb=document.createElement('div');bb.className='bub';bb.textContent=par?'↩ '+par.n:r?'💬 '+r:'';c.appendChild(bb);
   c.onclick=()=>openDetail(n.id);place(c,SLOTS[k]||{x:10+((k*37)%80),y:16,s:.25});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
 
+ /* typed messages drift down through the background */
+ const qs=tops.filter(n=>n.m).slice(-12);qs.forEach((n,i)=>{const q=document.createElement('div');q.className='fq';q.textContent='“'+n.m.slice(0,90)+(n.m.length>90?'…':'')+'” · '+n.n;
+  q.style.setProperty('--x',(38+((i*23)%25))+'%');q.style.setProperty('--d',(-i*(16/Math.max(qs.length,1))).toFixed(1)+'s');mList.appendChild(q)});
  const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Join the party');
  sp.innerHTML='<span>🎉 Join the party!</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=150;sp.onclick=()=>startAdd();mList.appendChild(sp);
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
@@ -652,11 +684,22 @@ async function playGame(){closeDetail();msgs.hidden=true;$('#rec').hidden=true;i
 /* carry on to the next boombox on the floor */
 function playNext(id){const {tops}=lists(),i=id==='megan'?-1:tops.findIndex(x=>x.id===id),n=tops[i+1];if(!n||detail.hidden)return;
  setTimeout(()=>{if(now||detail.hidden)return;openDetail(n.id);const b=detail.querySelector('.crow button');if(b)b.click()},900)}
-function startReply(n){replyTo=n.id;recTo.hidden=false;recTo.innerHTML='';const s=document.createElement('span');s.textContent='↩ Replying to '+n.n;const x=document.createElement('button');x.type='button';x.textContent='cancel';x.onclick=()=>{replyTo=null;recTo.hidden=true;resetRec()};recTo.append(s,x);
- recBtn.textContent='🎙 Record a reply';updRec();if(!recName.value)recName.focus()}
+function startReply(n){replyTo=n.id;recTo.hidden=true;resetRec()}
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
-function updRec(){const on=!!(replyTo||pendingFacts||adding);recName.hidden=!on;recText.hidden=!on;recBtn.hidden=false;$('#rec').hidden=!on;$('#addBtn').hidden=on||setupNeeded}
-function resetRec(){recBlob=null;recText.value='';recPlay.hidden=recSend.hidden=true;$('#recCont').hidden=true;updRec();recBtn.textContent=replyTo?'🎙 Record a reply':'🎙 Record your message';recInfo.textContent=replyTo?'Any language. Tap to start, tap to stop.':'Rap over the beat or just say happy 11th birthday, in any language. Tap to start, tap to stop.';if(0)recInfo.textContent='Rap it, sing it or just say it, any language. Start with: “Yo Megan, it\'s your 11th birthday!”'}
+function setStep(st){const r=$('#rec');r.dataset.step=st;r.classList.toggle('reply',!!replyTo||!!pendingFacts);
+ const who=replyTo&&notes[replyTo]?notes[replyTo].n:'';
+ $('#recHead').textContent=st==='name'?(who?'Reply to '+who+'. What\'s your name?':"What's your name?"):st==='rec'?(who?'Record your reply to '+who:'Say happy 11th birthday to Megan! 🎂'):st==='type'?'Type your message':st==='done'?'Sounds great! Send it?':'Sent! 🎂';
+ if(st==='rec'){recBtn.innerHTML='🎙<br>Record';recInfo.textContent=who?'':'Rap it, sing it or just say it. Any language!'}
+ if(st==='type'){recInfo.textContent='';setTimeout(()=>recText.focus(),50)}
+ if(st==='name'){recInfo.textContent='';setTimeout(()=>recName.focus(),50)}}
+function updRec(){const on=!!(replyTo||pendingFacts||adding);$('#rec').hidden=!on;$('#addBtn').hidden=true}
+function resetRec(){recBlob=null;recText.value='';recPlay.hidden=recSend.hidden=false;$('#recCont').hidden=false;updRec();setStep(recName.value.trim()&&(pendingFacts)?'rec':'name')}
+$('#recNext').onclick=()=>{const nm=recName.value.trim();if(!nm){recInfo.textContent='Pop your name in 👆';return}if(rude(nm)){recInfo.textContent="Let's keep names nice and clean!";return}LSset('mbbName',nm);setStep('rec')};
+recName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#recNext').click()}});
+$('#typeLink').onclick=()=>setStep('type');
+$('#recRedo').onclick=()=>{recBlob=null;setStep('rec')};
+$('#recX').onclick=()=>{if(goNow)goNow();if(mr&&mr.state==='recording'){mr.onstop=null;try{mr.stop();mr.stream.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(recTick);recBtn.classList.remove('on','ready','num');if(ac)beat(false)}
+ adding=false;replyTo=null;pendingFacts=null;recBlob=null;recTo.hidden=true;updRec()};
 /* get-ready countdown before recording, with ideas; tap again to start straight away */
 let goNow=null;const ANIMALS=['🦓','🐶','🐱','🦁','🐼','🐧','🐬','🦄','🐸','🦊','🐨','🐙','🐯','🦒','🐰'];
 function beep(f,d){try{ensureAC();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
@@ -679,7 +722,7 @@ recBtn.onclick=async()=>{
  mr=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
  mr.onstop=()=>{clearInterval(recTick);if(tap){try{master.disconnect(tap)}catch(e){}}if(ac){beat(false);master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.baked=baked;recBlob.secs=Math.max(1,Math.round((Date.now()-recStart)/1000)-(autoQuiet?29:0));
-  recBtn.textContent='🎙 Redo';recPlay.hidden=recSend.hidden=false;$('#recCont').hidden=!!(replyTo||pendingFacts);recInfo.textContent=(autoQuiet?'Stopped after 30 seconds of quiet. ':'')+'Have a listen, then send it! ('+recBlob.secs+' sec)'};
+  setStep('done');recPlay.hidden=recSend.hidden=false;$('#recCont').hidden=!!(replyTo||pendingFacts);recInfo.textContent=(autoQuiet?'Stopped after 30 seconds of quiet. ':'')+'Have a listen, then send it! ('+recBlob.secs+' sec)'};
  if(!replyTo){ensureAC();master.gain.value=.3;beat(true)}
  await countdown(replyTo?3:5);if(!stream.active)return;
  mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;$('#recCont').hidden=true;recInfo.textContent='🔴 Recording, go for it!';
@@ -687,7 +730,7 @@ recBtn.onclick=async()=>{
  let mic=null,mbuf=null,quietSince=Date.now(),autoQuiet=false;try{ensureAC();const src=ac.createMediaStreamSource(stream);mic=ac.createAnalyser();mic.fftSize=1024;src.connect(mic);mbuf=new Float32Array(mic.fftSize)}catch(e){}
  const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);
   if(mic){mic.getFloatTimeDomainData(mbuf);let e=0;for(const v of mbuf)e+=v*v;if(Math.sqrt(e/mbuf.length)>.03)quietSince=Date.now()}
-  const q=(Date.now()-quietSince)/1000;if(q>=30){autoQuiet=true;mr.stop();return}recBtn.textContent='⏺ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · tap to stop';if(q>=20)recInfo.textContent='All quiet… stopping in '+Math.ceil(30-q)+' unless you say something.';else if(s>=60)recInfo.textContent='Just so you know, it\'s over a minute now. Carry on if you like!';if(s>=270)mr.stop()};tick();recTick=setInterval(tick,250)};
+  const q=(Date.now()-quietSince)/1000;if(q>=30){autoQuiet=true;mr.stop();return}recBtn.innerHTML='⏹<br>'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(q<20&&s<60)recInfo.textContent='Recording… tap to stop';if(q>=20)recInfo.textContent='All quiet… stopping in '+Math.ceil(30-q)+' unless you say something.';else if(s>=60)recInfo.textContent='Just so you know, it\'s over a minute now. Carry on if you like!';if(s>=270)mr.stop()};tick();recTick=setInterval(tick,250)};
 recPlay.onclick=()=>{if(recBlob){const a=new Audio(URL.createObjectURL(recBlob)),end=recBlob.secs+.5;a.ontimeupdate=()=>{if(a.currentTime>end)a.pause()};a.play().catch(()=>{})}};
 async function sendNote(nm,facts){const txt=recText.value.trim().slice(0,400);if(txt&&rude(txt))throw 'rude';
  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);let r;
@@ -698,18 +741,18 @@ async function sendNote(nm,facts){const txt=recText.value.trim().slice(0,400);if
  r=await fetch(MDB+'/notes/'+id+'.json',{method:'PUT',body:JSON.stringify({n:nm.slice(0,24),d:recBlob?recBlob.secs:0,m:txt||null,r:replyTo||'',b:(recBlob&&!replyTo&&recBlob.baked)?1:0,a:(!replyTo&&facts)?Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,String(v).slice(0,30)])):null,t:{'.sv':'timestamp'}})});if(!r.ok)throw r.status;
  const my=mine();my.push(id);LSset('mbbMine',JSON.stringify(my));return id}
 function sendErr(e){recInfo.textContent=e==='rude'?"Let's keep the message kind and clean!":e==='empty'?'Record or type a message first 👆':e==='big'?'That one is too long to save, sorry. Could you record it again a bit shorter?':(e===401||e===403)?'⚠️ Messages need a one-time database setup first.':'Could not send. Check your connection and try again.'}
-function sentOK(){replyTo=null;pendingFacts=null;adding=false;burst(60);render();recTo.hidden=true;resetRec();recInfo.textContent='Sent! 🎂 Megan will love it on her 11th birthday.';$('#rec').hidden=false;recBtn.hidden=true;recName.hidden=true;setTimeout(()=>{if(!adding&&!replyTo&&!pendingFacts&&!(mr&&mr.state==='recording'))resetRec()},4000)}
+function sentOK(){replyTo=null;pendingFacts=null;burst(80);render();recBlob=null;recText.value='';$('#rec').hidden=false;setStep('sent');recInfo.textContent='Megan will love it on her 11th birthday. Look for your boombox on the dance floor!';adding=true;setTimeout(()=>{if($('#rec').dataset.step==='sent'){adding=false;updRec()}},3500)}
 recSend.onclick=async()=>{if(!recBlob&&!recText.value.trim())return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
  LSset('mbbName',nm);recSend.disabled=true;recInfo.textContent='Sending…';
  try{await sendNote(nm,pendingFacts);sentOK()}catch(e){sendErr(e)}recSend.disabled=false};
-recText.oninput=()=>{if(recBlob)return;const t=!recText.value.trim();recSend.hidden=t;$('#recCont').hidden=t||!!(replyTo||pendingFacts)};
+
 /* Continue: keep the message, play the Beatbox, then send message + faves together */
 let heldName=null;
 $('#recCont').onclick=()=>{if(!recBlob&&!recText.value.trim())return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
  if(rude(recText.value)){sendErr('rude');return}
  LSset('mbbName',nm);heldName=nm;startCardGame(nm,null)};
 let adding=false,cardNote=null;$('#addBtn').onclick=()=>startAdd();
-function startAdd(){if(setupNeeded)return;closeDetail();adding=true;replyTo=null;pendingFacts=null;recTo.hidden=true;resetRec();if(!recName.value)recName.focus()}
+function startAdd(){if(setupNeeded)return;closeDetail();adding=true;replyTo=null;pendingFacts=null;recTo.hidden=true;recName.value=LSget('mbbName')||'';resetRec()}
 function askCarryOn(id,nm){adding=false;resetRec();$('#rec').hidden=false;$('#addBtn').hidden=true;recName.hidden=true;recBtn.hidden=true;recInfo.textContent='';
  recTo.hidden=false;recTo.innerHTML='';const t=document.createElement('span');t.textContent='🎂 Sent! Play the Beatbox and add your favourite things?';
  const y=document.createElement('button');y.type='button';y.textContent="Yes, let's play";y.style.cssText='background:var(--mint);color:var(--bg);text-decoration:none;padding:0 1em;border-radius:.7em;min-height:2.6em';
@@ -719,7 +762,7 @@ function askCarryOn(id,nm){adding=false;resetRec();$('#rec').hidden=false;$('#ad
 async function startCardGame(nm,id){closeDetail();msgs.hidden=true;$('#rec').hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);await initAudio();
  cardMode=true;cardNote=id||null;lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();if(nm)p.name=nm;beat(true);await turn(p)}
 function recordForCard(p){chipsEl.innerHTML='';pendingFacts={...p.A};replyTo=null;openMsgs();recName.value=p.name;
- recTo.hidden=false;recTo.textContent='🎂 '+p.name+', now record your 11th birthday message for Megan!';resetRec()}
+ recTo.hidden=true;resetRec();setStep('rec')}
 resetRec();
 if(location.hash==='#messages')openMsgs();
 
