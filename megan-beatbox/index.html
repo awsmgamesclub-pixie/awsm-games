@@ -74,9 +74,12 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 #chips button{background:rgba(255,255,255,.12);color:var(--ink);padding:.35em .8em;min-height:2.2em;font-size:.95em}
 #chips button:active{background:var(--yel);color:var(--bg)}
 .off{opacity:.35;pointer-events:none}
+#shout{background:var(--yel);color:var(--bg);font-size:1.15em;padding:.55em 1em;border-radius:2em;box-shadow:0 .22em 0 #b88a00;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#shout.held{background:var(--mint);transform:translateY(.15em);box-shadow:0 .07em 0 #0f8a6a;animation:pulse .8s infinite}
 </style>
  <div class="right">
     <div id="lyrics"></div>
+  <button type="button" id="shout" hidden>🎤 Hold &amp; shout a word</button>
   <div id="chips"></div>
   <form id="ask" class="off" autocomplete="off">
    <button type="button" id="micBtn" aria-label="Speak your answer">🎤</button>
@@ -91,14 +94,11 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 #start p{margin:0;font-size:1.1em;max-width:30em}
 #startBtn{background:var(--pink);color:#fff;font-size:1.4em;padding:.4em 1.4em;box-shadow:0 .25em 0 #a3105a}
 #again{display:none}
-.vrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5em;font-weight:900}
-#voiceSel{font:700 1em Nunito;padding:.5em;border-radius:.6em;border:.15em solid var(--mint);max-width:16em;min-height:2.6em}
-#tryV{background:var(--mint);color:var(--bg);padding:0 .9em}
+
 </style>
 <div id="start">
  <h2>Megan's Birthday Beatbox</h2>
- <p>Answer a few questions and the boombox makes up a birthday rap about you. Pass the phone round: every friend gets their own boombox, then they all sing together!</p>
- <div class="vrow"><label for="voiceSel">Rapper voice</label><select id="voiceSel"></select><button type="button" id="tryV">▶ Try</button></div>
+ <p>Answer, rap, party! 🎤</p>
  <button id="startBtn">▶ Drop the beat</button>
 </div>
 </div>
@@ -140,6 +140,11 @@ const BANK={
  turtle:["Turtles are steady, turtles are slow,","but they always get where they want to go!","Sea turtles swim across the sea,","{name}, go at your own speed, be free!"],
  koala:["Koalas cuddle up in a tree,","snoozing as long as long can be!","They can sleep for twenty hours a day,","then wake up munching leaves, hooray!"],
  flamingo:["Flamingos stand on one leg with ease,","balancing gently in the breeze!","They turn pink from the shrimp they eat,","{name}, that pick can't be beat!"],
+ kangaroo:["Kangaroos bounce across the land,","their mighty tail helps them stand!","A baby kangaroo is called a joey, it's true,","snuggled in the pouch, peekaboo!"],
+ wombat:["Wombats dig with super-strong paws,","burrowing tunnels without a pause!","Snug underground, cosy and round,","{name}'s the coolest digger around!"],
+ platypus:["A platypus has a duck-like bill,","it swims through rivers with super skill!","It's a mammal that lays eggs, it's true,","the funniest mix, just made for you!"],
+ emu:["Emus are tall and emus run fast,","zooming over the outback grass!","They can't fly but they sure can race,","{name}, you've got a winning pace!"],
+ quokka:["Quokkas smile with the happiest face,","hopping round their island place!","They live on Rottnest, near Perth, it's true,","and they're smiling back at you!"],
  cow:["Cows go moo and cows munch grass,","chilling in the field, they're top class!","Cows have best friends, it's true, they do,","{name}, your friends are cheering for you!"],
  pink:["Pink is happy, pink is bright,","like a sunset glowing in the light!","Flamingos turn pink from the food they eat,","{name}'s colour can't be beat!"],
  purple:["Purple's royal, purple's grand,","the colour of kings across the land!","Long ago purple dye cost more than gold,","{name}, you're brave and bold!"],
@@ -184,7 +189,7 @@ const BANK={
  magic:["Magic powers, wave your hand,","{name}'s the coolest wizard in the land!","Sparkles, rainbows, a puff of smoke,","magic and kindness, that's no joke!"],
  animals:["Talking to animals, what a treat,","chatting with every cat you meet!","Ask the owl and ask the bee,","{name}, what would they say to me?"]
 };
-const ALIAS={zebras:'zebra',kitten:'cat',kitty:'cat',cats:'cat',puppy:'dog',doggy:'dog',dogs:'dog',pony:'horse',horses:'horse',unicorns:'unicorn',bunny:'rabbit',bunnies:'rabbit',rabbits:'rabbit',pandas:'panda',dolphins:'dolphin',penguins:'penguin',lions:'lion',tigers:'tiger',elephants:'elephant',giraffes:'giraffe',monkeys:'monkey',owls:'owl',butterflies:'butterfly',sharks:'shark',dinosaurs:'dinosaur',dino:'dinosaur',trex:'dinosaur',foxes:'fox',frogs:'frog',turtles:'turtle',tortoise:'turtle',koalas:'koala',flamingos:'flamingo',cows:'cow',
+const ALIAS={zebras:'zebra',kitten:'cat',kitty:'cat',cats:'cat',puppy:'dog',doggy:'dog',dogs:'dog',pony:'horse',kangaroos:'kangaroo',roo:'kangaroo',joey:'kangaroo',wombats:'wombat',platypuses:'platypus',emus:'emu',quokkas:'quokka',horses:'horse',unicorns:'unicorn',bunny:'rabbit',bunnies:'rabbit',rabbits:'rabbit',pandas:'panda',dolphins:'dolphin',penguins:'penguin',lions:'lion',tigers:'tiger',elephants:'elephant',giraffes:'giraffe',monkeys:'monkey',owls:'owl',butterflies:'butterfly',sharks:'shark',dinosaurs:'dinosaur',dino:'dinosaur',trex:'dinosaur',foxes:'fox',frogs:'frog',turtles:'turtle',tortoise:'turtle',koalas:'koala',flamingos:'flamingo',cows:'cow',
  violet:'purple',lilac:'purple',spaghetti:'pasta',noodles:'pasta',macaroni:'pasta','ice cream':'icecream',icecream:'icecream',strawberries:'strawberry',pancakes:'pancake',fries:'chips',crisps:'chips','birthday cake':'cake',bananas:'banana',apples:'apple',dance:'dancing',sing:'singing',draw:'drawing',painting:'drawing',paint:'drawing',swim:'swimming',soccer:'football',read:'reading',books:'reading',gymnastic:'gymnastics',cartwheels:'gymnastics',games:'gaming','video games':'gaming',horseriding:'riding','horse riding':'riding',fly:'flying',invisibility:'invisible','super strength':'strength',strong:'strength','super speed':'speed',fast:'speed',teleporting:'teleport','talk to animals':'animals','talking to animals':'animals',lego:'drawing'};
 // Rhyme families for ANY name or answer: line ends with the first line that matches
 const FAM=[
@@ -200,7 +205,7 @@ const FAM=[
 ];
 function famLine(w){w=w.toLowerCase().replace(/[^a-z]/g,'');for(const [re,l] of FAM)if(re.test(w))return l;return null}
 
-const INTRO=["Yo Megan, it's your birthday!","Let's make a rap like it's your birthday!","Boom, boom, the beat is on,","we're gonna rap till the cake is gone!"];
+const INTRO=["Yo Megan, it's your birthday!","Let's make a rap like it's your birthday!"];
 const ASK_NAME="Who are we rapping about today? Megan, or a friend? What's your name?";
 function nameRap(n){
  if(n.toLowerCase()==='megan')return["Megan, Megan, birthday queen,","the coolest rapper we've ever seen!","It's your day, so shine your light,","the whole party's dancing tonight!"];
@@ -211,7 +216,7 @@ function nameRap(n){
 function answerRap(raw,key,name){
  if(key&&BANK[key])return BANK[key].map(l=>l.replaceAll('{name}',name));
  const last=raw.split(' ').pop(),f=famLine(last);
- const R=cap(raw),a=f?[name+" picked "+R+", yeah, "+R+"!",cap(f)]:[R+"! "+R+"! Say it loud!",name+", that's a choice to make us proud!"];
+ const R=cap(raw),a=f?[name+" picked "+R+", yeah, "+R+"!",up1(f)]:[R+"! "+R+"! Say it loud!",name+", that's a choice to make us proud!"];
  return a.concat(["What a pick, what a pick, give a cheer,","the best answer of the whole year!"]);
 }
 function recap(name,A){return[
@@ -223,6 +228,7 @@ const SONG=["Happy birthday to you","Happy birthday to you","Happy birthday dear
 /* ============ end of edit area ============ */
 
 const $=s=>document.querySelector(s),stage=$('#stage'),lyr=$('#lyrics'),chipsEl=$('#chips'),form=$('#ask'),ans=$('#ans'),left=$('#left'),boxesEl=$('#boxes');
+function up1(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function cap(s){return s.replace(/(^|\s)\S/g,c=>c.toUpperCase())}
 function fit(){const w=innerWidth,h=innerHeight,p=w>h,W=p?h:w,H=p?w:h;
  Object.assign(stage.style,{width:W+'px',height:H+'px',transformOrigin:'top left',transform:p?'rotate(90deg) translateY(-100%)':'none'});
@@ -246,25 +252,23 @@ function horn(){const t=ac.currentTime;[0,.18,.36].forEach((d,i)=>{[440,554,660]
 
 /* ---- voice ---- */
 /* best-sounding voices first: neural/natural/premium, then Google, then the rest */
-let voice=null,VOICES=[];const sel=$('#voiceSel');
-function score(x){let n=x.name,s=0;if(/natural|neural|online|premium|enhanced|siri/i.test(n))s+=50;if(/google/i.test(n))s+=20;
- if(/aria|jenny|ava|zoe|samantha|libby|sonia|maisie|serena|allison|michelle|emma|nicky/i.test(n))s+=15;if(/en-(US|GB)/i.test(x.lang))s+=5;if(/compact|eloquence|grandma|grandpa|bad news|bells|bubbles|jester|whisper|zarvox|trinoids|cellos|organ|boing|albert|fred|junior|ralph|wobble|superstar|bahh/i.test(n))s-=60;return s}
-function pickVoice(){VOICES=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>score(b)-score(a));
- let saved=null;try{saved=localStorage.getItem('mbbVoice')}catch(e){}
- voice=VOICES.find(x=>x.name===saved)||VOICES[0]||null;
- sel.innerHTML='';VOICES.slice(0,25).forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |\(.*?\)|Online|Natural/g,'').trim()+' ('+v.lang+')';sel.appendChild(o)});
- if(voice)sel.value=voice.name;$('.vrow').style.display=VOICES.length>1?'':'none'}
-sel.onchange=()=>{voice=VOICES.find(x=>x.name===sel.value)||voice;try{localStorage.setItem('mbbVoice',voice.name)}catch(e){}};
-$('#tryV').onclick=()=>{speechSynthesis.cancel();say("Yo Megan, it's your birthday!")};
+let voice=null,VOICES=[];
+function score(x){let n=x.name,s=0;if(/natural|neural|online|premium|enhanced/i.test(n))s+=50;if(/google/i.test(n))s+=20;
+ if(/compact|eloquence|grandma|grandpa|bad news|bells|bubbles|jester|whisper|zarvox|trinoids|cellos|organ|boing|albert|fred|junior|ralph|wobble|superstar|bahh/i.test(n))s-=60;return s}
+/* Australian English only; if the phone has no Aussie voice, fall back to its best English one */
+function pickVoice(){const all=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>score(b)-score(a)),au=all.filter(x=>/en[-_]AU/i.test(x.lang));
+ VOICES=au.length?au:all.slice(0,1);voice=VOICES[0]||null}
 if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function vFor(p){if(!p||p.i===0||!VOICES.length)return voice;const top=VOICES.slice(0,Math.min(6,VOICES.length)),base=Math.max(0,top.indexOf(voice));return top[(base+p.i)%top.length]}
 function say(text,p=P){return new Promise(r=>{if(!('speechSynthesis'in window)){setTimeout(r,1500);return}
- const u=new SpeechSynthesisUtterance(text),v=vFor(p);if(v)u.voice=v;u.lang='en-GB';u.rate=p&&p.rate||1.14;u.pitch=p?p.pitch:1.05;
+ const u=new SpeechSynthesisUtterance(text),v=vFor(p);if(v)u.voice=v;u.lang='en-AU';u.rate=p&&p.rate||1.14;u.pitch=p?p.pitch:1.05;
  let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*95);speechSynthesis.speak(u)})}
 function addLine(t,cls){lyr.querySelectorAll('.now').forEach(p=>p.classList.remove('now'));const p=document.createElement('p');p.textContent=t;p.className=cls||'now';lyr.appendChild(p);while(lyr.children.length>7)lyr.firstChild.remove()}
 async function rap(lines,party,p=P){setActive(p);p.el.classList.add('talk');master.gain.value=.55;
- for(let n=0;n<lines.length;n++){let l=lines[n];l=l.charAt(0).toUpperCase()+l.slice(1);await onBeat();addLine(l);if(party)burst(18);await say(l,p);
-  if(n%2===1){const w=(l.match(/([A-Za-z']+)[^A-Za-z']*$/)||[])[1];if(w&&w.length>2){scratch();await say(w+'!',{i:p.i+1,pitch:Math.max(.5,p.pitch*.62),rate:1.3})}}}p.el.classList.remove('talk');master.gain.value=.9}
+ rapping=true;shoutBtn.hidden=!SR;
+ for(let n=0;n<lines.length;n++){if(shoutP)await doShout(p);let l=lines[n];l=l.charAt(0).toUpperCase()+l.slice(1);await onBeat();addLine(l);if(party)burst(18);cut=false;await say(l,p);
+  if(cut){await doShout(p);n--;continue}
+  if(n%2===1){const w=(l.match(/([A-Za-z']+)[^A-Za-z']*$/)||[])[1];if(w&&w.length>2){scratch();await say(w+'!',{i:p.i+1,pitch:Math.max(.5,p.pitch*.62),rate:1.3})}}}if(shoutP)await doShout(p);p.el.classList.remove('talk');master.gain.value=.9;rapping=false;shoutBtn.hidden=true}
 async function speak(t,p=P){addLine(t,'q');p.el.classList.add('talk');await say(t,p);p.el.classList.remove('talk')}
 
 /* wait for the next beat so each line lands on the kick (TTS starts a touch late, so aim early) */
@@ -300,7 +304,7 @@ function vox(t,midi,dur,vol,[f1,f2]){const f=440*2**((midi-69)/12),o=ac.createOs
  [o,o2,l].forEach(x=>{x.start(t);x.stop(t+dur+.05)})}
 const MEL=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
 const CH=[[0,'C'],[4,'G'],[10,'C'],[16,'F'],[20,'C'],[22,'G'],[23,'C'],[26,'']],TONE={C:[64,48,67],G:[62,43,74],F:[65,41,72]};
-async function song(){beat(false);master.gain.value=.9;const B=60/108,t0=ac.currentTime+.4,AH=[730,1090],OO=[320,870];
+async function song(){shoutBtn.hidden=true;beat(false);master.gain.value=.9;const B=60/108,t0=ac.currentTime+.4,AH=[730,1090],OO=[320,870];
  players.forEach(p=>p.el.classList.add('talk','on'));
  let b=0;const lead=players[0].el;for(const [m,d] of MEL){vox(t0+b*B,m,d*B*.95,.2,AH);pop(lead,t0+b*B);b+=d}
  for(let k=0;k<3;k++){const p=players[k+1],vol=p?.12:.06;
@@ -324,7 +328,32 @@ function ask(chips){return new Promise(r=>{waiting=r;chipsEl.innerHTML='';chips.
 function submit(t){t=(t||'').trim();if(!t||!waiting)return;stopListen();const r=waiting;waiting=null;form.classList.add("off");ans.value="";chipsEl.innerHTML="";beat(true);r(t)}
 form.onsubmit=e=>{e.preventDefault();submit(ans.value)};
 
-function cleanName(t){t=t.toLowerCase().replace(/[^a-z\s'-]/g,'').replace(/^(hi|hello|hey|yo)\s+/,'').replace(/^(my name is|my name's|i'm|i am|it's|its|this is|we're rapping about|rapping about|call me)\s+/,'').trim();
+/* ---- hold & shout: scratch stops the music, say a word, let go, it gets rapped in ---- */
+const shoutBtn=$('#shout');let rapping=false,cut=false,shoutP=null,srec=null,heard='';
+function shoutDown(e){e.preventDefault();if(!rapping||shoutP||!SR)return;shoutBtn.classList.add('held');scratch();beat(false);cut=true;heard='';
+ try{speechSynthesis.cancel()}catch(x){}
+ shoutP=new Promise(r=>{try{srec=new SR();srec.lang='en-AU';srec.continuous=true;srec.interimResults=true;
+  srec.onresult=ev=>{heard=Array.from(ev.results).map(x=>x[0].transcript).join(' ')};
+  srec.onend=()=>r(heard);srec.onerror=()=>r(heard);srec.start()}catch(x){r('')}});
+ left.classList.add('listening')}
+function shoutUp(){if(!shoutBtn.classList.contains('held'))return;shoutBtn.classList.remove('held');left.classList.remove('listening');
+ setTimeout(()=>{try{srec&&srec.stop()}catch(x){}},350)}
+shoutBtn.addEventListener('pointerdown',shoutDown);['pointerup','pointercancel','pointerleave'].forEach(t=>shoutBtn.addEventListener(t,shoutUp));
+shoutBtn.addEventListener('contextmenu',e=>e.preventDefault());
+async function doShout(p){const t=await shoutP;shoutP=null;srec=null;shoutBtn.hidden=true;
+ const w=(t||'').trim();
+ if(w){beat(true);await onBeat();
+  if(rude(w)){for(const l of KEEP_CLEAN){addLine(l);await say(l,p)}}
+  else{const {raw,key}=cleanAns(w);burst(40);for(const l of shoutRap(raw,key)){addLine(l);await say(l,p)}}}
+ beat(true);shoutBtn.hidden=!SR}
+
+/* clean words only: anything rude, mean, scary or toilet-y gets swapped for a nice answer */
+const RUDE=/(\*|\b(f+u+c*k\w*|sh[i1]t\w*|b[i1]tch\w*|ass|asses|asshole\w*|arse\w*|bastard\w*|damn\w*|crap\w*|piss\w*|cocks?|dick\w*|puss(y|ies)|cunt\w*|wank\w*|twat\w*|bollock\w*|slut\w*|whore\w*|tits?|titties|boobs?|boobies|penis\w*|vagina\w*|sex\w*|sexy|poo+|poop\w*|poos|wee|wees|pee|peeing|fart\w*|bum|bums|butt|butts|willy|willies|nigg\w*|fag\w*|retard\w*|kill|kills|killing|killed|die|dies|dead|death|blood\w*|guns?|knife|knives|bomb\w*|murder\w*|stupid|idiot\w*|hate\w*|ugly|fat|dumb|loser\w*|smelly|stinky|sucks?|shut ?up|bloody|bugger\w*|hell|god|goddamn\w*|jesus|drugs?|beer|vodka|wine|drunk|cigarette\w*|vape\w*|naked|nude\w*)\b)/i;
+const rude=t=>RUDE.test(t);
+function shoutRap(raw,key){if(key&&BANK[key])return BANK[key].slice(0,2);const R=cap(raw),f=famLine(raw.split(' ').pop());
+ return f?["Somebody shouted "+R+", yeah, "+R+"!",up1(f)]:[R+"! "+R+"! Say it loud!","that's a word to make us proud!"]}
+const KEEP_CLEAN=["Whoa, whoa, let's keep it clean,","the nicest rhymes you've ever seen!"];
+function cleanName(t){if(rude(t))return 'Superstar';t=t.toLowerCase().replace(/[^a-z\s'-]/g,'').replace(/^(hi|hello|hey|yo)\s+/,'').replace(/^(my name is|my name's|i'm|i am|it's|its|this is|we're rapping about|rapping about|call me)\s+/,'').trim();
  return cap(t.split(/\s+/).slice(0,2).join(' '))||'Friend'}
 function cleanAns(t){let s=t.toLowerCase().replace(/[^a-z\s'-]/g,'').replace(/^(my favourite|my favorite)\s+\w+\s+(is|are)\s+/,'').replace(/^(i like|i love|i'd|i would|i want|it's|its|probably|definitely|um|erm)\s+/,'').replace(/^(be\s+|to\s+)/,'').replace(/^(a|an|the|some)\s+/,'').trim();
  s=s.split(/\s+/).slice(-3).join(' ');let key=ALIAS[s]||(BANK[s]?s:null);
@@ -340,10 +369,12 @@ function burst(n){for(let i=0;i<n;i++)bits.push({x:Math.random()*fx.width,y:-10,
 async function game(){lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();await rap(INTRO,true,p);await turn(p)}
 async function turn(p){setActive(p);
  await speak(p.i===0?ASK_NAME:ASK_FRIEND,p);
- const name=cleanName(await ask(p.i===0?['Megan']:[]));p.name=name;nameBox(p);
+ const said=await ask(p.i===0?['Megan']:[]);if(rude(said))await rap(KEEP_CLEAN,false,p);const name=cleanName(said);p.name=name;nameBox(p);
  await rap(nameRap(name),true,p);
  for(const q of QUESTIONS){await speak(q.ask.replaceAll('{name}',name),p);
-  const {raw,key}=cleanAns(await ask(q.chips));p.A[q.id]=raw;await rap(answerRap(raw,key,name),true,p)}
+  let said=await ask(q.chips);
+  if(rude(said)){said=q.chips[Math.floor(Math.random()*q.chips.length)];await rap(KEEP_CLEAN.concat(["Let's go with "+said+", a super pick,","here comes the beat, let's make it quick!"]),false,p)}
+  const {raw,key}=cleanAns(said);p.A[q.id]=raw;await rap(answerRap(raw,key,name),true,p)}
  await rap(OUTRO(name),true,p);menu(false)}
 function menu(done){chipsEl.innerHTML='';
  const add=(t,bg,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='background:'+bg+';color:#fff;font-size:1.15em;padding:.5em 1em';b.onclick=()=>{chipsEl.innerHTML='';fn()};chipsEl.appendChild(b)};
