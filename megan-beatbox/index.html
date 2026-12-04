@@ -102,10 +102,14 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 #start p{margin:0;font-size:1.1em;max-width:30em}
 #startBtn{background:var(--pink);color:#fff;font-size:1.4em;padding:.4em 1.4em;box-shadow:0 .25em 0 #a3105a}
 #again{display:none}
+.vrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5em;font-weight:900}
+#voiceSel{font:700 1em Nunito;padding:.5em;border-radius:.6em;border:.15em solid var(--mint);max-width:16em;min-height:2.6em}
+#tryV{background:var(--mint);color:var(--bg);padding:0 .9em}
 </style>
 <div id="start">
  <h2>Megan's Birthday Beatbox</h2>
  <p>Answer a few questions and the boombox makes up a birthday rap about you!</p>
+ <div class="vrow"><label for="voiceSel">Rapper voice</label><select id="voiceSel"></select><button type="button" id="tryV">▶ Try</button></div>
  <button id="startBtn">▶ Drop the beat</button>
 </div>
 </div>
@@ -253,10 +257,20 @@ function beat(on){if(on===beatOn)return;beatOn=on;if(on){nextT=ac.currentTime+.0
 function horn(){const t=ac.currentTime;[0,.18,.36].forEach((d,i)=>{[440,554,660].forEach(f=>{const o=ac.createOscillator(),v=ac.createGain();o.type='sawtooth';o.frequency.value=f*(i===2?1.12:1);v.gain.setValueAtTime(.08,t+d);v.gain.linearRampToValueAtTime(0,t+d+(i===2?.6:.15));o.connect(v).connect(master);o.start(t+d);o.stop(t+d+.7)})})}
 
 /* ---- voice ---- */
-let voice=null;function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/female|google|serena|kate|libby|sonia/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+/* best-sounding voices first: neural/natural/premium, then Google, then the rest */
+let voice=null,VOICES=[];const sel=$('#voiceSel');
+function score(x){let n=x.name,s=0;if(/natural|neural|online|premium|enhanced|siri/i.test(n))s+=50;if(/google/i.test(n))s+=20;
+ if(/aria|jenny|ava|zoe|samantha|libby|sonia|maisie|serena|allison|michelle|emma|nicky/i.test(n))s+=15;if(/en-(US|GB)/i.test(x.lang))s+=5;if(/compact|eloquence|grandma|grandpa|bad news|bells|bubbles|jester|whisper|zarvox|trinoids|cellos|organ|boing|albert|fred|junior|ralph|wobble|superstar|bahh/i.test(n))s-=60;return s}
+function pickVoice(){VOICES=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>score(b)-score(a));
+ let saved=null;try{saved=localStorage.getItem('mbbVoice')}catch(e){}
+ voice=VOICES.find(x=>x.name===saved)||VOICES[0]||null;
+ sel.innerHTML='';VOICES.slice(0,25).forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |\(.*?\)|Online|Natural/g,'').trim()+' ('+v.lang+')';sel.appendChild(o)});
+ if(voice)sel.value=voice.name;$('.vrow').style.display=VOICES.length>1?'':'none'}
+sel.onchange=()=>{voice=VOICES.find(x=>x.name===sel.value)||voice;try{localStorage.setItem('mbbVoice',voice.name)}catch(e){}};
+$('#tryV').onclick=()=>{speechSynthesis.cancel();say("Yo Megan, it's your birthday!")};
 if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function say(text){return new Promise(r=>{if(!('speechSynthesis'in window)){setTimeout(r,1500);return}
- const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang='en-GB';u.rate=1.05;u.pitch=1.15;
+ const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang='en-GB';u.rate=1.08;u.pitch=1.05;
  let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*95);speechSynthesis.speak(u)})}
 function addLine(t,cls){lyr.querySelectorAll('.now').forEach(p=>p.classList.remove('now'));const p=document.createElement('p');p.textContent=t;p.className=cls||'now';lyr.appendChild(p);while(lyr.children.length>7)lyr.firstChild.remove()}
 async function rap(lines,party){left.classList.add('talk');master.gain.value=.55;
