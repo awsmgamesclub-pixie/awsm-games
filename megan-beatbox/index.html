@@ -356,7 +356,7 @@ function pickVoice(){const all=speechSynthesis.getVoices().filter(x=>/^en/i.test
 if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function vFor(p){if(!p||p.i===0||!VOICES.length)return voice;const top=VOICES.slice(0,Math.min(6,VOICES.length)),base=Math.max(0,top.indexOf(voice));return top[(base+p.i)%top.length]}
 function say(text,p=P){return new Promise(r=>{if(!('speechSynthesis'in window)){setTimeout(r,1500);return}
- const u=new SpeechSynthesisUtterance(text),v=vFor(p);if(v)u.voice=v;u.lang='en-AU';u.rate=p&&p.rate||1.14;u.pitch=p?p.pitch:1.05;
+ const u=new SpeechSynthesisUtterance(text.replace(/\bMegan\b/gi,'Meggan')),v=vFor(p);if(v)u.voice=v;u.lang='en-AU';u.rate=p&&p.rate||1.14;u.pitch=p?p.pitch:1.05;
  let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*95);speechSynthesis.speak(u)})}
 function addLine(t,cls){lyr.querySelectorAll('.now').forEach(p=>p.classList.remove('now'));const p=document.createElement('p');p.textContent=t;p.className=cls||'now';lyr.appendChild(p);while(lyr.children.length>7)lyr.firstChild.remove()}
 async function rap(lines,party,p=P){setActive(p);p.el.classList.add('talk');master.gain.value=.55;
