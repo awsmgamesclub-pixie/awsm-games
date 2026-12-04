@@ -318,7 +318,11 @@ $('#startBtn').onclick=async()=>{
  try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf();await ac.resume()}catch(e){}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
  try{if(document.fullscreenElement==null)await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.('portrait')}catch(e){}
- $('#start').remove();fit();beat(true);game()};
+ $('#start').remove();fit();beat(true);keepAwake();game()};
+/* keep the screen on while the party's going */
+let wl=null;async function keepAwake(){try{if('wakeLock'in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ac)keepAwake()});
+document.addEventListener('pointerdown',()=>{if(ac&&!wl)keepAwake()});
 }
 </script>
 </body>
