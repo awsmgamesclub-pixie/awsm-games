@@ -113,6 +113,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .mh h2{font:400 1.45em/1.1 Bungee,Impact,sans-serif;color:var(--yel);margin:0;text-shadow:.07em .07em 0 var(--pink)}
 #mClose{background:rgba(255,255,255,.15);color:#fff;min-width:2.6em}
 .mstat{}
+#tapMusic.meganTap{top:42%;font-size:1.6em;padding:.5em 1.2em;background:var(--pink);color:#fff;box-shadow:0 0 0 .3em rgba(255,79,163,.35),0 0 2em rgba(255,79,163,.8)}
 #tapMusic{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:9.2em;z-index:5;background:var(--yel);color:var(--bg);padding:.3em 1em;min-height:2.4em;border-radius:2em;animation:pulse 1s infinite;white-space:nowrap}
 .mstat{margin:0;font-size:.9em;opacity:.8;text-align:center}
 .mlist{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8em;padding:0 0 .4em;-webkit-overflow-scrolling:touch}
@@ -596,7 +597,7 @@ const mine=()=>{try{return JSON.parse(LSget('mbbMine')||'[]')}catch(e){return[]}
 function ensureAC(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf()}catch(e){}}try{ac.resume()}catch(e){}}
 function stat(t){mStat.textContent=t}
 function ago(t){if(!t)return'just now';const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hr ago';const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
-async function openMsgs(){if(ac&&beatOn&&!cardBeat)beat(false);if(cardBeat&&ac)beat(true);msgs.hidden=false;recName.value=LSget('mbbName')||'';location.hash='messages';render();connect()}
+async function openMsgs(){if(ac&&beatOn&&!cardBeat)beat(false);if(cardBeat&&ac)beat(true);msgs.hidden=false;recName.value=LSget('mbbName')||'';if(location.hash!=='#megan')location.hash='messages';render();connect()}
 function closeMsgs(){closeDetail();msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);if(ac&&players.length&&!waiting)beat(true)}
 $('#mClose').onclick=closeMsgs;$('#msgBtn').onclick=openMsgs;
 async function connect(){if(es)return;
@@ -650,7 +651,7 @@ function fillDetail(){const {tops,kids}=lists();
   const cp=document.createElement('div');cp.className='capt';c.appendChild(cp);
   if(MA){const f=document.createElement('div');f.className='facts';for(const q in FICON)if(MA[q]){const s=document.createElement('span');s.textContent=FICON[q]+' '+cap(String(MA[q]).slice(0,30));f.appendChild(s)}c.appendChild(f)}
   const row=document.createElement('div');row.className='crow';const pb=document.createElement('button');pb.type='button';pb.textContent='▶ Play';pb.onclick=()=>playMegan(c,pb,tops.length);row.appendChild(pb);c.appendChild(row);
-  const after=document.createElement('div');after.className='meganturn';after.hidden=true;
+  const after=document.createElement('div');after.className='meganturn';after.hidden=!MA;
   const t1=document.createElement('button');t1.type='button';t1.className='mt';t1.textContent=MA?"🎤 Do your rap again, Megan!":"🎤 Megan's turn: make your rap!";t1.onclick=()=>meganQA(c);
   const t2=document.createElement('button');t2.type='button';t2.className='mt2';t2.textContent="▶ Play everyone's messages";t2.onclick=()=>{after.hidden=true;playNext('megan',true)};after.append(t1,t2);c.appendChild(after);
   detail.appendChild(c);if(MA)popFaves(c,MA);return}
@@ -769,8 +770,8 @@ $('#recCont').onclick=()=>{if(!recBlob&&!recText.value.trim())return;const nm=re
  LSset('mbbName',nm);heldName=nm;startCardGame(nm,null)};
 /* Megan's turn, inside her boombox: it asks, she taps or types, it raps back */
 let qaRun=0,qaActive=false;
-async function meganQA(c){const run=++qaRun;qaActive=true;try{await meganQA2(c,run)}finally{if(run===qaRun)qaActive=false}}
-async function meganQA2(c,run){stopPlay();ensureAC();await initAudio();beat(true);master.gain.value=.55;
+async function meganQA(c,greet){const run=++qaRun;qaActive=true;try{await meganQA2(c,run,greet)}finally{if(run===qaRun)qaActive=false}}
+async function meganQA2(c,run,greet){stopPlay();ensureAC();await initAudio();beat(true);master.gain.value=.55;
  const cp=c.querySelector('.capt'),row=c.querySelector('.crow'),af=c.querySelector('.meganturn');if(row)row.hidden=true;if(af)af.hidden=true;
  const old=c.querySelector('.qa');if(old)old.remove();const qa=document.createElement('div');qa.className='qa';c.appendChild(qa);
  const alive=()=>run===qaRun&&!detail.hidden&&openId==='megan';
@@ -781,6 +782,7 @@ async function meganQA2(c,run){stopPlay();ensureAC();await initAudio();beat(true
   f.append(i,g);f.onsubmit=e=>{e.preventDefault();if(i.value.trim())r(i.value.trim())};qa.append(ch,f);
   const chk=setInterval(()=>{if(!alive()){clearInterval(chk);r(null)}},500)});
  const A={};
+ if(greet)for(const l of ["Yo Megan, it's your 11th birthday!","Let's make your rap, tell me this:"])await line(l);
  for(const q of QUESTIONS){if(!alive())return;await line(q.ask.replaceAll('{name}','Megan'));
   let said=await askQ(q.chips);if(said===null||!alive())return;qa.innerHTML='';
   if(rude(said)){said=q.chips[Math.floor(Math.random()*q.chips.length)];for(const l of KEEP_CLEAN.concat(["Let's go with "+said+", a super pick!"]))await line(l)}
@@ -790,7 +792,9 @@ async function meganQA2(c,run){stopPlay();ensureAC();await initAudio();beat(true
  const facts=Object.fromEntries(Object.entries(A).map(([k,v])=>[k,String(v).slice(0,30)]));
  notes.megan={n:'Megan',a:facts,t:Date.now()};try{await fetch(MDB+'/notes/megan.json',{method:'PUT',body:JSON.stringify({n:'Megan',a:facts,t:{'.sv':'timestamp'}})})}catch(e){}
  beat(false);qa.remove();cp.textContent='';burst(120);qaActive=false;fillDetail()}
-function startCardBeat(){if(cardBeat)return;ensureAC();if(!ac)return;cardBeat=true;master.gain.value=.55;beat(true);const t=$('#tapMusic');if(t)t.hidden=true}
+let meganStart=location.hash==='#megan';
+function startCardBeat(){if(cardBeat)return;ensureAC();if(!ac)return;cardBeat=true;master.gain.value=.55;beat(true);const t=$('#tapMusic');if(t)t.hidden=true;
+ if(meganStart){meganStart=false;setTimeout(()=>{openDetail('megan');const c=detail.querySelector('.card');if(c)meganQA(c,true)},150)}}
 msgs.addEventListener('pointerdown',startCardBeat,{capture:true});
 let meganMode=false;
 async function startMeganRap(){closeDetail();msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);await initAudio();
@@ -808,7 +812,8 @@ async function startCardGame(nm,id){closeDetail();msgs.hidden=true;$('#rec').hid
 function recordForCard(p){chipsEl.innerHTML='';pendingFacts={...p.A};replyTo=null;openMsgs();recName.value=p.name;
  recTo.hidden=true;resetRec();setStep('rec')}
 resetRec();
-if(location.hash==='#messages')openMsgs();
+if(location.hash==='#messages'||location.hash==='#megan')openMsgs();
+if(location.hash==='#megan'){const t=$('#tapMusic');t.textContent='🎉 Megan, tap here!';t.classList.add('meganTap')}
 
 }
 </script>
