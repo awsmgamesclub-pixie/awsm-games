@@ -749,13 +749,15 @@ recBtn.onclick=async()=>{
  /* new messages: mix the beat into the recording with the voice */
  let recStream=stream,tap=null;baked=false;
  if(!replyTo){try{ensureAC();const dest=ac.createMediaStreamDestination(),v=ac.createMediaStreamSource(stream),vg=ac.createGain();vg.gain.value=1.4;v.connect(vg).connect(dest);
-  tap=ac.createGain();tap.gain.value=.55;master.connect(tap);tap.connect(dest);recStream=dest.stream;baked=true}catch(e){recStream=stream;baked=false}}
+  tap=ac.createGain();tap.gain.value=.2;master.connect(tap);tap.connect(dest);recStream=dest.stream;baked=true}catch(e){recStream=stream;baked=false}}
  mr=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- mr.onstop=()=>{clearInterval(recTick);if(tap){try{master.disconnect(tap)}catch(e){}}if(ac){beat(false);master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.baked=baked;recBlob.secs=Math.max(1,Math.round((Date.now()-recStart)/1000)-(autoQuiet?29:0));
+ mr.onstop=()=>{clearInterval(recTick);if(tap){try{master.disconnect(tap)}catch(e){}}if(ac){beat(false);try{master.gain.cancelScheduledValues(ac.currentTime)}catch(e){}master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.baked=baked;recBlob.secs=Math.max(1,Math.round((Date.now()-recStart)/1000)-(autoQuiet?29:0));
   setStep('done');recPlay.hidden=recSend.hidden=false;$('#recCont').hidden=!!(replyTo||pendingFacts);recInfo.textContent=(autoQuiet?'Stopped after 30 seconds of quiet. ':'')+'Have a listen, then send it! ('+recBlob.secs+' sec)'};
- if(!replyTo){ensureAC();master.gain.value=.3;beat(true)}
+ /* countdown: the beat builds UP to full, never dips */
+ if(!replyTo){ensureAC();beat(true);try{const g=master.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(.55,t);g.linearRampToValueAtTime(1,t+5)}catch(e){master.gain.value=1}}
  await countdown(replyTo?3:5);if(!stream.active)return;
+ if(!replyTo&&ac){try{master.gain.cancelScheduledValues(ac.currentTime)}catch(e){}master.gain.value=1}
  mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;$('#recCont').hidden=true;recInfo.textContent='🔴 Recording, go for it!';
  /* listen for quiet: stop by itself after 30 seconds with no talking */
  let mic=null,mbuf=null,quietSince=Date.now(),autoQuiet=false;try{ensureAC();const src=ac.createMediaStreamSource(stream);mic=ac.createAnalyser();mic.fftSize=1024;src.connect(mic);mbuf=new Float32Array(mic.fftSize)}catch(e){}
