@@ -158,7 +158,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .floor .ch.add b{animation:pulse 1.33s infinite}
 .bigplay{position:absolute;left:50%;top:17%;transform:translate(-50%,-50%);z-index:200;width:7.5em;height:7.5em;border-radius:50%;border:.3em solid #fff;background:radial-gradient(circle at 35% 30%,#ff8cc6,#e0247f 70%);color:#fff;
  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 .5em rgba(255,79,163,.25),0 0 2.5em rgba(255,79,163,.7);animation:pulse 1.33s infinite}
-.bigplay b{font-size:2.6em;line-height:1;margin-left:.12em}.bigplay span{font:400 1.05em Bungee,Impact,sans-serif;letter-spacing:.04em}
+.bigplay b{font-size:2.6em;line-height:1;margin-left:.12em}.bigplay span{font:400 1.05em Bungee,Impact,sans-serif;letter-spacing:.04em}.bigplay i{font:900 .8em Nunito;font-style:normal;opacity:.9}
 .floor .ch.add b{font-size:1.6em}.floor .ch.add span{font-size:.75em}
 .ch:nth-child(3n+1) svg{animation-delay:-.5s}.ch:nth-child(3n+2) svg{animation-delay:-1s}
 @keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
@@ -544,7 +544,7 @@ function lists(){const all=Object.entries(notes).filter(([,n])=>n&&n.n).map(([id
 const ROWS=[[78,.8,[24,76]],[64,.66,[10,36,64,90]],[52,.55,[18,40,60,82]],[42,.47,[9,27,45,63,81,95]],[34,.4,[16,32,48,64,80]],[27,.34,[8,22,36,50,64,78,92]],[21,.29,[15,29,43,57,71,85]]];
 const SLOTS=ROWS.flatMap(([y,s,xs])=>xs.map(x=>({x,y,s})));
 function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
-function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div><button type="button" class="bigplay" aria-label="Play the whole card"><b>▶</b><span>PLAY</span></button>';mList.querySelector('.bigplay').onclick=playAll;
+function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div><button type="button" class="bigplay" aria-label="Play the Beatbox game"><b>▶</b><span>PLAY</span><i>the game</i></button>';mList.querySelector('.bigplay').onclick=playGame;
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
  const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 11 ♪';
  const mb=document.createElement('div');mb.className='bub';mb.textContent='11 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
@@ -609,7 +609,7 @@ async function togglePlay(id,el,btn,note,chain){const same=now&&now.id===id;stop
    for(const l of recap(note.n,{animal:A.animal||'',colour:A.colour||'',food:A.food||'',fun:A.fun||'',power:A.power||''})){if(now!==me)return;const L=up1(l);if(cp)cp.textContent=L;await onBeat();await say(L,{i:0,pitch:1.05})}}
   if(now===me){stopPlay();if(note&&!note.r)playNext(id)}};
  try{a.src=url;await a.play();if(!(note&&note.b)){master.gain.value=.35;beat(true)}loop()}catch(e){if(now===me)stopPlay();btn.textContent='⚠️'}}
-function playAll(){ensureAC();getPlayer();openDetail('megan');const b=detail.querySelector('.crow button');if(b)b.click()}
+async function playGame(){closeDetail();msgs.hidden=true;$('#rec').hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);cardMode=false;await initAudio();beat(true);game()}
 /* carry on to the next boombox on the floor */
 function playNext(id){const {tops}=lists(),i=id==='megan'?-1:tops.findIndex(x=>x.id===id),n=tops[i+1];if(!n||detail.hidden)return;
  setTimeout(()=>{if(now||detail.hidden)return;openDetail(n.id);const b=detail.querySelector('.crow button');if(b)b.click()},900)}
