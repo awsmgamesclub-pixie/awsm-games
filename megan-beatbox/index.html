@@ -156,6 +156,9 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 @keyframes dspin{0%{transform:perspective(400px) rotateY(0)}100%{transform:perspective(400px) rotateY(360deg)}}
 .floor .ch.add{width:5.5em;min-height:0;height:3em;border-radius:50%;transform:translate(-50%,-80%);border-color:var(--mint)}
 .floor .ch.add b{animation:pulse 1.33s infinite}
+.bigplay{position:absolute;left:50%;top:17%;transform:translate(-50%,-50%);z-index:200;width:7.5em;height:7.5em;border-radius:50%;border:.3em solid #fff;background:radial-gradient(circle at 35% 30%,#ff8cc6,#e0247f 70%);color:#fff;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 .5em rgba(255,79,163,.25),0 0 2.5em rgba(255,79,163,.7);animation:pulse 1.33s infinite}
+.bigplay b{font-size:2.6em;line-height:1;margin-left:.12em}.bigplay span{font:400 1.05em Bungee,Impact,sans-serif;letter-spacing:.04em}
 .floor .ch.add b{font-size:1.6em}.floor .ch.add span{font-size:.75em}
 .ch:nth-child(3n+1) svg{animation-delay:-.5s}.ch:nth-child(3n+2) svg{animation-delay:-1s}
 @keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
@@ -541,7 +544,7 @@ function lists(){const all=Object.entries(notes).filter(([,n])=>n&&n.n).map(([id
 const ROWS=[[78,.8,[24,76]],[64,.66,[10,36,64,90]],[52,.55,[18,40,60,82]],[42,.47,[9,27,45,63,81,95]],[34,.4,[16,32,48,64,80]],[27,.34,[8,22,36,50,64,78,92]],[21,.29,[15,29,43,57,71,85]]];
 const SLOTS=ROWS.flatMap(([y,s,xs])=>xs.map(x=>({x,y,s})));
 function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
-function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';
+function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div><button type="button" class="bigplay" aria-label="Play the whole card"><b>▶</b><span>PLAY</span></button>';mList.querySelector('.bigplay').onclick=playAll;
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
  const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 11 ♪';
  const mb=document.createElement('div');mb.className='bub';mb.textContent='11 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
@@ -553,11 +556,11 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
  const add=document.createElement('button');add.type='button';add.className='ch add';add.innerHTML='<b>+</b><span></span>';add.querySelector('span').textContent=setupNeeded?'Needs setup':tops.length?'Add yours':'Be the first!';
  add.onclick=startAdd;place(add,SLOTS[tops.length]||{x:50,y:16,s:.3});add.style.zIndex=99;mList.appendChild(add);
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
-async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();
+async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();getPlayer();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
  const L=["Yo Megan, it's your 11th birthday!","Let's make a rap like it's your birthday!","Eleven years old, look at you go,","the birthday star of the whole show!",count?count+(count>1?" boomboxes came to say,":" boombox came to say,"):"Your boomboxes are on the way,","happy 11th birthday, Megan, hip hip hooray!"];
  for(const l of L){if(now!==me)return;if(cp)cp.textContent=l;await onBeat();await say(l,{i:0,pitch:1.05})}
- if(now===me){burst(80);stopPlay()}}
+ if(now===me){burst(80);stopPlay();playNext('megan')}}
 function openDetail(id){stopPlay();openId=id;mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===id));detail.hidden=false;fillDetail()}
 function closeDetail(){stopPlay();openId=null;mList.querySelectorAll('.still').forEach(c=>c.classList.remove('still'));detail.hidden=true;detail.innerHTML=''}
 detail.onclick=e=>{if(e.target===detail)closeDetail()};
@@ -589,21 +592,27 @@ function fillDetail(){const {tops,kids}=lists();
  detail.appendChild(c)}
 function delBtn(id){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='🗑';b.style.cssText='background:rgba(255,255,255,.15);color:#fff;min-height:2.4em;padding:0 .7em';
  b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await fetch(MDB+'/notes/'+id+'.json',{method:'DELETE'});await fetch(MDB+'/audio/'+id+'.json',{method:'DELETE'})}catch(e){}}else{b.dataset.sure=1;b.textContent='Delete?'}};return b}
-function stopPlay(){if(now){if(ac)beat(false);try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause()}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
-async function togglePlay(id,el,btn,note){const same=now&&now.id===id;stopPlay();if(same)return;ensureAC();
- btn.textContent=btn.textContent.startsWith('▶ ')?'⏳':'⏳';
+function stopPlay(){if(now){if(ac)beat(false);try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause();now.a.onended=null}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
+/* one shared player, unlocked by the first tap, so messages can carry on into each other (phones block new players without a tap) */
+let player=null,pAn=null,unlocked=false;const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function getPlayer(){if(!player){player=new Audio();player.playsInline=true;player.preload='auto';try{const src=ac.createMediaElementSource(player);pAn=ac.createAnalyser();pAn.fftSize=256;src.connect(pAn);pAn.connect(ac.destination)}catch(e){pAn=null}}
+ if(!unlocked){unlocked=true;try{player.src=SILENT;player.play().catch(()=>{})}catch(e){}}return player}
+async function togglePlay(id,el,btn,note,chain){const same=now&&now.id===id;stopPlay();if(same)return;ensureAC();const a=getPlayer();
+ btn.textContent='⏳';
  let url=null;try{url=await (await fetch(MDB+'/audio/'+id+'.json')).json()}catch(e){}
- if(!url){btn.textContent='⚠️';return}
- const a=new Audio(url);a.playsInline=true;let an=null;
- try{const src=ac.createMediaElementSource(a);an=ac.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ac.destination)}catch(e){}
- now={id,a,el,btn,raf:0};el.classList.add('talk');btn.textContent=btn.parentElement.className==='crow'?'⏹ Stop':'⏹';
- const buf=an?new Uint8Array(an.fftSize):null,spk=el.querySelectorAll('.spk');
- const loop=()=>{if(!now||now.a!==a)return;if(note&&note.d&&a.currentTime>note.d+.5&&!a.paused){a.pause();a.onended&&a.onended();return}if(an){an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const sc=1+m/128*.5;spk.forEach(s=>s.style.transform='scale('+sc+')')}now.raf=requestAnimationFrame(loop)};
- a.onended=async()=>{const A=note&&note.a;
-  if(A&&A.animal&&now&&now.a===a){const cp=el.querySelector('.capt');master.gain.value=.55;if(note.b)beat(true);
-   for(const l of recap(note.n,{animal:A.animal||'',colour:A.colour||'',food:A.food||'',fun:A.fun||'',power:A.power||''})){if(!now||now.a!==a)return;const L=up1(l);if(cp)cp.textContent=L;await onBeat();await say(L,{i:0,pitch:1.05})}}
-  if(now&&now.a===a)stopPlay()};
- try{await a.play();if(!(note&&note.b)){master.gain.value=.35;beat(true)}loop()}catch(e){stopPlay();btn.textContent='⚠️'}}
+ if(!url){btn.textContent='⚠️';if(chain)setTimeout(()=>playNext(id),800);return}
+ const me={id,a,el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent=btn.parentElement.className==='crow'?'⏹ Stop':'⏹';
+ const buf=pAn?new Uint8Array(pAn.fftSize):null,spk=el.querySelectorAll('.spk');
+ const loop=()=>{if(now!==me)return;if(note&&note.d&&a.currentTime>note.d+.5&&!a.paused){a.pause();a.onended&&a.onended();return}if(pAn){pAn.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const sc=1+m/128*.5;spk.forEach(s=>s.style.transform='scale('+sc+')')}me.raf=requestAnimationFrame(loop)};
+ a.onended=async()=>{a.onended=null;const A=note&&note.a;
+  if(A&&A.animal&&now===me){const cp=el.querySelector('.capt');master.gain.value=.55;if(note.b)beat(true);
+   for(const l of recap(note.n,{animal:A.animal||'',colour:A.colour||'',food:A.food||'',fun:A.fun||'',power:A.power||''})){if(now!==me)return;const L=up1(l);if(cp)cp.textContent=L;await onBeat();await say(L,{i:0,pitch:1.05})}}
+  if(now===me){stopPlay();if(note&&!note.r)playNext(id)}};
+ try{a.src=url;await a.play();if(!(note&&note.b)){master.gain.value=.35;beat(true)}loop()}catch(e){if(now===me)stopPlay();btn.textContent='⚠️'}}
+function playAll(){ensureAC();getPlayer();openDetail('megan');const b=detail.querySelector('.crow button');if(b)b.click()}
+/* carry on to the next boombox on the floor */
+function playNext(id){const {tops}=lists(),i=id==='megan'?-1:tops.findIndex(x=>x.id===id),n=tops[i+1];if(!n||detail.hidden)return;
+ setTimeout(()=>{if(now||detail.hidden)return;openDetail(n.id);const b=detail.querySelector('.crow button');if(b)b.click()},900)}
 function startReply(n){replyTo=n.id;recTo.hidden=false;recTo.innerHTML='';const s=document.createElement('span');s.textContent='↩ Replying to '+n.n;const x=document.createElement('button');x.type='button';x.textContent='cancel';x.onclick=()=>{replyTo=null;recTo.hidden=true;resetRec()};recTo.append(s,x);
  recBtn.textContent='🎙 Record a reply';updRec();if(!recName.value)recName.focus()}
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
