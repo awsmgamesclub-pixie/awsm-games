@@ -170,6 +170,11 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 @keyframes dspin{0%{transform:perspective(400px) rotateY(0)}100%{transform:perspective(400px) rotateY(360deg)}}
 .floor .ch.add{width:5.5em;min-height:0;height:3em;border-radius:50%;transform:translate(-50%,-80%);border-color:var(--mint)}
 .floor .ch.add b{animation:pulse 1.33s infinite}
+.spot{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*1em);width:12.5em;height:5em;border-radius:50%;border:.2em solid var(--mint);color:#fff;
+ background:radial-gradient(ellipse at 50% 50%,rgba(62,224,181,.6),rgba(62,224,181,.15) 60%,rgba(62,224,181,0) 72%);box-shadow:0 0 1.4em rgba(62,224,181,.8),inset 0 0 1em rgba(62,224,181,.6);
+ display:flex;align-items:center;justify-content:center;animation:spotglow 1.33s ease-in-out infinite alternate;padding:0}
+.spot span{font:900 1em/1.1 Nunito;text-shadow:0 .1em .3em #000;animation:pulse 1.33s infinite}
+@keyframes spotglow{to{box-shadow:0 0 2.4em rgba(62,224,181,1),inset 0 0 1.6em rgba(62,224,181,.9)}}
 .bigplay{position:absolute;left:50%;top:17%;transform:translate(-50%,-50%);z-index:200;width:7.5em;height:7.5em;border-radius:50%;border:.3em solid #fff;background:radial-gradient(circle at 35% 30%,#ff8cc6,#e0247f 70%);color:#fff;
  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 .5em rgba(255,79,163,.25),0 0 2.5em rgba(255,79,163,.7);animation:pulse 1.33s infinite}
 .bigplay b{font-size:2.3em;line-height:1.1}.bigplay span{font:400 1.05em Bungee,Impact,sans-serif;letter-spacing:.04em}.bigplay i{font:900 .8em Nunito;font-style:normal;opacity:.9}
@@ -570,7 +575,7 @@ function lists(){const all=Object.entries(notes).filter(([,n])=>n&&n.n).map(([id
 const ROWS=[[78,.8,[24,76]],[64,.66,[10,36,64,90]],[52,.55,[18,40,60,82]],[42,.47,[9,27,45,63,81,95]],[34,.4,[16,32,48,64,80]],[27,.34,[8,22,36,50,64,78,92]],[21,.29,[15,29,43,57,71,85]]];
 const SLOTS=ROWS.flatMap(([y,s,xs])=>xs.map(x=>({x,y,s})));
 function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
-function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div><button type="button" class="bigplay" aria-label="Add your birthday message"><b>🎙</b><span>ADD</span><i>message</i></button>';mList.querySelector('.bigplay').onclick=()=>startAdd();
+function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
  const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 11 ♪';
  const mb=document.createElement('div');mb.className='bub';mb.textContent='11 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
@@ -580,6 +585,8 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   const r=(kids[n.id]||[]).length,par=n.r&&notes[n.r],bb=document.createElement('div');bb.className='bub';bb.textContent=par?'↩ '+par.n:r?'💬 '+r:'';c.appendChild(bb);
   c.onclick=()=>openDetail(n.id);place(c,SLOTS[k]||{x:10+((k*37)%80),y:16,s:.25});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
 
+ const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Add your boombox and message');
+ sp.innerHTML='<span>🎙 Add your boombox<br>&amp; message</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=150;sp.onclick=()=>startAdd();mList.appendChild(sp);
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
 async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();getPlayer();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
