@@ -585,8 +585,8 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   const r=(kids[n.id]||[]).length,par=n.r&&notes[n.r],bb=document.createElement('div');bb.className='bub';bb.textContent=par?'↩ '+par.n:r?'💬 '+r:'';c.appendChild(bb);
   c.onclick=()=>openDetail(n.id);place(c,SLOTS[k]||{x:10+((k*37)%80),y:16,s:.25});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
 
- const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Add your boombox and message');
- sp.innerHTML='<span>🎙 Add your boombox<br>&amp; message</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=150;sp.onclick=()=>startAdd();mList.appendChild(sp);
+ const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Join the party');
+ sp.innerHTML='<span>🎉 Join the party!</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=150;sp.onclick=()=>startAdd();mList.appendChild(sp);
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
 async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();getPlayer();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
