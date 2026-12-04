@@ -137,6 +137,9 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
  animation:popout .8s cubic-bezier(.3,1.7,.5,1) var(--d) both,popbob .667s ease-in-out calc(var(--d) + .8s) infinite alternate}
 @keyframes popout{from{transform:translate(-50%,-50%) scale(0) rotate(-40deg)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1)}}
 @keyframes popbob{from{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) - .35em)) scale(1.12) rotate(6deg)}}
+.qa{width:100%;display:flex;flex-direction:column;gap:.5em}.qchips{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center}
+.qchips button{background:rgba(255,255,255,.14);color:#fff;padding:.3em .8em;min-height:2.4em;font-size:1em}.qchips button:active{background:var(--yel);color:var(--bg)}
+.qform{display:flex;gap:.4em}.qform input{flex:1;font:900 1em Nunito;padding:.4em .7em;border-radius:.7em;border:.15em solid var(--pink);min-height:2.6em}.qform button{background:var(--pink);color:#fff;padding:0 .9em}
 .meganturn{display:flex;flex-direction:column;gap:.5em;width:100%}.meganturn[hidden]{display:none}
 .mt{background:var(--yel);color:var(--bg);font-size:1.15em;min-height:2.8em;border-radius:.9em;box-shadow:0 .2em 0 #b88a00}.mt2{background:rgba(255,255,255,.12);color:#fff;min-height:2.6em;border-radius:.9em}
 .quote{background:rgba(255,255,255,.08);border-radius:.8em;padding:.5em .8em;font-weight:700;text-align:center;max-height:6em;overflow:auto}
@@ -632,10 +635,10 @@ async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();retu
  for(const l of L){if(now!==me)return;if(cp)cp.textContent=l;await onBeat();await say(l,{i:0,pitch:1.05})}
  if(now===me){burst(80);stopPlay();const af=el.querySelector('.meganturn');if(af)af.hidden=false;if(cp)cp.textContent=''}}
 function openDetail(id){stopPlay();openId=id;mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===id));detail.hidden=false;fillDetail()}
-function closeDetail(){stopPlay();openId=null;mList.querySelectorAll('.still').forEach(c=>c.classList.remove('still'));detail.hidden=true;detail.innerHTML=''}
+function closeDetail(){qaRun++;qaActive=false;stopPlay();openId=null;mList.querySelectorAll('.still').forEach(c=>c.classList.remove('still'));detail.hidden=true;detail.innerHTML=''}
 detail.onclick=e=>{if(e.target===detail)closeDetail()};
 function fillDetail(){const {tops,kids}=lists();
- if(openId==='megan'){if(now&&detail.contains(now.el))return;detail.innerHTML='';const c=document.createElement('div');c.className='card megan';
+ if(openId==='megan'){if(qaActive||(now&&detail.contains(now.el)))return;detail.innerHTML='';const c=document.createElement('div');c.className='card megan';
   const x=document.createElement('button');x.type='button';x.className='x';x.textContent='✕';x.setAttribute('aria-label','Close');x.onclick=closeDetail;c.appendChild(x);
   const nm=document.createElement('div');nm.className='bigname';nm.textContent='Megan 🎂';c.appendChild(nm);
   c.insertAdjacentHTML('beforeend','<div class="bbwrap">'+boxSVG(96,true)+'<div class="pops"></div></div>');c.querySelector('.nm').textContent='MEGAN';const MA=notes.megan&&notes.megan.a;
@@ -644,7 +647,7 @@ function fillDetail(){const {tops,kids}=lists();
   if(MA){const f=document.createElement('div');f.className='facts';for(const q in FICON)if(MA[q]){const s=document.createElement('span');s.textContent=FICON[q]+' '+cap(String(MA[q]).slice(0,30));f.appendChild(s)}c.appendChild(f)}
   const row=document.createElement('div');row.className='crow';const pb=document.createElement('button');pb.type='button';pb.textContent='▶ Play';pb.onclick=()=>playMegan(c,pb,tops.length);row.appendChild(pb);c.appendChild(row);
   const after=document.createElement('div');after.className='meganturn';after.hidden=true;
-  const t1=document.createElement('button');t1.type='button';t1.className='mt';t1.textContent=MA?"🎤 Do your rap again, Megan!":"🎤 Megan's turn: make your rap!";t1.onclick=startMeganRap;
+  const t1=document.createElement('button');t1.type='button';t1.className='mt';t1.textContent=MA?"🎤 Do your rap again, Megan!":"🎤 Megan's turn: make your rap!";t1.onclick=()=>meganQA(c);
   const t2=document.createElement('button');t2.type='button';t2.className='mt2';t2.textContent="▶ Play everyone's messages";t2.onclick=()=>{after.hidden=true;playNext('megan',true)};after.append(t1,t2);c.appendChild(after);
   detail.appendChild(c);if(MA)popFaves(c,MA);return}
  const k=tops.findIndex(x=>x.id===openId),n=tops[k];if(!n){closeDetail();return}
@@ -760,6 +763,29 @@ let heldName=null;
 $('#recCont').onclick=()=>{if(!recBlob&&!recText.value.trim())return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
  if(rude(recText.value)){sendErr('rude');return}
  LSset('mbbName',nm);heldName=nm;startCardGame(nm,null)};
+/* Megan's turn, inside her boombox: it asks, she taps or types, it raps back */
+let qaRun=0,qaActive=false;
+async function meganQA(c){const run=++qaRun;qaActive=true;try{await meganQA2(c,run)}finally{if(run===qaRun)qaActive=false}}
+async function meganQA2(c,run){stopPlay();ensureAC();await initAudio();beat(true);master.gain.value=.55;
+ const cp=c.querySelector('.capt'),row=c.querySelector('.crow'),af=c.querySelector('.meganturn');if(row)row.hidden=true;if(af)af.hidden=true;
+ const old=c.querySelector('.qa');if(old)old.remove();const qa=document.createElement('div');qa.className='qa';c.appendChild(qa);
+ const alive=()=>run===qaRun&&!detail.hidden&&openId==='megan';
+ const line=async l=>{if(!alive())return;l=up1(l);cp.textContent=l;c.classList.add('talk');await onBeat();await say(l,{i:0,pitch:1.05});c.classList.remove('talk')};
+ const askQ=chips=>new Promise(r=>{qa.innerHTML='';const ch=document.createElement('div');ch.className='qchips';
+  chips.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>r(t);ch.appendChild(b)});
+  const f=document.createElement('form');f.className='qform';const i=document.createElement('input');i.placeholder='…or type your answer';i.setAttribute('aria-label','Your answer');const g=document.createElement('button');g.textContent='Rap it!';
+  f.append(i,g);f.onsubmit=e=>{e.preventDefault();if(i.value.trim())r(i.value.trim())};qa.append(ch,f);
+  const chk=setInterval(()=>{if(!alive()){clearInterval(chk);r(null)}},500)});
+ const A={};
+ for(const q of QUESTIONS){if(!alive())return;await line(q.ask.replaceAll('{name}','Megan'));
+  let said=await askQ(q.chips);if(said===null||!alive())return;qa.innerHTML='';
+  if(rude(said)){said=q.chips[Math.floor(Math.random()*q.chips.length)];for(const l of KEEP_CLEAN.concat(["Let's go with "+said+", a super pick!"]))await line(l)}
+  const {raw,key}=cleanAns(said);A[q.id]=raw;burst(30);for(const l of answerRap(raw,key,'Megan'))await line(l)}
+ if(!alive())return;
+ for(const l of ["Megan, what a rap, you're a superstar,","eleven years old and you'll go far!"])await line(l);
+ const facts=Object.fromEntries(Object.entries(A).map(([k,v])=>[k,String(v).slice(0,30)]));
+ notes.megan={n:'Megan',a:facts,t:Date.now()};try{await fetch(MDB+'/notes/megan.json',{method:'PUT',body:JSON.stringify({n:'Megan',a:facts,t:{'.sv':'timestamp'}})})}catch(e){}
+ beat(false);qa.remove();cp.textContent='';burst(120);qaActive=false;fillDetail()}
 let meganMode=false;
 async function startMeganRap(){closeDetail();msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);await initAudio();
  cardMode=true;meganMode=true;heldName=null;lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();p.name='Megan';beat(true);await turn(p)}
