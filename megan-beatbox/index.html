@@ -110,7 +110,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 const QUESTIONS=[
  {id:'animal',ask:"Yo {name}! What's your favourite animal?",chips:['Zebra','Cat','Dog','Horse','Unicorn','Panda','Dolphin','Penguin','Bunny','Lion']},
  {id:'colour',ask:"Nice one! {name}, what's your favourite colour?",chips:['Pink','Purple','Blue','Red','Green','Yellow','Orange','Rainbow','Gold']},
- {id:'food',ask:"Mmm! {name}, what's your favourite food?",chips:['Pizza','Pasta','Chocolate','Ice cream','Strawberries','Pancakes','Chips','Banana','Popcorn']},
+ {id:'food',ask:"Mmm! {name}, what's your favourite food?",chips:['Pizza','Fish and chips','Chocolate','Ice cream','Strawberries','Pancakes','Sausages','Crisps','Banana']},
  {id:'fun',ask:"Yo {name}, what do you love to do?",chips:['Dancing','Singing','Drawing','Swimming','Football','Reading','Gymnastics','Gaming','Riding']},
  {id:'power',ask:"Last one! {name}, if you had a superpower, what would it be?",chips:['Flying','Invisible','Super strength','Super speed','Teleport','Magic','Talk to animals']}
 ];
@@ -163,6 +163,10 @@ const BANK={
  icecream:["Ice cream, ice cream, cold and sweet,","the perfect birthday party treat!","Scoop it up, one, two, three,","sprinkles for you and sprinkles for me!"],
  strawberry:["Strawberries red, strawberries sweet,","juicy and yummy and fun to eat!","They wear their seeds on the outside, it's true,","about two hundred each, woo hoo!"],
  pancake:["Pancakes, pancakes, flip them high,","stack them up into the sky!","Add some fruit or a drizzle of honey,","{name}'s breakfast is fun and sunny!"],
+ crisps:["Crisps, crisps, crunch crunch crunch,","the noisiest snack in your packed lunch!","Ready salted, cheese and onion too,","{name}, there's a flavour just for you!"],
+ sausage:["Sausages sizzle in the pan,","{name}'s the number one sausage fan!","With mash and gravy, yum yum yum,","a happy dinner for your tum!"],
+ fishfingers:["Fish fingers, crispy and gold,","the tastiest teatime, so I'm told!","With chips and peas upon your plate,","{name}, that dinner's really great!"],
+ beans:["Beans on toast, warm and yummy,","a happy feeling in your tummy!","Pop them on bread with a cheesy top,","{name}, that's a tasty stop!"],
  chips:["Chips, chips, crispy and gold,","warm and yummy, so I'm told!","There are thousands of kinds of potato, it's true,","{name}, that's a tasty pick for you!"],
  cake:["Birthday cake with candles bright,","make a wish and blow with all your might!","Frosting, sprinkles, a slice for all,","{name}, we're having a ball!"],
  banana:["Bananas are berries, isn't that wild,","the funniest fruit for every child!","Peel it, eat it, share it around,","{name}'s got the coolest sound!"],
@@ -190,7 +194,7 @@ const BANK={
  animals:["Talking to animals, what a treat,","chatting with every cat you meet!","Ask the owl and ask the bee,","{name}, what would they say to me?"]
 };
 const ALIAS={zebras:'zebra',kitten:'cat',kitty:'cat',cats:'cat',puppy:'dog',doggy:'dog',dogs:'dog',pony:'horse',kangaroos:'kangaroo',roo:'kangaroo',joey:'kangaroo',wombats:'wombat',platypuses:'platypus',emus:'emu',quokkas:'quokka',horses:'horse',unicorns:'unicorn',bunny:'rabbit',bunnies:'rabbit',rabbits:'rabbit',pandas:'panda',dolphins:'dolphin',penguins:'penguin',lions:'lion',tigers:'tiger',elephants:'elephant',giraffes:'giraffe',monkeys:'monkey',owls:'owl',butterflies:'butterfly',sharks:'shark',dinosaurs:'dinosaur',dino:'dinosaur',trex:'dinosaur',foxes:'fox',frogs:'frog',turtles:'turtle',tortoise:'turtle',koalas:'koala',flamingos:'flamingo',cows:'cow',
- violet:'purple',lilac:'purple',spaghetti:'pasta',noodles:'pasta',macaroni:'pasta','ice cream':'icecream',icecream:'icecream',strawberries:'strawberry',pancakes:'pancake',fries:'chips',crisps:'chips','birthday cake':'cake',bananas:'banana',apples:'apple',dance:'dancing',sing:'singing',draw:'drawing',painting:'drawing',paint:'drawing',swim:'swimming',soccer:'football',read:'reading',books:'reading',gymnastic:'gymnastics',cartwheels:'gymnastics',games:'gaming','video games':'gaming',horseriding:'riding','horse riding':'riding',fly:'flying',invisibility:'invisible','super strength':'strength',strong:'strength','super speed':'speed',fast:'speed',teleporting:'teleport','talk to animals':'animals','talking to animals':'animals',lego:'drawing'};
+ violet:'purple',lilac:'purple',spaghetti:'pasta',noodles:'pasta',macaroni:'pasta','ice cream':'icecream',icecream:'icecream',strawberries:'strawberry',pancakes:'pancake',fries:'chips','fish and chips':'chips','fish n chips':'chips',sausages:'sausage',hotdog:'sausage','hot dog':'sausage','fish fingers':'fishfingers','fish finger':'fishfingers','beans on toast':'beans','baked beans':'beans','birthday cake':'cake',bananas:'banana',apples:'apple',dance:'dancing',sing:'singing',draw:'drawing',painting:'drawing',paint:'drawing',swim:'swimming',soccer:'football',read:'reading',books:'reading',gymnastic:'gymnastics',cartwheels:'gymnastics',games:'gaming','video games':'gaming',horseriding:'riding','horse riding':'riding',fly:'flying',invisibility:'invisible','super strength':'strength',strong:'strength','super speed':'speed',fast:'speed',teleporting:'teleport','talk to animals':'animals','talking to animals':'animals',lego:'drawing'};
 // Rhyme families for ANY name or answer: line ends with the first line that matches
 const FAM=[
  [/een$/,"the best we've ever seen!"],[/(ine|yne)$/,"let your light shine!"],[/(ain|ane|aine)$/,"dancing in the rain!"],
@@ -332,7 +336,7 @@ form.onsubmit=e=>{e.preventDefault();submit(ans.value)};
 const shoutBtn=$('#shout');let rapping=false,cut=false,shoutP=null,srec=null,heard='';
 function shoutDown(e){e.preventDefault();if(!rapping||shoutP||!SR)return;shoutBtn.classList.add('held');scratch();beat(false);cut=true;heard='';
  try{speechSynthesis.cancel()}catch(x){}
- shoutP=new Promise(r=>{try{srec=new SR();srec.lang='en-AU';srec.continuous=true;srec.interimResults=true;
+ shoutP=new Promise(r=>{try{srec=new SR();srec.lang='en-GB';srec.continuous=true;srec.interimResults=true;
   srec.onresult=ev=>{heard=Array.from(ev.results).map(x=>x[0].transcript).join(' ')};
   srec.onend=()=>r(heard);srec.onerror=()=>r(heard);srec.start()}catch(x){r('')}});
  left.classList.add('listening')}
