@@ -100,6 +100,51 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
  <h2>Megan's Birthday Beatbox</h2>
  <p>Answer, rap, party! 🎤</p>
  <button id="startBtn">▶ Drop the beat</button>
+ <button id="msgBtn" type="button">🎂 Megan's Rap Card</button>
+</div>
+<style>
+[hidden]{display:none!important}
+#msgBtn{background:var(--mint);color:var(--bg);font-size:1.1em;padding:.35em 1.2em}
+#msgs{position:absolute;inset:0;z-index:12;background:radial-gradient(circle at 50% 30%,#5b1f7a 0,transparent 60%),var(--bg);display:flex;flex-direction:column;padding:2.4em 1em 1em;gap:.6em}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.mh h2{font:400 1.45em/1.1 Bungee,Impact,sans-serif;color:var(--yel);margin:0;text-shadow:.07em .07em 0 var(--pink)}
+#mClose{background:rgba(255,255,255,.15);color:#fff;min-width:2.6em}
+.mstat{margin:0;font-size:.9em;opacity:.8}
+.mlist{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8em;padding:0 0 .4em;-webkit-overflow-scrolling:touch}
+.card{flex:0 0 80%;scroll-snap-align:center;background:var(--card);border-radius:1.2em;padding:.9em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;overflow-y:auto}
+.card>svg{width:100%;height:auto;flex:none}
+.card .hat{display:none}
+.when{opacity:.7;font-size:.9em;margin-top:-.3em}
+.crow{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center}
+.crow button{padding:0 1em;color:#fff;background:var(--pink)}
+.crow .rply{background:#7444ec}.crow .del{background:rgba(255,255,255,.15)}
+.replies{width:100%;display:flex;flex-direction:column;gap:.4em}
+.rp{display:flex;align-items:center;gap:.5em;background:rgba(255,255,255,.08);border-radius:.7em;padding:.3em .5em}
+.rp button{min-height:2.4em;background:var(--mint);color:var(--bg);padding:0 .8em;flex:none}
+.rp span{flex:1;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp.talk button{background:var(--yel)}
+.empty{margin:auto;text-align:center;opacity:.85;font-weight:900;font-size:1.1em}
+.rec{background:var(--card);border-radius:1em;padding:.8em;display:flex;flex-direction:column;gap:.5em}
+.recto{font-weight:900;color:var(--mint);display:flex;justify-content:space-between;align-items:center}
+.recto button{background:none;color:var(--mint);min-height:2em;text-decoration:underline}
+#recName{font:900 1.05em Nunito;padding:.5em .8em;border-radius:.7em;border:.15em solid var(--pink);min-height:2.6em;width:100%}
+.recrow{display:flex;gap:.5em}
+#recBtn{flex:1;background:var(--pink);color:#fff;font-size:1.1em}
+#recBtn.on{background:#e02424;animation:pulse .667s infinite}
+#recPlay{background:rgba(255,255,255,.15);color:#fff;padding:0 1em}
+#recSend{background:var(--mint);color:var(--bg);padding:0 1.1em;font-size:1.05em}
+.recinfo{opacity:.8;font-size:.9em}
+</style>
+<div id="msgs" hidden>
+ <div class="mh"><h2>🎂 Megan's Rap Card</h2><button type="button" id="mClose" aria-label="Close messages">✕</button></div>
+ <p class="mstat" id="mStat">Connecting…</p>
+ <div class="mlist" id="mList"></div>
+ <div class="rec" id="rec">
+  <div class="recto" id="recTo" hidden></div>
+  <input id="recName" placeholder="Your name, e.g. Uncle Rob" maxlength="24" aria-label="Your name">
+  <div class="recrow"><button type="button" id="recBtn">🎙 Record your rap</button><button type="button" id="recPlay" hidden>▶ Hear it</button><button type="button" id="recSend" hidden>Send 💌</button></div>
+  <div class="recinfo" id="recInfo">Rap it, sing it or just say it, any language, up to 60s. Start with: “Yo Megan, it's your birthday!”</div>
+ </div>
 </div>
 </div>
 
@@ -384,7 +429,7 @@ async function turn(p){setActive(p);
 function menu(done){chipsEl.innerHTML='';
  const add=(t,bg,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='background:'+bg+';color:#fff;font-size:1.15em;padding:.5em 1em';b.onclick=()=>{chipsEl.innerHTML='';fn()};chipsEl.appendChild(b)};
  if(players.length<6)add('➕ Add a friend','var(--pink)',()=>turn(addPlayer()));
- if(!done)add('🎉 Party finale!','#7444ec',partyFinale);else add('🔁 New party','#7444ec',game)}
+ if(!done)add('🎉 Party finale!','#7444ec',partyFinale);else{add('🎂 Rap Card','#14a882',openMsgs);add('🔁 New party','#7444ec',game)}}
 async function partyFinale(){const host=players[0];horn();burst(120);
  await rap(["Now let's wrap it up, here's the birthday rap!","Every boombox, clap, clap, clap!"],true,host);
  for(const p of players)await rap(recap(p.name,p.A),true,p);
@@ -400,6 +445,86 @@ $('#startBtn').onclick=async()=>{
 let wl=null;async function keepAwake(){try{if('wakeLock'in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ac)keepAwake()});
 document.addEventListener('pointerdown',()=>{if(ac&&!wl)keepAwake()});
+/* ---- 💌 voice messages: shared online, every message is a boombox you can play and reply to ---- */
+const MDB='https://wills-terranium-default-rtdb.europe-west1.firebasedatabase.app/megan_beatbox';
+const msgs=$('#msgs'),mList=$('#mList'),mStat=$('#mStat'),recBtn=$('#recBtn'),recPlay=$('#recPlay'),recSend=$('#recSend'),recName=$('#recName'),recTo=$('#recTo'),recInfo=$('#recInfo');
+let notes={},es=null,replyTo=null,recBlob=null,mr=null,recStart=0,recTick=null,now=null,setupNeeded=false;
+const LSget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const mine=()=>{try{return JSON.parse(LSget('mbbMine')||'[]')}catch(e){return[]}};
+function ensureAC(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf()}catch(e){}}try{ac.resume()}catch(e){}}
+function stat(t){mStat.textContent=t}
+function ago(t){if(!t)return'just now';const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hr ago';const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+async function openMsgs(){if(ac&&beatOn)beat(false);msgs.hidden=false;recName.value=LSget('mbbName')||'';location.hash='messages';render();connect()}
+function closeMsgs(){stopPlay();msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);if(ac&&players.length&&!waiting)beat(true)}
+$('#mClose').onclick=closeMsgs;$('#msgBtn').onclick=openMsgs;
+async function connect(){if(es)return;
+ try{const r=await fetch(MDB+'/notes.json?shallow=true');if(r.status===401||r.status===403){setupNeeded=true;stat('⚠️ Messages need a one-time database setup before they can be saved.');return}}catch(e){stat('Offline — check your connection.');return}
+ es=new EventSource(MDB+'/notes.json');
+ es.addEventListener('put',e=>{const {path,data}=JSON.parse(e.data),parts=path.split('/').filter(Boolean);
+  if(!parts.length)notes=data||{};else if(parts.length===1){if(data===null)delete notes[parts[0]];else notes[parts[0]]=data}
+  else if(notes[parts[0]]){notes[parts[0]][parts[1]]=data}
+  stat('🟢 Live: new messages pop up by themselves');render()});
+ es.addEventListener('patch',e=>{const {path,data}=JSON.parse(e.data);if(path==='/')for(const k in data){if(data[k]===null)delete notes[k];else notes[k]=data[k]}render()});
+ es.onerror=()=>stat('Reconnecting…')}
+function render(){const all=Object.entries(notes).filter(([,n])=>n&&n.n).map(([id,n])=>({id,...n}));
+ const tops=all.filter(n=>!n.r).sort((a,b)=>(b.t||0)-(a.t||0)),kids={};all.filter(n=>n.r).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(n=>(kids[n.r]=kids[n.r]||[]).push(n));
+ const keep=mList.scrollLeft;mList.innerHTML='';
+ if(!tops.length){const d=document.createElement('div');d.className='empty';d.textContent=setupNeeded?'Raps will show here once the database is set up.':'No raps yet. Be the first! 🎙';mList.appendChild(d);return}
+ const my=mine();
+ tops.forEach((n,k)=>{const c=document.createElement('div');c.className='card';c.dataset.id=n.id;c.innerHTML=boxSVG(100+k);
+  const t=c.querySelector('.nm');t.textContent=n.n.toUpperCase();if(n.n.length>8){t.setAttribute('textLength','134');t.setAttribute('lengthAdjust','spacingAndGlyphs')}
+  const w=document.createElement('div');w.className='when';w.textContent=ago(n.t)+(n.d?' · '+n.d+'s':'');c.appendChild(w);
+  const row=document.createElement('div');row.className='crow';
+  const pb=document.createElement('button');pb.type='button';pb.textContent=now&&now.id===n.id?'⏹ Stop':'▶ Play';pb.onclick=()=>togglePlay(n.id,c,pb);row.appendChild(pb);
+  const rb=document.createElement('button');rb.type='button';rb.className='rply';rb.textContent='↩ Reply';rb.onclick=()=>startReply(n);row.appendChild(rb);
+  if(my.includes(n.id))row.appendChild(delBtn(n.id));c.appendChild(row);
+  const reps=kids[n.id]||[];if(reps.length){const R=document.createElement('div');R.className='replies';
+   reps.forEach(x=>{const r=document.createElement('div');r.className='rp';const b=document.createElement('button');b.type='button';b.textContent=now&&now.id===x.id?'⏹':'▶';b.onclick=()=>togglePlay(x.id,r,b);
+    const s=document.createElement('span');s.textContent='↩ '+x.n+' · '+ago(x.t);r.append(b,s);if(my.includes(x.id))r.appendChild(delBtn(x.id));R.appendChild(r)});c.appendChild(R)}
+  if(now&&now.id===n.id)c.classList.add('talk');mList.appendChild(c)});
+ mList.scrollLeft=keep}
+function delBtn(id){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='🗑';b.style.cssText='background:rgba(255,255,255,.15);color:#fff;min-height:2.4em;padding:0 .7em';
+ b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await fetch(MDB+'/notes/'+id+'.json',{method:'DELETE'});await fetch(MDB+'/audio/'+id+'.json',{method:'DELETE'})}catch(e){}}else{b.dataset.sure=1;b.textContent='Delete?'}};return b}
+function stopPlay(){if(now){if(ac)beat(false);try{now.a.pause()}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
+async function togglePlay(id,el,btn){const same=now&&now.id===id;stopPlay();if(same)return;ensureAC();
+ btn.textContent=btn.textContent.startsWith('▶ ')?'⏳':'⏳';
+ let url=null;try{url=await (await fetch(MDB+'/audio/'+id+'.json')).json()}catch(e){}
+ if(!url){btn.textContent='⚠️';return}
+ const a=new Audio(url);a.playsInline=true;let an=null;
+ try{const src=ac.createMediaElementSource(a);an=ac.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ac.destination)}catch(e){}
+ now={id,a,el,btn,raf:0};el.classList.add('talk');btn.textContent=btn.parentElement.className==='crow'?'⏹ Stop':'⏹';
+ const buf=an?new Uint8Array(an.fftSize):null,spk=el.querySelectorAll('.spk');
+ const loop=()=>{if(!now||now.a!==a)return;if(an){an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const sc=1+m/128*.5;spk.forEach(s=>s.style.transform='scale('+sc+')')}now.raf=requestAnimationFrame(loop)};
+ a.onended=stopPlay;try{await a.play();master.gain.value=.35;beat(true);loop()}catch(e){stopPlay();btn.textContent='⚠️'}}
+function startReply(n){replyTo=n.id;recTo.hidden=false;recTo.innerHTML='';const s=document.createElement('span');s.textContent='↩ Replying to '+n.n;const x=document.createElement('button');x.type='button';x.textContent='cancel';x.onclick=()=>{replyTo=null;recTo.hidden=true};recTo.append(s,x);
+ recBtn.textContent='🎙 Record a reply';if(!recName.value)recName.focus()}
+function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
+function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;recBtn.textContent=replyTo?'🎙 Record a reply':'🎙 Record your rap';recInfo.textContent='Rap it, sing it or just say it, any language, up to 60s. Start with: “Yo Megan, it\'s your birthday!”'}
+recBtn.onclick=async()=>{
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ const nm=recName.value.trim();if(!nm){recInfo.textContent='Pop your name in first 👆';recName.focus();return}
+ if(rude(nm)){recInfo.textContent="Let's keep names nice and clean!";return}
+ const mime=pickMime();if(mime===null){recInfo.textContent="This browser can't record. Try Chrome or Safari.";return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){recInfo.textContent='Allow the microphone to record a message.';return}
+ stopPlay();const chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
+ mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{clearInterval(recTick);stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.secs=Math.round((Date.now()-recStart)/1000);
+  recBtn.textContent='🎙 Redo';recPlay.hidden=recSend.hidden=false;recInfo.textContent='Have a listen, then send it! ('+recBlob.secs+'s)'};
+ mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;
+ const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);recBtn.textContent='⏺ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · tap to stop';if(s>=60)mr.stop()};tick();recTick=setInterval(tick,250)};
+recPlay.onclick=()=>{if(recBlob){const a=new Audio(URL.createObjectURL(recBlob));a.play().catch(()=>{})}};
+recSend.onclick=async()=>{if(!recBlob)return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
+ LSset('mbbName',nm);recSend.disabled=true;recInfo.textContent='Sending…';
+ const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(recBlob)});
+ if(data.length>1400000){recInfo.textContent='That one is too long. Try a shorter message!';recSend.disabled=false;return}
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ try{let r=await fetch(MDB+'/audio/'+id+'.json',{method:'PUT',body:JSON.stringify(data)});if(!r.ok)throw r.status;
+  r=await fetch(MDB+'/notes/'+id+'.json',{method:'PUT',body:JSON.stringify({n:nm.slice(0,24),d:recBlob.secs,r:replyTo||'',t:{'.sv':'timestamp'}})});if(!r.ok)throw r.status;
+  const my=mine();my.push(id);LSset('mbbMine',JSON.stringify(my));replyTo=null;recTo.hidden=true;resetRec();recInfo.textContent='Sent! 🎂 Megan will love it.';burst(60);render()}
+ catch(e){recInfo.textContent=(e===401||e===403)?'⚠️ Messages need a one-time database setup first.':'Could not send. Check your connection and try again.'}
+ recSend.disabled=false};
+if(location.hash==='#messages')openMsgs();
+
 }
 </script>
 </body>
