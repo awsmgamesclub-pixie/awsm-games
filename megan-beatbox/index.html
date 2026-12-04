@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Megan's Birthday Beatbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a birthday block party, loud and kind
+   IDEA: a pink boombox in a party hat that raps back at you
+   PICTURE: the boombox fills the left, speakers thump on every kick
+   COLOUR and TYPE: deep plum night, hot pink, sunshine yellow, mint; Bungee + Nunito
+   LAYOUT: always landscape; boombox left, rap lyrics + answer controls right */
+:root{--bg:#2a1040;--pink:#ff4fa3;--yel:#ffd23f;--mint:#3ee0b5;--ink:#fff7fb;--card:#3c1a58}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:fixed;top:0;left:0;overflow:hidden;font-size:var(--u,16px);
+ background:radial-gradient(circle at 25% 60%,#5b1f7a 0,transparent 55%),radial-gradient(circle at 90% 10%,#1d5b6e 0,transparent 45%),var(--bg)}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.lights{position:absolute;left:0;right:0;top:0;height:3em;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:.8em;height:.8em;border-radius:50%;margin-top:.6em;background:var(--yel);box-shadow:0 0 .8em var(--yel);animation:blink 1.4s infinite alternate}
+.lights i:nth-child(3n){background:var(--pink);box-shadow:0 0 .8em var(--pink);animation-delay:.4s}
+.lights i:nth-child(3n+1){background:var(--mint);box-shadow:0 0 .8em var(--mint);animation-delay:.8s}
+@keyframes blink{to{opacity:.25}}
+.wrap{position:absolute;inset:0;display:grid;grid-template-columns:40% 60%;padding:2.2em 1.6em 1.2em}
+</style>
+</head>
+<body>
+<div id="stage">
+<style>
+.left{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#bb{width:100%;height:auto;max-height:78%;filter:drop-shadow(0 1.2em 1em rgba(0,0,0,.45))}
+.spk{transform-box:fill-box;transform-origin:center;transition:transform .09s ease-out}
+.thump .spk{transform:scale(1.13)}
+#mouth{transform-box:fill-box;transform-origin:center;transition:transform .08s}
+.talk #mouth{animation:yap .18s infinite alternate}
+@keyframes yap{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+.hat{transform-box:fill-box;transform-origin:bottom center;animation:bob 1.3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.mic{margin-top:.6em;font:900 1em Nunito;color:var(--bg);background:var(--mint);border-radius:2em;padding:.35em 1em;opacity:0;transition:opacity .2s}
+.listening .mic{opacity:1;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+</style>
+<canvas id="fx"></canvas>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+ <div class="left" id="left">
+  <svg id="bb" viewBox="0 0 320 270" aria-label="Boombox in a party hat">
+   <defs>
+    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7cbc"/><stop offset="1" stop-color="#e0247f"/></linearGradient>
+    <radialGradient id="coneG"><stop offset="0" stop-color="#5a5a6e"/><stop offset=".6" stop-color="#22222e"/><stop offset="1" stop-color="#0e0e16"/></radialGradient>
+   </defs>
+   <g class="hat"><polygon points="160,4 132,78 188,78" fill="#ffd23f"/><polygon points="160,4 146,40 174,40" fill="#3ee0b5"/><circle cx="160" cy="6" r="9" fill="#fff"/><rect x="126" y="74" width="68" height="9" rx="4" fill="#fff"/></g>
+   <path d="M95 104 Q95 80 120 80 H200 Q225 80 225 104" fill="none" stroke="#3b1452" stroke-width="12" stroke-linecap="round"/>
+   <rect x="14" y="100" width="292" height="160" rx="26" fill="url(#bodyG)"/>
+   <rect x="14" y="100" width="292" height="14" rx="7" fill="#ffffff" opacity=".25"/>
+   <g class="spk"><circle cx="76" cy="182" r="52" fill="#3b1452"/><circle cx="76" cy="182" r="44" fill="url(#coneG)"/><circle cx="76" cy="182" r="14" fill="#ffd23f"/></g>
+   <g class="spk"><circle cx="244" cy="182" r="52" fill="#3b1452"/><circle cx="244" cy="182" r="44" fill="url(#coneG)"/><circle cx="244" cy="182" r="14" fill="#ffd23f"/></g>
+   <circle cx="142" cy="146" r="11" fill="#fff"/><circle cx="178" cy="146" r="11" fill="#fff"/>
+   <circle cx="144" cy="148" r="5.5" fill="#2a1040"/><circle cx="180" cy="148" r="5.5" fill="#2a1040"/>
+   <rect id="mouth" x="134" y="178" width="52" height="34" rx="10" fill="#2a1040" stroke="#fff" stroke-width="4"/>
+   <circle cx="148" cy="195" r="6" fill="#ff4fa3"/><circle cx="172" cy="195" r="6" fill="#ff4fa3"/>
+   <rect x="128" y="226" width="64" height="12" rx="6" fill="#3ee0b5"/>
+  </svg>
+  <div class="mic">🎤 Listening…</div>
+ </div>
+<style>
+.right{display:flex;flex-direction:column;gap:.7em;padding-left:1em}
+h1{font:400 1.9em/1.05 Bungee,Impact,sans-serif;margin:0;color:var(--yel);text-shadow:.08em .08em 0 var(--pink);display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
+.wip{font:900 .4em Nunito;background:var(--mint);color:var(--bg);padding:.25em .6em;border-radius:.4em;text-shadow:none;letter-spacing:.05em}
+#lyrics{flex:1;background:var(--card);border-radius:1em;padding:.8em 1.1em;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:inset 0 0 0 .18em rgba(255,255,255,.08)}
+#lyrics p{margin:.12em 0;font-weight:900;font-size:1.05em;line-height:1.2;opacity:.45}
+#lyrics p.now{opacity:1;font-size:1.45em;color:var(--yel)}
+#lyrics p.q{color:var(--mint);opacity:1}
+#ask{display:flex;gap:.5em}
+#ans{flex:1;font:900 1.1em Nunito;padding:.5em .8em;border-radius:.7em;border:.15em solid var(--pink);background:#fff;color:var(--bg);min-height:2.6em}
+#ans:focus{outline:.2em solid var(--yel)}
+button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height:2.6em}
+#go{background:var(--pink);color:#fff;padding:0 1.1em}
+#micBtn{background:var(--mint);color:var(--bg);padding:0 .9em}
+#chips{display:flex;flex-wrap:wrap;gap:.4em;min-height:2.2em}
+#chips button{background:rgba(255,255,255,.12);color:var(--ink);padding:.35em .8em;min-height:2.2em;font-size:.95em}
+#chips button:active{background:var(--yel);color:var(--bg)}
+.off{opacity:.35;pointer-events:none}
+</style>
+ <div class="right">
+  <h1>Megan's Birthday Beatbox <span class="wip">WIP</span></h1>
+  <div id="lyrics"></div>
+  <div id="chips"></div>
+  <form id="ask" class="off" autocomplete="off">
+   <button type="button" id="micBtn" aria-label="Speak your answer">🎤</button>
+   <input id="ans" placeholder="Say it or type it…" aria-label="Your answer">
+   <button id="go">Rap it!</button>
+  </form>
+ </div>
+</div>
+<style>
+#start{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;background:rgba(42,16,64,.92);text-align:center;padding:1em}
+#start h2{font:400 2.6em/1.05 Bungee,Impact,sans-serif;color:var(--yel);margin:0;text-shadow:.07em .07em 0 var(--pink)}
+#start p{margin:0;font-size:1.1em;max-width:30em}
+#startBtn{background:var(--pink);color:#fff;font-size:1.4em;padding:.4em 1.4em;box-shadow:0 .25em 0 #a3105a}
+#again{display:none}
+</style>
+<div id="start">
+ <h2>Megan's Birthday Beatbox</h2>
+ <p>Answer a few questions and the boombox makes up a birthday rap about you!</p>
+ <button id="startBtn">▶ Drop the beat</button>
+</div>
+</div>
+
+<script>
+{
+/* ============ EDIT ME: questions and rhymes ============
+   {name} is swapped for the rapper's name. Keep every line kind, true and pressure-free. */
+const QUESTIONS=[
+ {id:'animal',ask:"Yo {name}! What's your favourite animal?",chips:['Zebra','Cat','Dog','Horse','Unicorn','Panda','Dolphin','Penguin','Bunny','Lion']},
+ {id:'colour',ask:"Nice one! {name}, what's your favourite colour?",chips:['Pink','Purple','Blue','Red','Green','Yellow','Orange','Rainbow','Gold']},
+ {id:'food',ask:"Mmm! {name}, what's your favourite food?",chips:['Pizza','Pasta','Chocolate','Ice cream','Strawberries','Pancakes','Chips','Banana','Popcorn']},
+ {id:'fun',ask:"Yo {name}, what do you love to do?",chips:['Dancing','Singing','Drawing','Swimming','Football','Reading','Gymnastics','Gaming','Riding']},
+ {id:'power',ask:"Last one! {name}, if you had a superpower, what would it be?",chips:['Flying','Invisible','Super strength','Super speed','Teleport','Magic','Talk to animals']}
+];
+const BANK={
+ zebra:["Zebras are cool 'cause they go to school,","their stripes help them hide, and that's the rule!","Every zebra's stripes are one of a kind,","just like {name}, the best you'll find!"],
+ cat:["Cats are cool and cats are smart,","a purr's a happy rumble from the heart!","They nap all day, then they're up to play,","{name}'s got cat vibes every day!"],
+ dog:["Dogs are loyal, dogs are fun,","they wag their tails when the day's begun!","Every dog's nose print is one of a kind,","the best best friend you'll ever find!"],
+ horse:["Horses gallop, horses run,","racing through the fields in the sun!","Horses can snooze standing up, it's true,","{name}, you're strong and graceful too!"],
+ unicorn:["Unicorns sparkle, unicorns shine,","a magic horn and a rainbow mane, so fine!","The unicorn's Scotland's national animal, it's true,","and {name}, the magic is inside of you!"],
+ panda:["Pandas munch bamboo all day long,","black and white and big and strong!","They eat for hours, then roll around,","the cuddliest bear that can be found!"],
+ dolphin:["Dolphins jump and dolphins splash,","through the waves they make a dash!","Each one has its own whistle for a name,","{name}, your name's in the rap hall of fame!"],
+ penguin:["Penguins waddle, penguins slide,","on their tummies, what a ride!","Emperor penguins huddle to stay warm,","teamwork wins in any storm!"],
+ rabbit:["Bunnies hop and bunnies bounce,","jumping high with every pounce!","A happy bunny jump is called a binky, it's true,","{name}, do a happy binky too!"],
+ lion:["Lions roar, lions are proud,","a lion's roar is super loud!","You can hear it from eight kilometres away,","{name}, give a big roar today!"],
+ tiger:["Tigers are stripy, tigers are bold,","a stripy coat in black and gold!","Even their skin has stripes, it's true,","{name}, be brave, the tiger's in you!"],
+ elephant:["Elephants are big and elephants are wise,","with giant ears and gentle eyes!","They use their trunk to smell and spray,","and they remember friends for many a day!"],
+ giraffe:["Giraffes are tall, they reach the sky,","nibbling leaves up way up high!","Their tongue is longer than a ruler, what a laugh,","{name}, you're as cool as a giraffe!"],
+ monkey:["Monkeys swing from tree to tree,","cheeky and clever and full of glee!","Some use their tails like an extra hand,","the coolest acrobats in the land!"],
+ owl:["Owls are wise and owls can see,","in the dark from the top of a tree!","They turn their heads almost all the way round,","and fly through the night without a sound!"],
+ butterfly:["Butterflies flutter in the sky,","colours flashing as they fly by!","They taste with their feet, now isn't that neat,","{name}, you're super sweet!"],
+ shark:["Sharks swim deep and sharks swim fast,","they've been around since the distant past!","Sharks were here before the trees,","the oldest swimmers in the seas!"],
+ octopus:["Octopus, octopus, eight arms wide,","changing colours so it can hide!","It's got three hearts and it's super smart,","{name}, you're a work of art!"],
+ hamster:["Hamsters run round and round,","the speediest little wheel in town!","They stuff their cheeks with snacks to go,","{name}, you steal the show!"],
+ dinosaur:["Dinosaurs stomp, dinosaurs roar,","they ruled the earth long, long before!","Birds are dinosaurs, flying free,","the coolest fact there could ever be!"],
+ fox:["Foxes are clever, foxes are quick,","a bushy tail is their favourite trick!","They wrap it round to stay warm at night,","{name}, you're shining bright!"],
+ frog:["Frogs go hop and frogs go leap,","jumping from the shallow to the deep!","Frogs drink water through their skin,","{name}, jump in, let's begin!"],
+ turtle:["Turtles are steady, turtles are slow,","but they always get where they want to go!","Sea turtles swim across the sea,","{name}, go at your own speed, be free!"],
+ koala:["Koalas cuddle up in a tree,","snoozing as long as long can be!","They can sleep for twenty hours a day,","then wake up munching leaves, hooray!"],
+ flamingo:["Flamingos stand on one leg with ease,","balancing gently in the breeze!","They turn pink from the shrimp they eat,","{name}, that pick can't be beat!"],
+ cow:["Cows go moo and cows munch grass,","chilling in the field, they're top class!","Cows have best friends, it's true, they do,","{name}, your friends are cheering for you!"],
+ pink:["Pink is happy, pink is bright,","like a sunset glowing in the light!","Flamingos turn pink from the food they eat,","{name}'s colour can't be beat!"],
+ purple:["Purple's royal, purple's grand,","the colour of kings across the land!","Long ago purple dye cost more than gold,","{name}, you're brave and bold!"],
+ blue:["Blue like the sky and blue like the sea,","the colour of calm, as cool as can be!","The sky looks blue 'cause the air scatters light,","{name}, your future is bright!"],
+ red:["Red is strong and red is bold,","like a ladybird, a sight to behold!","Strawberries, fire engines, a big red heart,","{name}, you're super smart!"],
+ green:["Green like the grass and green like the trees,","green like a frog and the summer leaves!","Plants are green 'cause they catch the sun,","{name}, you're second to none!"],
+ yellow:["Yellow's sunny, yellow's bright,","like a bumblebee buzzing in the light!","The sun is really white, it's true,","but yellow's a happy colour, just like you!"],
+ orange:["Orange! Nothing rhymes, they say,","but {name} makes it rhyme anyway!","The colour was named after the fruit, it's true,","orange you glad that it's picked by you!"],
+ rainbow:["Rainbows shine when the sun meets rain,","stretching colours across the plain!","Red, orange, yellow, green and blue,","indigo, violet, {name}, that's you!"],
+ gold:["Gold is shiny, gold is bright,","gold never rusts, it stays just right!","{name} picked gold, what a shining choice,","everybody cheer with your loudest voice!"],
+ black:["Black is cool like the night-time sky,","where the stars and the moon go floating by!","{name} picked black, so sleek and smart,","a colour with a starry heart!"],
+ white:["White like snow and fluffy clouds,","{name}, you make us proud!","Mix every colour of light and see,","you get white, as bright as can be!"],
+ pizza:["Pizza, pizza, cheesy and hot,","{name} loves pizza a lot!","Margherita's colours match Italy's flag,","red, white and green, now that's a fact to brag!"],
+ pasta:["Spaghetti, spaghetti, twirl it round,","the slurpiest noodles to be found!","There are hundreds of pasta shapes, it's true,","{name}, there's a shape for you!"],
+ chocolate:["Chocolate, chocolate, yummy and sweet,","a birthday treat that can't be beat!","It's made from beans that grow on a tree,","the cacao tree, as cool as can be!"],
+ icecream:["Ice cream, ice cream, cold and sweet,","the perfect birthday party treat!","Scoop it up, one, two, three,","sprinkles for you and sprinkles for me!"],
+ strawberry:["Strawberries red, strawberries sweet,","juicy and yummy and fun to eat!","They wear their seeds on the outside, it's true,","about two hundred each, woo hoo!"],
+ pancake:["Pancakes, pancakes, flip them high,","stack them up into the sky!","Add some fruit or a drizzle of honey,","{name}'s breakfast is fun and sunny!"],
+ chips:["Chips, chips, crispy and gold,","warm and yummy, so I'm told!","There are thousands of kinds of potato, it's true,","{name}, that's a tasty pick for you!"],
+ cake:["Birthday cake with candles bright,","make a wish and blow with all your might!","Frosting, sprinkles, a slice for all,","{name}, we're having a ball!"],
+ banana:["Bananas are berries, isn't that wild,","the funniest fruit for every child!","Peel it, eat it, share it around,","{name}'s got the coolest sound!"],
+ apple:["Apples are crunchy, apples are sweet,","red or green, they're fun to eat!","Apples float, they're a quarter air,","bobbing for apples, if you dare!"],
+ cheese:["Cheese, cheese, say cheese and smile,","{name}'s got the coolest style!","There are over a thousand kinds of cheese,","hard or soft, whatever you please!"],
+ popcorn:["Popcorn pops when it gets hot,","water turns to steam, pop pop pop!","Fluffy and crunchy, a movie treat,","{name}, that's a tasty beat!"],
+ watermelon:["Watermelon, juicy and sweet,","a big green stripy summer treat!","It's mostly water, so it's super refreshing,","{name}, your rhymes are a blessing!"],
+ sushi:["Sushi rolls all neat and round,","the tastiest bites that can be found!","Rice and seaweed rolled up tight,","{name}, that's a choice just right!"],
+ dancing:["Dancing, dancing, move your feet,","{name}'s got the rhythm and the beat!","Dancing makes you happy, that's a fact,","so spin around and bring it back!"],
+ singing:["Singing, singing, sing it loud,","{name}'s voice will wow the crowd!","Singing makes you happy inside,","so sing along and enjoy the ride!"],
+ drawing:["Drawing, drawing, pencils out,","that's what imagination's all about!","Every doodle is a brand new start,","{name}, you're making art!"],
+ swimming:["Swimming, swimming, in the pool,","{name} in the water is super cool!","Kick your legs and splash around,","the happiest swimmer to be found!"],
+ football:["Football, football, kick the ball,","{name} is having a ball!","Passing, teamwork, having fun,","together everybody's number one!"],
+ reading:["Reading, reading, open a book,","a brand new world in every nook!","Stories take you far away,","{name}, read on, hip hooray!"],
+ gymnastics:["Cartwheels, handstands, roly-polies too,","{name} can twist and tumble through!","Stretch up high and spin around,","flipping and flying off the ground!"],
+ gaming:["Gaming, gaming, press start,","{name}'s got a gamer's heart!","Build a world or race a car,","level up, you're a superstar!"],
+ riding:["Riding, riding, saddle up,","giddy-up, giddy-up, up up up!","Trotting along with a happy horse,","{name}, you're a natural, of course!"],
+ music:["Music, music, feel the beat,","tap your hands and stomp your feet!","Music makes the whole world sing,","{name}, you can do anything!"],
+ flying:["Flying, flying, way up high,","{name} zooming through the sky!","Birds and planes all wave hello,","up, up and away we go!"],
+ invisible:["Invisible! Now you see me, now you don't,","{name} is hiding, will they find you? They won't!","Tiptoe, tiptoe, quiet as a mouse,","then pop out, surprise, all over the house!"],
+ strength:["Super strength, lift a car,","{name} is a mighty star!","Strong and kind, that's the way,","helping everyone every day!"],
+ speed:["Super speed, zoom zoom zoom,","{name} races round the room!","Faster than a cheetah, quick as light,","zipping round the world in a single night!"],
+ teleport:["Teleport! Blink and you're there,","the beach, the moon, or anywhere!","Breakfast in Paris, lunch by the sea,","{name}, how fun would that be!"],
+ magic:["Magic powers, wave your hand,","{name}'s the coolest wizard in the land!","Sparkles, rainbows, a puff of smoke,","magic and kindness, that's no joke!"],
+ animals:["Talking to animals, what a treat,","chatting with every cat you meet!","Ask the owl and ask the bee,","{name}, what would they say to me?"]
+};
+const ALIAS={zebras:'zebra',kitten:'cat',kitty:'cat',cats:'cat',puppy:'dog',doggy:'dog',dogs:'dog',pony:'horse',horses:'horse',unicorns:'unicorn',bunny:'rabbit',bunnies:'rabbit',rabbits:'rabbit',pandas:'panda',dolphins:'dolphin',penguins:'penguin',lions:'lion',tigers:'tiger',elephants:'elephant',giraffes:'giraffe',monkeys:'monkey',owls:'owl',butterflies:'butterfly',sharks:'shark',dinosaurs:'dinosaur',dino:'dinosaur',trex:'dinosaur',foxes:'fox',frogs:'frog',turtles:'turtle',tortoise:'turtle',koalas:'koala',flamingos:'flamingo',cows:'cow',
+ violet:'purple',lilac:'purple',spaghetti:'pasta',noodles:'pasta',macaroni:'pasta','ice cream':'icecream',icecream:'icecream',strawberries:'strawberry',pancakes:'pancake',fries:'chips',crisps:'chips','birthday cake':'cake',bananas:'banana',apples:'apple',dance:'dancing',sing:'singing',draw:'drawing',painting:'drawing',paint:'drawing',swim:'swimming',soccer:'football',read:'reading',books:'reading',gymnastic:'gymnastics',cartwheels:'gymnastics',games:'gaming','video games':'gaming',horseriding:'riding','horse riding':'riding',fly:'flying',invisibility:'invisible','super strength':'strength',strong:'strength','super speed':'speed',fast:'speed',teleporting:'teleport','talk to animals':'animals','talking to animals':'animals',lego:'drawing'};
+// Rhyme families for ANY name or answer: line ends with the first line that matches
+const FAM=[
+ [/een$/,"the best we've ever seen!"],[/(ine|yne)$/,"let your light shine!"],[/(ain|ane|aine)$/,"dancing in the rain!"],
+ [/(a|ah|ar|arr)$/,"you're a superstar, ooh la la!"],[/(ee|ie|y|ey|i|ea)$/,"the coolest thing there could ever be!"],
+ [/(ay|ae|ai)$/,"hip hip hooray!"],[/(oo|ue|ew|ou|u)$/,"dreams come true, woo hoo!"],[/(o|oe)$/,"now on with the show, here we go!"],
+ [/(el|elle|ell)$/,"ring the birthday bell!"],[/(ace|ase)$/,"a great big smile on your face!"],[/(ose|oes|oze)$/,"strike a pose!"],
+ [/(ack|ac|ak)$/,"bring the beat back!"],[/(um|om|iam|dam|ham)$/,"bang the birthday drum!"],[/am$/,"wham bam, grand slam!"],
+ [/(ed|ead)$/,"full steam ahead!"],[/ad$/,"super rad!"],[/(et|ette|ett)$/,"the best rap yet!"],[/(all|aul|awl)$/,"having a ball!"],
+ [/ing$/,"you can do anything!"],[/(ight|ite)$/,"shining super bright!"],[/ark$/,"glowing in the dark!"],[/og$/,"hop like a frog, jog jog jog!"],[/at$/,"how cool is that!"],
+ [/ish$/,"make a birthday wish!"],[/ake$/,"let's eat birthday cake!"],[/ink$/,"quicker than a wink!"],[/it$/,"that's a hit!"],
+ [/(er|or|our)$/,"rapping together, forever and ever!"],[/(an|en|in|on|un|yn|ann|enn)$/,"count to ten and rap it again!"]
+];
+function famLine(w){w=w.toLowerCase().replace(/[^a-z]/g,'');for(const [re,l] of FAM)if(re.test(w))return l;return null}
+
+const INTRO=["Yo Megan, it's your birthday!","Let's make a rap like it's your birthday!","Boom, boom, the beat is on,","we're gonna rap till the cake is gone!"];
+const ASK_NAME="Who are we rapping about today? Megan, or a friend? What's your name?";
+function nameRap(n){
+ if(n.toLowerCase()==='megan')return["Megan, Megan, birthday queen,","the coolest rapper we've ever seen!","It's your day, so shine your light,","the whole party's dancing tonight!"];
+ const last=n.split(' ').pop(),f=famLine(last);
+ const out=f?["Everybody put your hands up for "+n+",",n+", "+f]:[n+"! "+n+"! Say it loud!",n+", you make everybody proud!"];
+ return out.concat(["Welcome to the beatbox, "+n+", let's go,","Megan's birthday party, on with the show!"]);
+}
+function answerRap(raw,key,name){
+ if(key&&BANK[key])return BANK[key].map(l=>l.replaceAll('{name}',name));
+ const last=raw.split(' ').pop(),f=famLine(last);
+ const R=cap(raw),a=f?[name+" picked "+R+", yeah, "+R+"!",cap(f)]:[R+"! "+R+"! Say it loud!",name+", that's a choice to make us proud!"];
+ return a.concat(["What a pick, what a pick, give a cheer,","the best answer of the whole year!"]);
+}
+function finale(name,A){
+ const L=["Now let's wrap it up, here's the birthday rap!","Everybody clap, clap, clap!"];
+ L.push(name+" loves "+A.animal+" and "+A.colour+" too,",A.food+" for dinner, that's how we do!");
+ L.push(A.fun+" all day and "+A.power+" for fun,",name+", you're shining like the sun!");
+ L.push(name.toLowerCase()==='megan'?"Happy birthday, Megan, this is your day!":"And Megan, it's your birthday, hip hip hooray!","Happy birthday, Megan! Hip hip hooray!");
+ return L;
+}
+/* ============ end of edit area ============ */
+
+const $=s=>document.querySelector(s),stage=$('#stage'),lyr=$('#lyrics'),chipsEl=$('#chips'),form=$('#ask'),ans=$('#ans'),left=$('#left');
+function cap(s){return s.replace(/(^|\s)\S/g,c=>c.toUpperCase())}
+function fit(){const w=innerWidth,h=innerHeight,p=h>w,W=p?h:w,H=p?w:h;
+ Object.assign(stage.style,{width:W+'px',height:H+'px',transformOrigin:'top left',transform:p?'rotate(90deg) translateY(-100%)':'none'});
+ stage.style.setProperty('--u',Math.max(10,Math.min(H/24,W/44))+'px');fx.width=W;fx.height=H}
+const fx=$('#fx'),g=fx.getContext('2d');addEventListener('resize',fit);fit();
+
+/* ---- beat ---- */
+let ac,master,beatOn=false,nextT=0,step=0;const BPM=90,S16=60/BPM/4;
+const KICK=[0,7,10],SNARE=[4,12];
+function noiseBuf(){const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+let NB;
+function kick(t){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.35);v.gain.setValueAtTime(1,t);v.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(v).connect(master);o.start(t);o.stop(t+.42);
+ setTimeout(()=>{left.classList.add('thump');setTimeout(()=>left.classList.remove('thump'),110)},Math.max(0,(t-ac.currentTime)*1000))}
+function hit(t,f,type,len,vol){const s=ac.createBufferSource();s.buffer=NB;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const v=ac.createGain();v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(fl).connect(v).connect(master);s.start(t);s.stop(t+len+.02)}
+function snare(t){hit(t,1800,'bandpass',.22,.8);const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=190;v.gain.setValueAtTime(.4,t);v.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(v).connect(master);o.start(t);o.stop(t+.13)}
+function tick(){if(!beatOn)return;while(nextT<ac.currentTime+.12){const s=step%16;
+ if(KICK.includes(s))kick(nextT);if(SNARE.includes(s))snare(nextT);if(s%2===0)hit(nextT,8000,'highpass',s===14?.18:.05,.25);
+ nextT+=S16;step++}setTimeout(tick,25)}
+function beat(on){if(on===beatOn)return;beatOn=on;if(on){nextT=ac.currentTime+.05;step=0;tick()}}
+function horn(){const t=ac.currentTime;[0,.18,.36].forEach((d,i)=>{[440,554,660].forEach(f=>{const o=ac.createOscillator(),v=ac.createGain();o.type='sawtooth';o.frequency.value=f*(i===2?1.12:1);v.gain.setValueAtTime(.08,t+d);v.gain.linearRampToValueAtTime(0,t+d+(i===2?.6:.15));o.connect(v).connect(master);o.start(t+d);o.stop(t+d+.7)})})}
+
+/* ---- voice ---- */
+let voice=null;function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/female|google|serena|kate|libby|sonia/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text){return new Promise(r=>{if(!('speechSynthesis'in window)){setTimeout(r,1500);return}
+ const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang='en-GB';u.rate=1.05;u.pitch=1.15;
+ let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*95);speechSynthesis.speak(u)})}
+function addLine(t,cls){lyr.querySelectorAll('.now').forEach(p=>p.classList.remove('now'));const p=document.createElement('p');p.textContent=t;p.className=cls||'now';lyr.appendChild(p);while(lyr.children.length>7)lyr.firstChild.remove()}
+async function rap(lines,party){left.classList.add('talk');master.gain.value=.55;
+ for(let l of lines){l=l.charAt(0).toUpperCase()+l.slice(1);addLine(l);if(party)burst(18);await say(l)}left.classList.remove('talk');master.gain.value=.9}
+
+/* ---- listening ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR,rec=null,waiting=null;
+function listen(){if(!micOK)return;try{rec=new SR();rec.lang='en-GB';rec.interimResults=false;rec.maxAlternatives=1;
+ rec.onresult=e=>{const t=e.results[0][0].transcript;submit(t)};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')micOK=false;stopListen()};
+ rec.onend=()=>left.classList.remove('listening');rec.start();left.classList.add('listening')}catch(e){micOK=false}}
+function stopListen(){left.classList.remove('listening');if(rec){try{rec.abort()}catch(e){}rec=null}}
+$('#micBtn').onclick=()=>{micOK=!!SR;beat(false);listen()};
+if(!SR)$('#micBtn').style.display='none';
+function ask(chips){return new Promise(r=>{waiting=r;chipsEl.innerHTML='';chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>submit(c);chipsEl.appendChild(b)});
+ form.classList.remove('off');ans.value='';if(micOK){beat(false);listen()}})}
+function submit(t){t=(t||'').trim();if(!t||!waiting)return;stopListen();const r=waiting;waiting=null;form.classList.add('off');chipsEl.innerHTML='';beat(true);r(t)}
+form.onsubmit=e=>{e.preventDefault();submit(ans.value)};
+
+function cleanName(t){t=t.toLowerCase().replace(/[^a-z\s'-]/g,'').replace(/^(hi|hello|hey|yo)\s+/,'').replace(/^(my name is|my name's|i'm|i am|it's|its|this is|we're rapping about|rapping about|call me)\s+/,'').trim();
+ return cap(t.split(/\s+/).slice(0,2).join(' '))||'Friend'}
+function cleanAns(t){let s=t.toLowerCase().replace(/[^a-z\s'-]/g,'').replace(/^(my favourite|my favorite)\s+\w+\s+(is|are)\s+/,'').replace(/^(i like|i love|i'd|i would|i want|it's|its|probably|definitely|um|erm)\s+/,'').replace(/^(be\s+|to\s+)/,'').replace(/^(a|an|the|some)\s+/,'').trim();
+ s=s.split(/\s+/).slice(-3).join(' ');let key=ALIAS[s]||(BANK[s]?s:null);
+ if(!key){const w=s.split(' ').pop();key=ALIAS[w]||(BANK[w]?w:null)||(BANK[w.replace(/s$/,'')]?w.replace(/s$/,''):null)}
+ return{raw:s||'that',key}}
+
+/* ---- confetti ---- */
+let bits=[];const COL=['#ffd23f','#ff4fa3','#3ee0b5','#fff','#8f6bff'];
+function burst(n){for(let i=0;i<n;i++)bits.push({x:Math.random()*fx.width,y:-10,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6,s:4+Math.random()*6,c:COL[i%5],a:Math.random()*6})}
+(function loop(){g.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.y<fx.height+20);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.a+=.1;g.save();g.translate(b.x,b.y);g.rotate(b.a);g.fillStyle=b.c;g.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);g.restore()}requestAnimationFrame(loop)})();
+
+/* ---- game ---- */
+async function game(){
+ lyr.innerHTML='';await rap(INTRO,true);
+ addLine(ASK_NAME,'q');left.classList.add('talk');await say(ASK_NAME);left.classList.remove('talk');
+ const name=cleanName(await ask(['Megan']));
+ await rap(nameRap(name),true);
+ const A={};
+ for(const q of QUESTIONS){const text=q.ask.replaceAll('{name}',name);addLine(text,'q');left.classList.add('talk');await say(text);left.classList.remove('talk');
+  const {raw,key}=cleanAns(await ask(q.chips));A[q.id]=raw;await rap(answerRap(raw,key,name),true)}
+ horn();burst(120);await rap(finale(name,A),true);burst(160);horn();
+ chipsEl.innerHTML='';const b=document.createElement('button');b.type='button';b.textContent='🎤 Rap again with a friend';b.style.background='var(--pink)';b.onclick=()=>{chipsEl.innerHTML='';game()};chipsEl.appendChild(b);
+}
+$('#startBtn').onclick=async()=>{
+ try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf();await ac.resume()}catch(e){}
+ try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
+ try{if(document.fullscreenElement==null)await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.('landscape')}catch(e){}
+ $('#start').remove();fit();beat(true);game()};
+}
+</script>
+</body>
+</html>
