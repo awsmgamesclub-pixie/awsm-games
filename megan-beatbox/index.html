@@ -11,7 +11,7 @@
    IDEA: a pink boombox in a party hat that raps back at you
    PICTURE: the boombox fills the left, speakers thump on every kick
    COLOUR and TYPE: deep plum night, hot pink, sunshine yellow, mint; Bungee + Nunito
-   LAYOUT: always landscape; boombox left, rap lyrics + answer controls right */
+   LAYOUT: always portrait; title, boombox, lyrics, answers stacked top to bottom */
 :root{--bg:#2a1040;--pink:#ff4fa3;--yel:#ffd23f;--mint:#3ee0b5;--ink:#fff7fb;--card:#3c1a58}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
@@ -24,14 +24,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .lights i:nth-child(3n){background:var(--pink);box-shadow:0 0 .8em var(--pink);animation-delay:.4s}
 .lights i:nth-child(3n+1){background:var(--mint);box-shadow:0 0 .8em var(--mint);animation-delay:.8s}
 @keyframes blink{to{opacity:.25}}
-.wrap{position:absolute;inset:0;display:grid;grid-template-columns:40% 60%;padding:2.2em 1.6em 1.2em}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;padding:2.4em 1.2em 1.2em;gap:.6em}
 </style>
 </head>
 <body>
 <div id="stage">
 <style>
-.left{display:flex;flex-direction:column;align-items:center;justify-content:center}
-#bb{width:100%;height:auto;max-height:78%;filter:drop-shadow(0 1.2em 1em rgba(0,0,0,.45))}
+.left{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 32%;min-height:0;position:relative}
+#bb{width:auto;height:100%;max-width:100%;filter:drop-shadow(0 1.2em 1em rgba(0,0,0,.45))}
 .spk{transform-box:fill-box;transform-origin:center;transition:transform .09s ease-out}
 .thump .spk{transform:scale(1.13)}
 #mouth{transform-box:fill-box;transform-origin:center;transition:transform .08s}
@@ -39,13 +39,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 @keyframes yap{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
 .hat{transform-box:fill-box;transform-origin:bottom center;animation:bob 1.3s ease-in-out infinite alternate}
 @keyframes bob{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.mic{margin-top:.6em;font:900 1em Nunito;color:var(--bg);background:var(--mint);border-radius:2em;padding:.35em 1em;opacity:0;transition:opacity .2s}
+.mic{position:absolute;bottom:-.4em;font:900 1em Nunito;color:var(--bg);background:var(--mint);border-radius:2em;padding:.35em 1em;opacity:0;transition:opacity .2s}
 .listening .mic{opacity:1;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
 </style>
 <canvas id="fx"></canvas>
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
+<h1>Megan's Birthday Beatbox <span class="wip">WIP</span></h1>
  <div class="left" id="left">
   <svg id="bb" viewBox="0 0 320 270" aria-label="Boombox in a party hat">
    <defs>
@@ -67,10 +68,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   <div class="mic">🎤 Listening…</div>
  </div>
 <style>
-.right{display:flex;flex-direction:column;gap:.7em;padding-left:1em}
-h1{font:400 1.9em/1.05 Bungee,Impact,sans-serif;margin:0;color:var(--yel);text-shadow:.08em .08em 0 var(--pink);display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
+.right{display:flex;flex-direction:column;gap:.7em;flex:1;min-height:0}
+h1{justify-content:center;text-align:center;font:400 1.9em/1.05 Bungee,Impact,sans-serif;margin:0;color:var(--yel);text-shadow:.08em .08em 0 var(--pink);display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
 .wip{font:900 .4em Nunito;background:var(--mint);color:var(--bg);padding:.25em .6em;border-radius:.4em;text-shadow:none;letter-spacing:.05em}
-#lyrics{flex:1;background:var(--card);border-radius:1em;padding:.8em 1.1em;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:inset 0 0 0 .18em rgba(255,255,255,.08)}
+#lyrics{flex:1;min-height:0;background:var(--card);border-radius:1em;padding:.8em 1.1em;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:inset 0 0 0 .18em rgba(255,255,255,.08)}
 #lyrics p{margin:.12em 0;font-weight:900;font-size:1.05em;line-height:1.2;opacity:.45}
 #lyrics p.now{opacity:1;font-size:1.45em;color:var(--yel)}
 #lyrics p.q{color:var(--mint);opacity:1}
@@ -80,14 +81,13 @@ h1{font:400 1.9em/1.05 Bungee,Impact,sans-serif;margin:0;color:var(--yel);text-s
 button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height:2.6em}
 #go{background:var(--pink);color:#fff;padding:0 1.1em}
 #micBtn{background:var(--mint);color:var(--bg);padding:0 .9em}
-#chips{display:flex;flex-wrap:wrap;gap:.4em;min-height:2.2em}
+#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em;min-height:2.2em}
 #chips button{background:rgba(255,255,255,.12);color:var(--ink);padding:.35em .8em;min-height:2.2em;font-size:.95em}
 #chips button:active{background:var(--yel);color:var(--bg)}
 .off{opacity:.35;pointer-events:none}
 </style>
  <div class="right">
-  <h1>Megan's Birthday Beatbox <span class="wip">WIP</span></h1>
-  <div id="lyrics"></div>
+    <div id="lyrics"></div>
   <div id="chips"></div>
   <form id="ask" class="off" autocomplete="off">
    <button type="button" id="micBtn" aria-label="Speak your answer">🎤</button>
@@ -232,9 +232,9 @@ function finale(name,A){
 
 const $=s=>document.querySelector(s),stage=$('#stage'),lyr=$('#lyrics'),chipsEl=$('#chips'),form=$('#ask'),ans=$('#ans'),left=$('#left');
 function cap(s){return s.replace(/(^|\s)\S/g,c=>c.toUpperCase())}
-function fit(){const w=innerWidth,h=innerHeight,p=h>w,W=p?h:w,H=p?w:h;
+function fit(){const w=innerWidth,h=innerHeight,p=w>h,W=p?h:w,H=p?w:h;
  Object.assign(stage.style,{width:W+'px',height:H+'px',transformOrigin:'top left',transform:p?'rotate(90deg) translateY(-100%)':'none'});
- stage.style.setProperty('--u',Math.max(10,Math.min(H/24,W/44))+'px');fx.width=W;fx.height=H}
+ stage.style.setProperty('--u',Math.max(10,Math.min(W/22,H/42))+'px');fx.width=W;fx.height=H}
 const fx=$('#fx'),g=fx.getContext('2d');addEventListener('resize',fit);fit();
 
 /* ---- beat ---- */
@@ -303,7 +303,7 @@ async function game(){
 $('#startBtn').onclick=async()=>{
  try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf();await ac.resume()}catch(e){}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
- try{if(document.fullscreenElement==null)await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.('landscape')}catch(e){}
+ try{if(document.fullscreenElement==null)await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.('portrait')}catch(e){}
  $('#start').remove();fit();beat(true);game()};
 }
 </script>
