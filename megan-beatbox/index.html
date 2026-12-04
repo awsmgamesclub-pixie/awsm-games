@@ -133,6 +133,8 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .recrow{display:flex;gap:.5em}
 #recBtn{flex:1;background:var(--pink);color:#fff;font-size:1.1em}
 #recBtn.on{background:#e02424;animation:pulse .667s infinite}
+#recBtn.ready{background:var(--yel);color:var(--bg);animation:pulse .667s infinite}
+.recinfo.big{font-size:3.2em;opacity:1;text-align:center;line-height:1.1;animation:pulse 1s infinite}
 #recPlay{background:rgba(255,255,255,.15);color:#fff;padding:0 1em}
 #recSend{background:var(--mint);color:var(--bg);padding:0 1.1em;font-size:1.05em}
 .recinfo{opacity:.8;font-size:.9em}
@@ -618,7 +620,15 @@ function startReply(n){replyTo=n.id;recTo.hidden=false;recTo.innerHTML='';const 
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
 function updRec(){const on=!!(replyTo||pendingFacts||adding);recName.hidden=!on;recBtn.hidden=false;$('#rec').hidden=!on}
 function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;updRec();recBtn.textContent=replyTo?'🎙 Record a reply':'🎙 Record your message';recInfo.textContent=replyTo?'Any language. Tap to start, tap to stop.':'Rap over the beat or just say happy 11th birthday, in any language. Tap to start, tap to stop.';if(0)recInfo.textContent='Rap it, sing it or just say it, any language. Start with: “Yo Megan, it\'s your 11th birthday!”'}
+/* get-ready countdown before recording, with ideas; tap again to start straight away */
+let goNow=null;const ANIMALS=['🦓','🐶','🐱','🦁','🐼','🐧','🐬','🦄','🐸','🦊','🐨','🐙','🐯','🦒','🐰'];
+function beep(f,d){try{ensureAC();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function countdown(n){return new Promise(r=>{let left=n;const start=Math.floor(Math.random()*ANIMALS.length);
+ const end=()=>{clearInterval(t);goNow=null;recBtn.classList.remove('ready');recInfo.classList.remove('big');beep(1320,.35);r()};goNow=end;
+ const show=()=>{recBtn.textContent='Get ready · tap to start now';recInfo.classList.add('big');recInfo.textContent=String(left);beep(660,.12)};
+ recBtn.classList.add('ready');show();const t=setInterval(()=>{left--;if(left<=0)end();else show()},1000)})}
 recBtn.onclick=async()=>{
+ if(goNow){goNow();return}
  if(mr&&mr.state==='recording'){mr.stop();return}
  const nm=recName.value.trim();if(!nm){recInfo.textContent='Pop your name in first 👆';recName.focus();return}
  if(rude(nm)){recInfo.textContent="Let's keep names nice and clean!";return}
@@ -634,7 +644,8 @@ recBtn.onclick=async()=>{
  mr.onstop=()=>{clearInterval(recTick);if(tap){try{master.disconnect(tap)}catch(e){}}if(ac){beat(false);master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.baked=baked;recBlob.secs=Math.max(1,Math.round((Date.now()-recStart)/1000)-(autoQuiet?29:0));
   recBtn.textContent='🎙 Redo';recPlay.hidden=recSend.hidden=false;recInfo.textContent=(autoQuiet?'Stopped after 30 seconds of quiet. ':'')+'Have a listen, then send it! ('+recBlob.secs+' sec)'};
  if(!replyTo){ensureAC();master.gain.value=.3;beat(true)}
- mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;
+ await countdown(replyTo?3:5);if(!stream.active)return;
+ mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;recInfo.textContent='🔴 Recording, go for it!';
  /* listen for quiet: stop by itself after 30 seconds with no talking */
  let mic=null,mbuf=null,quietSince=Date.now(),autoQuiet=false;try{ensureAC();const src=ac.createMediaStreamSource(stream);mic=ac.createAnalyser();mic.fftSize=1024;src.connect(mic);mbuf=new Float32Array(mic.fftSize)}catch(e){}
  const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);
