@@ -470,7 +470,9 @@ document.addEventListener('pointerdown',()=>{if(ac&&!wl)keepAwake()});
 /* ---- 💌 voice messages: shared online, every message is a boombox you can play and reply to ---- */
 let pendingFacts=null;
 const FICON={animal:'🐾',colour:'🎨',food:'🍽️',fun:'⭐',power:'⚡'};
-const MDB='https://wills-terranium-default-rtdb.europe-west1.firebasedatabase.app/megan_beatbox';
+/* where the card lives: its own spot if that rule exists, otherwise a private room under the Chaos game's rule (Rob's choice) */
+const FDB='https://wills-terranium-default-rtdb.europe-west1.firebasedatabase.app',SPOTS=[FDB+'/megan_beatbox',FDB+'/chaos_rooms/megan_rap_card_2026'];
+let MDB=SPOTS[0];
 const msgs=$('#msgs'),mList=$('#mList'),mStat=$('#mStat'),recBtn=$('#recBtn'),recPlay=$('#recPlay'),recSend=$('#recSend'),recName=$('#recName'),recTo=$('#recTo'),recInfo=$('#recInfo');
 let notes={},es=null,replyTo=null,recBlob=null,mr=null,recStart=0,recTick=null,now=null,setupNeeded=false;
 const LSget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -482,7 +484,8 @@ async function openMsgs(){if(ac&&beatOn)beat(false);msgs.hidden=false;recName.va
 function closeMsgs(){stopPlay();msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);if(ac&&players.length&&!waiting)beat(true)}
 $('#mClose').onclick=closeMsgs;$('#msgBtn').onclick=openMsgs;
 async function connect(){if(es)return;
- try{const r=await fetch(MDB+'/notes.json?shallow=true');if(r.status===401||r.status===403){setupNeeded=true;stat('⚠️ Messages need a one-time database setup before they can be saved.');return}}catch(e){stat('Offline — check your connection.');return}
+ let ok=false;try{for(const b of SPOTS){const r=await fetch(b+'/notes.json?shallow=true');if(r.ok){MDB=b;ok=true;break}}}catch(e){stat('Offline — check your connection.');return}
+ if(!ok){setupNeeded=true;stat('⚠️ Messages need a one-time database setup before they can be saved.');return}
  es=new EventSource(MDB+'/notes.json');
  es.addEventListener('put',e=>{const {path,data}=JSON.parse(e.data),parts=path.split('/').filter(Boolean);
   if(!parts.length)notes=data||{};else if(parts.length===1){if(data===null)delete notes[parts[0]];else notes[parts[0]]=data}
