@@ -135,10 +135,27 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 #recPlay{background:rgba(255,255,255,.15);color:#fff;padding:0 1em}
 #recSend{background:var(--mint);color:var(--bg);padding:0 1.1em;font-size:1.05em}
 .recinfo{opacity:.8;font-size:.9em}
-.mlist.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));align-content:start;gap:.9em .5em;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;padding:.3em .1em}
+.mlist.wallx{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));align-content:start;gap:.9em .5em;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;padding:.3em .1em}
 .ch{display:flex;flex-direction:column;align-items:center;gap:.15em;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;min-height:0}
 .ch .who{font:400 .78em/1.1 Bungee,Impact,sans-serif;color:var(--yel);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ch svg{width:100%;height:auto;animation:hop 1.4s ease-in-out infinite alternate}
+.mlist.floor{display:block;position:relative;overflow:hidden;border-radius:1em;background:radial-gradient(ellipse at 50% 0,#3a1260,#1a0830 75%)}
+.floor::before{content:'';position:absolute;left:-60%;right:-60%;top:34%;height:140%;transform-origin:50% 0;transform:perspective(420px) rotateX(64deg);
+ background:repeating-linear-gradient(90deg,rgba(62,224,181,.4) 0 2px,transparent 2px 64px),repeating-linear-gradient(0deg,rgba(255,79,163,.4) 0 2px,transparent 2px 64px),radial-gradient(ellipse at 50% 20%,#7a2fa0,#2a1040 70%)}
+.floor::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 60%,rgba(255,210,63,.18),transparent 30%),radial-gradient(circle at 80% 45%,rgba(62,224,181,.18),transparent 30%);animation:lights 2.7s ease-in-out infinite alternate}
+@keyframes lights{to{background-position:30% 0,-30% 0;opacity:.6}}
+.disco{position:absolute;left:50%;top:-.6em;width:2.6em;height:2.6em;margin-left:-1.3em;border-radius:50%;z-index:1;background:repeating-conic-gradient(#fff 0 10deg,#9aa 10deg 20deg);box-shadow:0 0 1.5em #fff8;animation:spin 6s linear infinite}
+.floor .ch{position:absolute;width:7.4em;font-size:calc(var(--s)*1em);transform:translate(-50%,-100%)}
+.floor .ch::after{content:'';position:absolute;left:18%;right:18%;bottom:.1em;height:.7em;border-radius:50%;background:rgba(0,0,0,.45);z-index:-1}
+.ch svg{width:100%;height:auto;transform-origin:50% 100%;animation:dbounce .667s ease-in-out infinite}
+.ch.d1 svg{animation:dsway 1.333s ease-in-out infinite}.ch.d2 svg{animation:dstep 1.333s ease-in-out infinite}.ch.d3 svg{animation:dspin 2.667s linear infinite}
+.ch.still svg{animation:none}
+@keyframes dbounce{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-12%) scaleY(1.03)}90%{transform:translateY(0) scaleY(.94)}}
+@keyframes dsway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(-5%)}}
+@keyframes dstep{0%,100%{transform:translateX(-10%)}25%,75%{transform:translateY(-8%)}50%{transform:translateX(10%)}}
+@keyframes dspin{0%{transform:perspective(400px) rotateY(0)}100%{transform:perspective(400px) rotateY(360deg)}}
+.floor .ch.add{width:5.5em;min-height:0;height:3em;border-radius:50%;transform:translate(-50%,-80%);border-color:var(--mint)}
+.floor .ch.add b{animation:pulse 1.33s infinite}
+.floor .ch.add b{font-size:1.6em}.floor .ch.add span{font-size:.75em}
 .ch:nth-child(3n+1) svg{animation-delay:-.5s}.ch:nth-child(3n+2) svg{animation-delay:-1s}
 @keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
 .ch .hat,#detail .card .hat{display:none}.ch.megan .hat,#detail .card.megan .hat{display:block}
@@ -146,7 +163,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .ch .bub{font-size:.75em;font-weight:900;opacity:.8;min-height:1.2em}
 .ch.add{border:.15em dashed rgba(255,255,255,.35);border-radius:1em;justify-content:center;min-height:7.5em;font:900 1em Nunito;color:var(--mint)}
 .ch.add b{font-size:2.2em;line-height:1}
-#detail{position:absolute;inset:0;z-index:2;background:rgba(20,6,32,.72);display:flex;align-items:flex-end;justify-content:center;padding:1em}
+#detail{position:absolute;inset:0;z-index:2;background:rgba(20,6,32,.4);display:flex;align-items:flex-end;justify-content:center;padding:1em}
 #detail .card{flex:none;width:100%;max-width:26em;max-height:92%;position:relative}
 #detail .x{position:absolute;top:.5em;right:.5em;background:rgba(255,255,255,.15);color:#fff;min-width:2.6em;z-index:1}
 #detail .bigname{font:400 1.4em/1.1 Bungee,Impact,sans-serif;color:var(--yel);text-shadow:.06em .06em 0 var(--pink);text-align:center;margin-top:.2em}
@@ -157,7 +174,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 <div id="msgs" hidden>
  <div class="mh"><h2>🎂 Megan's Rap Card</h2><button type="button" id="mClose" aria-label="Close messages">✕</button></div>
  <p class="mstat" id="mStat">Connecting…</p>
- <div class="mlist wall" id="mList"></div>
+ <div class="mlist floor" id="mList"></div>
  <div id="detail" hidden></div>
  <div class="rec" id="rec">
   <div class="recto" id="recTo" hidden></div>
@@ -278,7 +295,7 @@ function famLine(w){w=w.toLowerCase().replace(/[^a-z]/g,'');for(const [re,l] of 
 const INTRO=["Yo Megan, it's your birthday!","Let's make a rap like it's your birthday!"];
 const ASK_NAME="Who are we rapping about today? Megan, or a friend? What's your name?";
 function nameRap(n){
- if(n.toLowerCase()==='megan')return["Megan, Megan, birthday queen,","the coolest rapper we've ever seen!","It's your day, so shine your light,","the whole party's dancing tonight!"];
+ if(n.toLowerCase()==='megan')return["Megan, Megan, birthday queen,","eleven years old, the coolest we've seen!","It's your day, so shine your light,","the whole party's dancing tonight!"];
  const last=n.split(' ').pop(),f=famLine(last);
  const out=f?["Everybody put your hands up for "+n+",",n+", "+f]:[n+"! "+n+"! Say it loud!",n+", you make everybody proud!"];
  return out.concat(["Welcome to the beatbox, "+n+", let's go,","Megan's birthday party, on with the show!"]);
@@ -296,6 +313,7 @@ const OUTRO=n=>[n+", that's your verse, you rapped it so well,","who's joining n
 const ASK_CARD="Let's make your rap for Megan's birthday card! What's your name?";
 const ASK_FRIEND="A new boombox joins the party! What's your name?";
 const SONG=["Happy birthday to you","Happy birthday to you","Happy birthday dear Megan","Happy birthday to you!"];
+const ELEVEN=["Megan is eleven, give a cheer,","the best birthday rap of the year!"];
 /* ============ end of edit area ============ */
 
 const $=s=>document.querySelector(s),stage=$('#stage'),lyr=$('#lyrics'),chipsEl=$('#chips'),form=$('#ask'),ans=$('#ans'),left=$('#left'),boxesEl=$('#boxes');
@@ -455,14 +473,19 @@ function burst(n){for(let i=0;i<n;i++)bits.push({x:Math.random()*fx.width,y:-10,
 async function game(){lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();await rap(INTRO,true,p);await turn(p)}
 let cardMode=false;
 async function turn(p){setActive(p);
- await speak(p.i===0?(cardMode?ASK_CARD:ASK_NAME):ASK_FRIEND,p);
- const said=await ask(p.i===0&&!cardMode?['Megan']:[]);if(rude(said))await rap(KEEP_CLEAN,false,p);const name=cleanName(said);p.name=name;nameBox(p);
+ let name=p.name;
+ if(!name){await speak(p.i===0?(cardMode?ASK_CARD:ASK_NAME):ASK_FRIEND,p);
+  const said=await ask(p.i===0&&!cardMode?['Megan']:[]);if(rude(said))await rap(KEEP_CLEAN,false,p);name=cleanName(said);p.name=name}
+ nameBox(p);
  await rap(nameRap(name),true,p);
  for(const q of QUESTIONS){await speak(q.ask.replaceAll('{name}',name),p);
   let said=await ask(q.chips);
   if(rude(said)){said=q.chips[Math.floor(Math.random()*q.chips.length)];await rap(KEEP_CLEAN.concat(["Let's go with "+said+", a super pick,","here comes the beat, let's make it quick!"]),false,p)}
   const {raw,key}=cleanAns(said);p.A[q.id]=raw;await rap(answerRap(raw,key,name),true,p)}
- if(cardMode){cardMode=false;await rap([name+", what a rap, you're a superstar,","now record your message, wherever you are!"],true,p);recordForCard(p);return}
+ if(cardMode){cardMode=false;await rap([name+", what a rap, you're a superstar,","your faves are on your boombox, near and far!"],true,p);
+  const facts=Object.fromEntries(Object.entries(p.A).map(([k,v])=>[k,String(v).slice(0,30)]));
+  try{if(cardNote)await fetch(MDB+'/notes/'+cardNote+'/a.json',{method:'PUT',body:JSON.stringify(facts)})}catch(e){}
+  cardNote=null;beat(false);openMsgs();recInfo.textContent='';return}
  await rap(OUTRO(name),true,p);menu(false)}
 function menu(done){chipsEl.innerHTML='';
  const add=(t,bg,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='background:'+bg+';color:#fff;font-size:1.15em;padding:.5em 1em';b.onclick=()=>{chipsEl.innerHTML='';fn()};chipsEl.appendChild(b)};
@@ -472,9 +495,9 @@ function menu(done){chipsEl.innerHTML='';
 async function partyFinale(){const host=players[0];horn();burst(120);
  await rap(["Now let's wrap it up, here's the birthday rap!","Every boombox, clap, clap, clap!"],true,host);
  for(const p of players)await rap(recap(p.name,p.A),true,p);
- await speak("All together now!",host);await song();
+ await rap(ELEVEN,true,host);await speak("All together now!",host);await song();
  for(const p of players){setActive(p);p.el.classList.add('talk');burst(30);await say("Hip hip hooray!",p);p.el.classList.remove('talk')}
- horn();burst(200);addLine("Happy birthday, Megan! 🎂");players.forEach(p=>p.el.classList.add('on'));menu(true)}
+ horn();burst(200);addLine("Happy 11th birthday, Megan! 🎂");players.forEach(p=>p.el.classList.add('on'));menu(true)}
 async function initAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf()}catch(e){}}try{await ac.resume()}catch(e){}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
  try{if(document.fullscreenElement==null)await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.('portrait')}catch(e){}
@@ -513,25 +536,28 @@ async function connect(){if(es)return;
 let openId=null;const detail=$('#detail');
 function lists(){const all=Object.entries(notes).filter(([,n])=>n&&n.n).map(([id,n])=>({id,...n}));
  const tops=all.filter(n=>!n.r).sort((a,b)=>(a.t||0)-(b.t||0)),kids={};all.filter(n=>n.r).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(n=>(kids[n.r]=kids[n.r]||[]).push(n));return{tops,kids}}
-function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='';
+const ROWS=[[78,.8,[24,76]],[64,.66,[10,36,64,90]],[52,.55,[18,40,60,82]],[42,.47,[9,27,45,63,81,95]],[34,.4,[16,32,48,64,80]],[27,.34,[8,22,36,50,64,78,92]],[21,.29,[15,29,43,57,71,85]]];
+const SLOTS=ROWS.flatMap(([y,s,xs])=>xs.map(x=>({x,y,s})));
+function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
+function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
  const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ ♫';
- const mb=document.createElement('div');mb.className='bub';mb.textContent='birthday girl';m.appendChild(mb);m.onclick=()=>openDetail('megan');mList.appendChild(m);
+ const mb=document.createElement('div');mb.className='bub';mb.textContent='11 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
  tops.forEach((n,k)=>{const c=document.createElement('button');c.type='button';c.className='ch';c.setAttribute('aria-label','Play '+n.n+"'s rap");
   const w=document.createElement('div');w.className='who';w.textContent=n.n;c.appendChild(w);
   c.insertAdjacentHTML('beforeend',boxSVG(97+k,true));c.querySelector('.nm').textContent='♪ ♫';
   const r=(kids[n.id]||[]).length,bb=document.createElement('div');bb.className='bub';bb.textContent=r?'💬 '+r:'';c.appendChild(bb);
-  c.onclick=()=>openDetail(n.id);mList.appendChild(c)});
+  c.onclick=()=>openDetail(n.id);place(c,SLOTS[k]||{x:10+((k*37)%80),y:16,s:.25});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
  const add=document.createElement('button');add.type='button';add.className='ch add';add.innerHTML='<b>+</b><span></span>';add.querySelector('span').textContent=setupNeeded?'Needs setup':tops.length?'Add yours':'Be the first!';
- add.onclick=()=>{if(!setupNeeded)startCardGame()};mList.appendChild(add);
- mList.scrollTop=keep;if(openId)fillDetail()}
+ add.onclick=startAdd;place(add,SLOTS[tops.length]||{x:50,y:16,s:.3});add.style.zIndex=99;mList.appendChild(add);
+ mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
 async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
- const L=["Yo Megan, it's your birthday!","Let's make a rap like it's your birthday!",count?count+(count>1?" boomboxes came to say,":" boombox came to say,"):"Your boomboxes are on the way,","happy birthday, Megan, hip hip hooray!"];
+ const L=["Yo Megan, it's your birthday!","Let's make a rap like it's your birthday!","Eleven years old, look at you go,","the birthday star of the whole show!",count?count+(count>1?" boomboxes came to say,":" boombox came to say,"):"Your boomboxes are on the way,","happy birthday, Megan, hip hip hooray!"];
  for(const l of L){if(now!==me)return;if(cp)cp.textContent=l;await onBeat();await say(l,{i:0,pitch:1.05})}
  if(now===me){burst(80);stopPlay()}}
-function openDetail(id){stopPlay();openId=id;detail.hidden=false;fillDetail()}
-function closeDetail(){stopPlay();openId=null;detail.hidden=true;detail.innerHTML=''}
+function openDetail(id){stopPlay();openId=id;mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===id));detail.hidden=false;fillDetail()}
+function closeDetail(){stopPlay();openId=null;mList.querySelectorAll('.still').forEach(c=>c.classList.remove('still'));detail.hidden=true;detail.innerHTML=''}
 detail.onclick=e=>{if(e.target===detail)closeDetail()};
 function fillDetail(){const {tops,kids}=lists();
  if(openId==='megan'){if(now&&detail.contains(now.el))return;detail.innerHTML='';const c=document.createElement('div');c.className='card megan';
@@ -579,19 +605,19 @@ async function togglePlay(id,el,btn,note){const same=now&&now.id===id;stopPlay()
 function startReply(n){replyTo=n.id;recTo.hidden=false;recTo.innerHTML='';const s=document.createElement('span');s.textContent='↩ Replying to '+n.n;const x=document.createElement('button');x.type='button';x.textContent='cancel';x.onclick=()=>{replyTo=null;recTo.hidden=true;resetRec()};recTo.append(s,x);
  recBtn.textContent='🎙 Record a reply';updRec();if(!recName.value)recName.focus()}
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
-function updRec(){recName.hidden=!(replyTo||pendingFacts);$('#rec').hidden=!(replyTo||pendingFacts)}
-function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;updRec();recBtn.textContent=replyTo?'🎙 Record a reply':pendingFacts?'🎙 Record your message':'🎤 Make your rap';recInfo.textContent=(replyTo||pendingFacts)?'Any language, up to 60 seconds. Tap to start, tap to stop.':'Play the Beatbox, then record your birthday message for Megan.';if(0)recInfo.textContent='Rap it, sing it or just say it, any language, up to 60s. Start with: “Yo Megan, it\'s your birthday!”'}
+function updRec(){const on=!!(replyTo||pendingFacts||adding);recName.hidden=!on;recBtn.hidden=false;$('#rec').hidden=!on}
+function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;updRec();recBtn.textContent=replyTo?'🎙 Record a reply':'🎙 Record your message';recInfo.textContent=replyTo?'Any language, up to 60 seconds. Tap to start, tap to stop.':'Rap over the beat or just say happy birthday, in any language. Up to 60s, tap to start and stop.';if(0)recInfo.textContent='Rap it, sing it or just say it, any language, up to 60s. Start with: “Yo Megan, it\'s your birthday!”'}
 recBtn.onclick=async()=>{
  if(mr&&mr.state==='recording'){mr.stop();return}
- if(!replyTo&&!pendingFacts){startCardGame();return}
  const nm=recName.value.trim();if(!nm){recInfo.textContent='Pop your name in first 👆';recName.focus();return}
  if(rude(nm)){recInfo.textContent="Let's keep names nice and clean!";return}
  const mime=pickMime();if(mime===null){recInfo.textContent="This browser can't record. Try Chrome or Safari.";return}
  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){recInfo.textContent='Allow the microphone to record a message.';return}
  stopPlay();const chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- mr.onstop=()=>{clearInterval(recTick);stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.secs=Math.round((Date.now()-recStart)/1000);
+ mr.onstop=()=>{clearInterval(recTick);if(ac){beat(false);master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.secs=Math.round((Date.now()-recStart)/1000);
   recBtn.textContent='🎙 Redo';recPlay.hidden=recSend.hidden=false;recInfo.textContent='Have a listen, then send it! ('+recBlob.secs+'s)'};
+ if(!replyTo){ensureAC();master.gain.value=.3;beat(true)}
  mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;
  const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);recBtn.textContent='⏺ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · tap to stop';if(s>=60)mr.stop()};tick();recTick=setInterval(tick,250)};
 recPlay.onclick=()=>{if(recBlob){const a=new Audio(URL.createObjectURL(recBlob));a.play().catch(()=>{})}};
@@ -602,11 +628,20 @@ recSend.onclick=async()=>{if(!recBlob)return;const nm=recName.value.trim();if(!n
  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
  try{let r=await fetch(MDB+'/audio/'+id+'.json',{method:'PUT',body:JSON.stringify(data)});if(!r.ok)throw r.status;
   r=await fetch(MDB+'/notes/'+id+'.json',{method:'PUT',body:JSON.stringify({n:nm.slice(0,24),d:recBlob.secs,r:replyTo||'',a:(!replyTo&&pendingFacts)?Object.fromEntries(Object.entries(pendingFacts).map(([k,v])=>[k,String(v).slice(0,30)])):null,t:{'.sv':'timestamp'}})});if(!r.ok)throw r.status;
-  const my=mine();my.push(id);LSset('mbbMine',JSON.stringify(my));replyTo=null;pendingFacts=null;recTo.hidden=true;resetRec();recInfo.textContent='Sent! 🎂 Megan will love it.';burst(60);render()}
+  const my=mine();my.push(id);LSset('mbbMine',JSON.stringify(my));const wasNew=!replyTo&&!pendingFacts;replyTo=null;pendingFacts=null;burst(60);render();
+  if(wasNew){askCarryOn(id,nm)}else{adding=false;recTo.hidden=true;resetRec()}}
  catch(e){recInfo.textContent=(e===401||e===403)?'⚠️ Messages need a one-time database setup first.':'Could not send. Check your connection and try again.'}
  recSend.disabled=false};
-async function startCardGame(){msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);await initAudio();
- cardMode=true;lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();beat(true);await turn(p)}
+let adding=false,cardNote=null;
+function startAdd(){if(setupNeeded)return;closeDetail();adding=true;replyTo=null;pendingFacts=null;recTo.hidden=true;resetRec();if(!recName.value)recName.focus()}
+function askCarryOn(id,nm){adding=false;resetRec();$('#rec').hidden=false;recName.hidden=true;recBtn.hidden=true;recInfo.textContent='';
+ recTo.hidden=false;recTo.innerHTML='';const t=document.createElement('span');t.textContent='🎂 Sent! Play the Beatbox and add your favourite things?';
+ const y=document.createElement('button');y.type='button';y.textContent="Yes, let's play";y.style.cssText='background:var(--mint);color:var(--bg);text-decoration:none;padding:0 1em;border-radius:.7em;min-height:2.6em';
+ const n=document.createElement('button');n.type='button';n.textContent='No thanks';
+ const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:.5em;width:100%';const r=document.createElement('div');r.style.cssText='display:flex;gap:.8em;align-items:center;justify-content:center';r.append(y,n);box.append(t,r);recTo.appendChild(box);
+ y.onclick=()=>{recBtn.hidden=false;recTo.hidden=true;startCardGame(nm,id)};n.onclick=()=>{recBtn.hidden=false;recTo.hidden=true;resetRec()}}
+async function startCardGame(nm,id){closeDetail();msgs.hidden=true;$('#rec').hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);await initAudio();
+ cardMode=true;cardNote=id||null;lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();if(nm)p.name=nm;beat(true);await turn(p)}
 function recordForCard(p){chipsEl.innerHTML='';pendingFacts={...p.A};replyTo=null;openMsgs();recName.value=p.name;
  recTo.hidden=false;recTo.textContent='🎂 '+p.name+', now record your birthday message!';resetRec()}
 resetRec();
