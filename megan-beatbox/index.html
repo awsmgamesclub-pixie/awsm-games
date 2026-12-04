@@ -113,6 +113,12 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .mh h2{font:400 1.45em/1.1 Bungee,Impact,sans-serif;color:var(--yel);margin:0;text-shadow:.07em .07em 0 var(--pink)}
 #mClose{background:rgba(255,255,255,.15);color:#fff;min-width:2.6em}
 .mstat{}
+#who{position:absolute;inset:0;z-index:60;background:rgba(20,6,32,.72);display:flex;align-items:center;justify-content:center;padding:1.2em}
+.whobox{background:var(--card);border-radius:1.4em;padding:1.6em 1.2em;width:100%;max-width:24em;display:flex;flex-direction:column;gap:.9em;align-items:center;text-align:center;box-shadow:0 0 3em rgba(255,79,163,.45)}
+.whoh{font:400 1.6em/1.1 Bungee,Impact,sans-serif;color:var(--yel);text-shadow:.06em .06em 0 var(--pink)}
+.whobox p{margin:0;font-weight:900;font-size:1.15em}
+#imMegan,#imFan{width:100%;min-height:3em;font-size:1.3em;border-radius:1em;color:#fff}
+#imMegan{background:var(--pink);box-shadow:0 .22em 0 #a3105a;animation:pulse 1.33s infinite}#imFan{background:#7444ec;box-shadow:0 .22em 0 #4b23b0}
 #tapMusic.meganTap{top:42%;font-size:1.6em;padding:.5em 1.2em;background:var(--pink);color:#fff;box-shadow:0 0 0 .3em rgba(255,79,163,.35),0 0 2em rgba(255,79,163,.8)}
 #tapMusic{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:9.2em;z-index:5;background:var(--yel);color:var(--bg);padding:.3em 1em;min-height:2.4em;border-radius:2em;animation:pulse 1s infinite;white-space:nowrap}
 .mstat{margin:0;font-size:.9em;opacity:.8;text-align:center}
@@ -225,7 +231,9 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 <div id="msgs" hidden>
  <div class="mh"><h2>🎂 Megan's 11th Birthday Rap Card</h2><button type="button" id="mClose" aria-label="Close messages">✕</button></div>
  <p class="mstat" id="mStat">Connecting…</p>
- <button type="button" id="tapMusic">🔊 Tap to start the music</button>
+ <button type="button" id="tapMusic" hidden>🔊 Tap to start the music</button>
+ <div id="who"><div class="whobox"><div class="whoh">🎂 Megan's 11th Birthday!</div><p>Are you Megan, or a fan of Megan?</p>
+  <button type="button" id="imMegan">🎂 I'm Megan!</button><button type="button" id="imFan">🎉 I'm a fan of Megan</button></div></div>
  <div class="mlist floor" id="mList"></div>
  <button type="button" id="addBtn">🎙 Add your birthday message</button>
  <div id="detail" hidden></div>
@@ -597,7 +605,7 @@ const mine=()=>{try{return JSON.parse(LSget('mbbMine')||'[]')}catch(e){return[]}
 function ensureAC(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf()}catch(e){}}try{ac.resume()}catch(e){}}
 function stat(t){mStat.textContent=t}
 function ago(t){if(!t)return'just now';const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hr ago';const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
-async function openMsgs(){if(ac&&beatOn&&!cardBeat)beat(false);if(cardBeat&&ac)beat(true);msgs.hidden=false;recName.value=LSget('mbbName')||'';if(location.hash!=='#megan')location.hash='messages';render();connect()}
+async function openMsgs(){if(ac&&beatOn&&!cardBeat)beat(false);if(cardBeat&&ac)beat(true);msgs.hidden=false;recName.value=LSget('mbbName')||'';render();connect()}
 function closeMsgs(){closeDetail();msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);if(ac&&players.length&&!waiting)beat(true)}
 $('#mClose').onclick=closeMsgs;$('#msgBtn').onclick=openMsgs;
 async function connect(){if(es)return;
@@ -792,7 +800,7 @@ async function meganQA2(c,run,greet){stopPlay();ensureAC();await initAudio();bea
  const facts=Object.fromEntries(Object.entries(A).map(([k,v])=>[k,String(v).slice(0,30)]));
  notes.megan={n:'Megan',a:facts,t:Date.now()};try{await fetch(MDB+'/notes/megan.json',{method:'PUT',body:JSON.stringify({n:'Megan',a:facts,t:{'.sv':'timestamp'}})})}catch(e){}
  beat(false);qa.remove();cp.textContent='';burst(120);qaActive=false;fillDetail()}
-let meganStart=location.hash==='#megan';
+let meganStart=false;
 function startCardBeat(){if(cardBeat)return;ensureAC();if(!ac)return;cardBeat=true;master.gain.value=.55;beat(true);const t=$('#tapMusic');if(t)t.hidden=true;
  if(meganStart){meganStart=false;setTimeout(()=>{openDetail('megan');const c=detail.querySelector('.card');if(c)meganQA(c,true)},150)}}
 msgs.addEventListener('pointerdown',startCardBeat,{capture:true});
@@ -812,8 +820,10 @@ async function startCardGame(nm,id){closeDetail();msgs.hidden=true;$('#rec').hid
 function recordForCard(p){chipsEl.innerHTML='';pendingFacts={...p.A};replyTo=null;openMsgs();recName.value=p.name;
  recTo.hidden=true;resetRec();setStep('rec')}
 resetRec();
-if(location.hash==='#messages'||location.hash==='#megan')openMsgs();
-if(location.hash==='#megan'){const t=$('#tapMusic');t.textContent='🎉 Megan, tap here!';t.classList.add('meganTap')}
+/* one link for everyone: the card opens first and asks who you are */
+openMsgs();
+$('#imMegan').onclick=()=>{$('#who').hidden=true;startCardBeat();setTimeout(()=>{openDetail('megan');const c=detail.querySelector('.card');if(c)meganQA(c,true)},150)};
+$('#imFan').onclick=()=>{$('#who').hidden=true;startCardBeat();startAdd()};
 
 }
 </script>
