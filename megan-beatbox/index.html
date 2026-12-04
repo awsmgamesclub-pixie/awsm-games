@@ -596,7 +596,7 @@ async function togglePlay(id,el,btn,note){const same=now&&now.id===id;stopPlay()
  try{const src=ac.createMediaElementSource(a);an=ac.createAnalyser();an.fftSize=256;src.connect(an);an.connect(ac.destination)}catch(e){}
  now={id,a,el,btn,raf:0};el.classList.add('talk');btn.textContent=btn.parentElement.className==='crow'?'⏹ Stop':'⏹';
  const buf=an?new Uint8Array(an.fftSize):null,spk=el.querySelectorAll('.spk');
- const loop=()=>{if(!now||now.a!==a)return;if(an){an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const sc=1+m/128*.5;spk.forEach(s=>s.style.transform='scale('+sc+')')}now.raf=requestAnimationFrame(loop)};
+ const loop=()=>{if(!now||now.a!==a)return;if(note&&note.d&&a.currentTime>note.d+.5&&!a.paused){a.pause();a.onended&&a.onended();return}if(an){an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const sc=1+m/128*.5;spk.forEach(s=>s.style.transform='scale('+sc+')')}now.raf=requestAnimationFrame(loop)};
  a.onended=async()=>{const A=note&&note.a;
   if(A&&A.animal&&now&&now.a===a){const cp=el.querySelector('.capt');master.gain.value=.55;
    for(const l of recap(note.n,{animal:A.animal||'',colour:A.colour||'',food:A.food||'',fun:A.fun||'',power:A.power||''})){if(!now||now.a!==a)return;const L=up1(l);if(cp)cp.textContent=L;await onBeat();await say(L,{i:0,pitch:1.05})}}
@@ -615,12 +615,16 @@ recBtn.onclick=async()=>{
  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){recInfo.textContent='Allow the microphone to record a message.';return}
  stopPlay();const chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- mr.onstop=()=>{clearInterval(recTick);if(ac){beat(false);master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.secs=Math.round((Date.now()-recStart)/1000);
-  recBtn.textContent='🎙 Redo';recPlay.hidden=recSend.hidden=false;recInfo.textContent='Have a listen, then send it! ('+recBlob.secs+' sec)'};
+ mr.onstop=()=>{clearInterval(recTick);if(ac){beat(false);master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.secs=Math.max(1,Math.round((Date.now()-recStart)/1000)-(autoQuiet?29:0));
+  recBtn.textContent='🎙 Redo';recPlay.hidden=recSend.hidden=false;recInfo.textContent=(autoQuiet?'Stopped after 30 seconds of quiet. ':'')+'Have a listen, then send it! ('+recBlob.secs+' sec)'};
  if(!replyTo){ensureAC();master.gain.value=.3;beat(true)}
  mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;
- const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);recBtn.textContent='⏺ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · tap to stop';if(s>=60)recInfo.textContent='Just so you know, it\'s over a minute now. Carry on if you like!';if(s>=330)mr.stop()};tick();recTick=setInterval(tick,250)};
-recPlay.onclick=()=>{if(recBlob){const a=new Audio(URL.createObjectURL(recBlob));a.play().catch(()=>{})}};
+ /* listen for quiet: stop by itself after 30 seconds with no talking */
+ let mic=null,mbuf=null,quietSince=Date.now(),autoQuiet=false;try{ensureAC();const src=ac.createMediaStreamSource(stream);mic=ac.createAnalyser();mic.fftSize=1024;src.connect(mic);mbuf=new Float32Array(mic.fftSize)}catch(e){}
+ const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);
+  if(mic){mic.getFloatTimeDomainData(mbuf);let e=0;for(const v of mbuf)e+=v*v;if(Math.sqrt(e/mbuf.length)>.03)quietSince=Date.now()}
+  const q=(Date.now()-quietSince)/1000;if(q>=30){autoQuiet=true;mr.stop();return}recBtn.textContent='⏺ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · tap to stop';if(q>=20)recInfo.textContent='All quiet… stopping in '+Math.ceil(30-q)+' unless you say something.';else if(s>=60)recInfo.textContent='Just so you know, it\'s over a minute now. Carry on if you like!';if(s>=330)mr.stop()};tick();recTick=setInterval(tick,250)};
+recPlay.onclick=()=>{if(recBlob){const a=new Audio(URL.createObjectURL(recBlob)),end=recBlob.secs+.5;a.ontimeupdate=()=>{if(a.currentTime>end)a.pause()};a.play().catch(()=>{})}};
 recSend.onclick=async()=>{if(!recBlob)return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
  LSset('mbbName',nm);recSend.disabled=true;recInfo.textContent='Sending…';
  const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(recBlob)});
