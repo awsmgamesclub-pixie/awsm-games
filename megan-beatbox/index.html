@@ -180,7 +180,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
   <div class="recto" id="recTo" hidden></div>
   <input id="recName" placeholder="Your name, e.g. Uncle Rob" maxlength="24" aria-label="Your name">
   <div class="recrow"><button type="button" id="recBtn">🎙 Record your rap</button><button type="button" id="recPlay" hidden>▶ Hear it</button><button type="button" id="recSend" hidden>Send 💌</button></div>
-  <div class="recinfo" id="recInfo">Rap it, sing it or just say it, any language, up to 1 minute. Start with: “Yo Megan, it's your birthday!”</div>
+  <div class="recinfo" id="recInfo">Rap it, sing it or just say it, any language. Start with: “Yo Megan, it's your birthday!”</div>
  </div>
 </div>
 </div>
@@ -606,25 +606,25 @@ function startReply(n){replyTo=n.id;recTo.hidden=false;recTo.innerHTML='';const 
  recBtn.textContent='🎙 Record a reply';updRec();if(!recName.value)recName.focus()}
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
 function updRec(){const on=!!(replyTo||pendingFacts||adding);recName.hidden=!on;recBtn.hidden=false;$('#rec').hidden=!on}
-function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;updRec();recBtn.textContent=replyTo?'🎙 Record a reply':'🎙 Record your message';recInfo.textContent=replyTo?'Any language, up to 1 minute. Tap to start, tap to stop.':'Rap over the beat or just say happy birthday, in any language. Up to 1 minute, tap to start and stop.';if(0)recInfo.textContent='Rap it, sing it or just say it, any language, up to 1 minute. Start with: “Yo Megan, it\'s your birthday!”'}
+function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;updRec();recBtn.textContent=replyTo?'🎙 Record a reply':'🎙 Record your message';recInfo.textContent=replyTo?'Any language. Tap to start, tap to stop.':'Rap over the beat or just say happy birthday, in any language. Tap to start, tap to stop.';if(0)recInfo.textContent='Rap it, sing it or just say it, any language. Start with: “Yo Megan, it\'s your birthday!”'}
 recBtn.onclick=async()=>{
  if(mr&&mr.state==='recording'){mr.stop();return}
  const nm=recName.value.trim();if(!nm){recInfo.textContent='Pop your name in first 👆';recName.focus();return}
  if(rude(nm)){recInfo.textContent="Let's keep names nice and clean!";return}
  const mime=pickMime();if(mime===null){recInfo.textContent="This browser can't record. Try Chrome or Safari.";return}
  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){recInfo.textContent='Allow the microphone to record a message.';return}
- stopPlay();const chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
+ stopPlay();const chunks=[];mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
  mr.onstop=()=>{clearInterval(recTick);if(ac){beat(false);master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.secs=Math.round((Date.now()-recStart)/1000);
   recBtn.textContent='🎙 Redo';recPlay.hidden=recSend.hidden=false;recInfo.textContent='Have a listen, then send it! ('+recBlob.secs+' sec)'};
  if(!replyTo){ensureAC();master.gain.value=.3;beat(true)}
  mr.start();recStart=Date.now();recBtn.classList.add('on');recPlay.hidden=recSend.hidden=true;
- const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);recBtn.textContent='⏺ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · tap to stop';if(s>=60)mr.stop()};tick();recTick=setInterval(tick,250)};
+ const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);recBtn.textContent='⏺ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · tap to stop';if(s>=60)recInfo.textContent='Just so you know, it\'s over a minute now. Carry on if you like!';if(s>=330)mr.stop()};tick();recTick=setInterval(tick,250)};
 recPlay.onclick=()=>{if(recBlob){const a=new Audio(URL.createObjectURL(recBlob));a.play().catch(()=>{})}};
 recSend.onclick=async()=>{if(!recBlob)return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
  LSset('mbbName',nm);recSend.disabled=true;recInfo.textContent='Sending…';
  const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(recBlob)});
- if(data.length>1400000){recInfo.textContent='That one is too long. Try a shorter message!';recSend.disabled=false;return}
+ if(data.length>1450000){recInfo.textContent='That one is too long to save, sorry. Could you record it again a bit shorter?';recSend.disabled=false;return}
  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
  try{let r=await fetch(MDB+'/audio/'+id+'.json',{method:'PUT',body:JSON.stringify(data)});if(!r.ok)throw r.status;
   r=await fetch(MDB+'/notes/'+id+'.json',{method:'PUT',body:JSON.stringify({n:nm.slice(0,24),d:recBlob.secs,r:replyTo||'',a:(!replyTo&&pendingFacts)?Object.fromEntries(Object.entries(pendingFacts).map(([k,v])=>[k,String(v).slice(0,30)])):null,t:{'.sv':'timestamp'}})});if(!r.ok)throw r.status;
