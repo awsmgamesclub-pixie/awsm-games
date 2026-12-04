@@ -118,6 +118,9 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .whoh{font:400 1.6em/1.1 Bungee,Impact,sans-serif;color:var(--yel);text-shadow:.06em .06em 0 var(--pink)}
 .whobox p{margin:0;font-weight:900;font-size:1.15em}
 #imMegan,#imFan{width:100%;min-height:3em;font-size:1.3em;border-radius:1em;color:#fff}
+#imLook{background:none;color:var(--mint);text-decoration:underline;min-height:2.4em;font-size:1.05em}
+.whocount{font-weight:900;opacity:.85;min-height:1.2em}
+#partyCount{position:absolute;left:0;right:0;top:2.6em;margin:0 auto;width:max-content;z-index:160;background:rgba(20,6,32,.7);border:.12em solid var(--yel);color:var(--yel);font:400 .95em Bungee,Impact,sans-serif;padding:.25em .9em;border-radius:2em;pointer-events:none}
 #imMegan{background:var(--pink);box-shadow:0 .22em 0 #a3105a;animation:pulse 1.33s infinite}#imFan{background:#7444ec;box-shadow:0 .22em 0 #4b23b0}
 #tapMusic.meganTap{top:42%;font-size:1.6em;padding:.5em 1.2em;background:var(--pink);color:#fff;box-shadow:0 0 0 .3em rgba(255,79,163,.35),0 0 2em rgba(255,79,163,.8)}
 #tapMusic{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:9.2em;z-index:5;background:var(--yel);color:var(--bg);padding:.3em 1em;min-height:2.4em;border-radius:2em;animation:pulse 1s infinite;white-space:nowrap}
@@ -233,7 +236,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
  <p class="mstat" id="mStat">Connecting…</p>
  <button type="button" id="tapMusic" hidden>🔊 Tap to start the music</button>
  <div id="who"><div class="whobox"><div class="whoh">🎂 Megan's 11th Birthday!</div><p>Are you Megan, or a fan of Megan?</p>
-  <button type="button" id="imMegan">🎂 I'm Megan!</button><button type="button" id="imFan">🎉 I'm a fan of Megan</button></div></div>
+  <button type="button" id="imMegan">🎂 I'm Megan!</button><button type="button" id="imFan">🎉 I'm a fan of Megan</button><button type="button" id="imLook">👀 Just looking</button><div class="whocount" id="whoCount"></div></div></div>
  <div class="mlist floor" id="mList"></div>
  <button type="button" id="addBtn">🎙 Add your birthday message</button>
  <div id="detail" hidden></div>
@@ -640,6 +643,9 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   q.style.setProperty('--x',(38+((i*23)%25))+'%');q.style.setProperty('--d',(-i*(16/Math.max(qs.length,1))).toFixed(1)+'s');mList.appendChild(q)});
  const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Join the party');
  sp.innerHTML='<span>🎉 Join the party!</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=150;sp.onclick=()=>startAdd();mList.appendChild(sp);
+ const fans=new Set(tops.map(n=>n.n.trim().toLowerCase())).size,pc=document.createElement('div');pc.id='partyCount';
+ pc.textContent=tops.length?('🎤 '+fans+(fans===1?' fan':' fans')+' · '+tops.length+(tops.length===1?' message':' messages')):'🎤 Be the first to join!';mList.appendChild(pc);
+ const wc=$('#whoCount');if(wc)wc.textContent=fans?(fans===1?'1 fan has':fans+' fans have')+' already joined the party! 🎉':'';
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
 async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();getPlayer();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
@@ -824,6 +830,7 @@ resetRec();
 openMsgs();
 $('#imMegan').onclick=()=>{$('#who').hidden=true;startCardBeat();setTimeout(()=>{openDetail('megan');const c=detail.querySelector('.card');if(c)meganQA(c,true)},150)};
 $('#imFan').onclick=()=>{$('#who').hidden=true;startCardBeat();startAdd()};
+$('#imLook').onclick=()=>{$('#who').hidden=true;startCardBeat()};
 
 }
 </script>
