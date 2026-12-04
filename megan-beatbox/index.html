@@ -133,7 +133,8 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .recrow{display:flex;gap:.5em}
 #recBtn{flex:1;background:var(--pink);color:#fff;font-size:1.1em}
 #recBtn.on{background:#e02424;animation:pulse .667s infinite}
-#recBtn.ready{background:var(--yel);color:var(--bg);animation:pulse .667s infinite}
+#recBtn.ready{background:var(--yel);color:var(--bg);animation:pulse 1s infinite}
+#recBtn.num{font:400 2.6em/1 Bungee,Impact,sans-serif;min-height:1.6em}
 .recinfo.big{font-size:3.2em;opacity:1;text-align:center;line-height:1.1;animation:pulse 1s infinite}
 #recPlay{background:rgba(255,255,255,.15);color:#fff;padding:0 1em}
 #recSend{background:var(--mint);color:var(--bg);padding:0 1.1em;font-size:1.05em}
@@ -624,8 +625,8 @@ function resetRec(){recBlob=null;recPlay.hidden=recSend.hidden=true;updRec();rec
 let goNow=null;const ANIMALS=['🦓','🐶','🐱','🦁','🐼','🐧','🐬','🦄','🐸','🦊','🐨','🐙','🐯','🦒','🐰'];
 function beep(f,d){try{ensureAC();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function countdown(n){return new Promise(r=>{let left=n;const start=Math.floor(Math.random()*ANIMALS.length);
- const end=()=>{clearInterval(t);goNow=null;recBtn.classList.remove('ready');recInfo.classList.remove('big');beep(1320,.35);r()};goNow=end;
- const show=()=>{recBtn.textContent='Get ready · tap to start now';recInfo.classList.add('big');recInfo.textContent=String(left);beep(660,.12)};
+ const end=()=>{clearInterval(t);goNow=null;recBtn.classList.remove('ready','num');beep(1320,.35);r()};goNow=end;
+ const show=()=>{recBtn.textContent=String(left);recBtn.classList.add('num');recInfo.textContent='Get ready… tap to start now';beep(660,.12)};
  recBtn.classList.add('ready');show();const t=setInterval(()=>{left--;if(left<=0)end();else show()},1000)})}
 recBtn.onclick=async()=>{
  if(goNow){goNow();return}
