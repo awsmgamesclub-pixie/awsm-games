@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Megan's 11th Birthday Beatbox</title>
+<title>Megan's 10th Birthday Beatbox</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <canvas id="fx"></canvas>
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
-<h1>Megan's 11th Birthday Beatbox <span class="wip">WIP</span></h1>
+<h1>Megan's 10th Birthday Beatbox <span class="wip">WIP</span></h1>
  <div class="left" id="left">
   <div id="boxes"></div>
   <div class="mic">🎤 Listening…</div>
@@ -99,10 +99,10 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 
 </style>
 <div id="start">
- <h2>Megan's 11th Birthday Beatbox</h2>
+ <h2>Megan's 10th Birthday Beatbox</h2>
  <p>Answer, rap, party! 🎤</p>
  <button id="startBtn">▶ Drop the beat</button>
- <button id="msgBtn" type="button">🎂 Megan's 11th Birthday Rap Card</button>
+ <button id="msgBtn" type="button">🎂 Megan's 10th Birthday Rap Card</button>
 </div>
 <style>
 [hidden]{display:none!important}
@@ -232,10 +232,10 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .capt{min-height:1.3em;font-weight:900;color:var(--yel);text-align:center}
 </style>
 <div id="msgs" hidden>
- <div class="mh"><h2>🎂 Megan's 11th Birthday Rap Card</h2><button type="button" id="mClose" aria-label="Close messages">✕</button></div>
+ <div class="mh"><h2>🎂 Megan's 10th Birthday Rap Card</h2><button type="button" id="mClose" aria-label="Close messages">✕</button></div>
  <p class="mstat" id="mStat">Connecting…</p>
  <button type="button" id="tapMusic" hidden>🔊 Tap to start the music</button>
- <div id="who"><div class="whobox"><div class="whoh">🎂 Megan's 11th Birthday!</div><p>Are you Megan, or a fan of Megan?</p>
+ <div id="who"><div class="whobox"><div class="whoh">🎂 Megan's 10th Birthday!</div><p>Are you Megan, or a fan of Megan?</p>
   <button type="button" id="imMegan">🎂 I'm Megan!</button><button type="button" id="imFan">🎉 I'm a fan of Megan</button><button type="button" id="imLook">👀 Just looking</button><div class="whocount" id="whoCount"></div></div></div>
  <div class="mlist floor" id="mList"></div>
  <button type="button" id="addBtn">🎙 Add your birthday message</button>
@@ -367,13 +367,13 @@ const FAM=[
 ];
 function famLine(w){w=w.toLowerCase().replace(/[^a-z]/g,'');for(const [re,l] of FAM)if(re.test(w))return l;return null}
 
-const INTRO=["Yo Megan, it's your 11th birthday!","Let's make a rap like it's your birthday!"];
+const INTRO=["Yo Megan, it's your 10th birthday!","Let's make a rap like it's your birthday!"];
 const ASK_NAME="Who are we rapping about today? Megan, or a friend? What's your name?";
 function nameRap(n){
- if(n.toLowerCase()==='megan')return["Megan, Megan, birthday queen,","eleven years old, the coolest we've seen!","It's your day, so shine your light,","the whole party's dancing tonight!"];
+ if(n.toLowerCase()==='megan')return["Megan, Megan, birthday queen,","ten years old, the coolest we've seen!","It's your day, so shine your light,","the whole party's dancing tonight!"];
  const last=n.split(' ').pop(),f=famLine(last);
  const out=f?["Everybody put your hands up for "+n+",",n+", "+f]:[n+"! "+n+"! Say it loud!",n+", you make everybody proud!"];
- return out.concat(["Welcome to the beatbox, "+n+", let's go,","Megan's 11th birthday party, on with the show!"]);
+ return out.concat(["Welcome to the beatbox, "+n+", let's go,","Megan's 10th birthday party, on with the show!"]);
 }
 function answerRap(raw,key,name){
  if(key&&BANK[key])return BANK[key].map(l=>l.replaceAll('{name}',name));
@@ -385,10 +385,10 @@ function recap(name,A){return[
  name+" loves "+A.animal+" and "+A.colour+" too,",A.food+" for dinner, that's how we do!",
  A.fun+" all day and "+A.power+" for fun,",name+", you're shining like the sun!"]}
 const OUTRO=n=>[n+", that's your verse, you rapped it so well,","who's joining next? Ring the party bell!"];
-const ASK_CARD="Let's make your rap for Megan's 11th birthday card! What's your name?";
+const ASK_CARD="Let's make your rap for Megan's 10th birthday card! What's your name?";
 const ASK_FRIEND="A new boombox joins the party! What's your name?";
 const SONG=["Happy birthday to you","Happy birthday to you","Happy birthday dear Megan","Happy birthday to you!"];
-const ELEVEN=["Megan is eleven, give a cheer,","the best birthday rap of the year!"];
+const ELEVEN=["Megan is ten, give a cheer,","the best birthday rap of the year!"];
 /* ============ end of edit area ============ */
 
 const $=s=>document.querySelector(s),stage=$('#stage'),lyr=$('#lyrics'),chipsEl=$('#chips'),form=$('#ask'),ans=$('#ans'),left=$('#left'),boxesEl=$('#boxes');
@@ -460,7 +460,7 @@ ${[38,64].map(x=>`<circle cx="${x}" cy="124" r="10" fill="url(#ch${i})" stroke="
 <rect x="88" y="109" width="144" height="30" rx="4" fill="#0d241d" stroke="#1d1d26" stroke-width="2"/>
 <text class="nm" x="160" y="131" text-anchor="middle">?</text>
 ${[246,258,270,282,294].map((x,k)=>`<rect x="${x}" y="${116+(k%3)*3}" width="7" height="${16-(k%3)*3}" rx="2" fill="${k<3?'#3ee0b5':'#ff4fa3'}"/>`).join('')}
-<g class="eleven"><polygon points="290.0,66.0 300.6,85.4 322.3,89.5 307.1,105.6 310.0,127.5 290.0,118.0 270.0,127.5 272.9,105.6 257.7,89.5 279.4,85.4" fill="#ffd23f" stroke="#1d1d26" stroke-width="2.5" stroke-linejoin="round"/><text x="290" y="109" text-anchor="middle" style="font:400 22px Bungee,Impact,sans-serif;fill:#2a1040">11</text></g>
+<g class="eleven"><polygon points="290.0,66.0 300.6,85.4 322.3,89.5 307.1,105.6 310.0,127.5 290.0,118.0 270.0,127.5 272.9,105.6 257.7,89.5 279.4,85.4" fill="#ffd23f" stroke="#1d1d26" stroke-width="2.5" stroke-linejoin="round"/><text x="290" y="109" text-anchor="middle" style="font:400 22px Bungee,Impact,sans-serif;fill:#2a1040">10</text></g>
 ${[76,244].map(x=>`<g class="spk"><circle cx="${x}" cy="202" r="56" fill="url(#ch${i})" stroke="#1d1d26" stroke-width="3"/><circle cx="${x}" cy="202" r="47" fill="#14141c"/><circle cx="${x}" cy="202" r="39" fill="none" stroke="#2c2c3a" stroke-width="3"/><circle cx="${x}" cy="202" r="30" fill="url(#cg${i})"/><circle cx="${x}" cy="202" r="11" fill="url(#ch${i})"/><circle cx="${x}" cy="202" r="5" fill="${b}"/></g>`).join('')}
 <rect x="136" y="150" width="48" height="92" rx="7" fill="#1d1d26" stroke="url(#ch${i})" stroke-width="3"/>
 <rect x="140" y="156" width="40" height="30" rx="4" fill="#33334a"/>
@@ -577,7 +577,7 @@ async function partyFinale(){const host=players[0];horn();burst(120);
  for(const p of players)await rap(recap(p.name,p.A),true,p);
  await rap(ELEVEN,true,host);await speak("All together now!",host);await song();
  for(const p of players){setActive(p);p.el.classList.add('talk');burst(30);await say("Hip hip hooray!",p);p.el.classList.remove('talk')}
- horn();burst(200);addLine("Happy 11th birthday, Megan! 🎂");players.forEach(p=>p.el.classList.add('on'));menu(true)}
+ horn();burst(200);addLine("Happy 10th birthday, Megan! 🎂");players.forEach(p=>p.el.classList.add('on'));menu(true)}
 async function initAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);NB=noiseBuf()}catch(e){}}try{await ac.resume()}catch(e){}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
  try{if(document.fullscreenElement==null)await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.('portrait')}catch(e){}
@@ -630,11 +630,11 @@ const SLOTS=ROWS.flatMap(([y,s,xs])=>xs.map(x=>({x,y,s})));
 function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
 function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
- const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 11 ♪';
- const mb=document.createElement('div');mb.className='bub';mb.textContent='11 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
+ const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 10 ♪';
+ const mb=document.createElement('div');mb.className='bub';mb.textContent='10 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
  tops.forEach((n,k)=>{const c=document.createElement('button');c.type='button';c.className='ch';c.setAttribute('aria-label','Play '+n.n+"'s rap");
   const w=document.createElement('div');w.className='who';w.textContent=n.n;c.appendChild(w);
-  c.insertAdjacentHTML('beforeend',boxSVG(97+k,true));c.querySelector('.nm').textContent='♪ 11 ♪';
+  c.insertAdjacentHTML('beforeend',boxSVG(97+k,true));c.querySelector('.nm').textContent='♪ 10 ♪';
   const r=(kids[n.id]||[]).length,par=n.r&&notes[n.r],bb=document.createElement('div');bb.className='bub';bb.textContent=par?'↩ '+par.n:r?'💬 '+r:'';c.appendChild(bb);
   c.onclick=()=>openDetail(n.id);place(c,SLOTS[k]||{x:10+((k*37)%80),y:16,s:.25});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
 
@@ -649,7 +649,7 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
 async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();getPlayer();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
- const L=["Yo Megan, it's your 11th birthday!","Let's make a rap like it's your birthday!","Eleven years old, look at you go,","the birthday star of the whole show!",count?count+(count>1?" boomboxes came to say,":" boombox came to say,"):"Your boomboxes are on the way,","happy 11th birthday, Megan, hip hip hooray!"];
+ const L=["Yo Megan, it's your 10th birthday!","Let's make a rap like it's your birthday!","Ten years old, look at you go,","the birthday star of the whole show!",count?count+(count>1?" boomboxes came to say,":" boombox came to say,"):"Your boomboxes are on the way,","happy 10th birthday, Megan, hip hip hooray!"];
  const MA=notes.megan&&notes.megan.a;if(MA&&MA.animal)L.push(...recap('Megan',{animal:MA.animal||'',colour:MA.colour||'',food:MA.food||'',fun:MA.fun||'',power:MA.power||''}).map(up1));
  for(const l of L){if(now!==me)return;if(cp)cp.textContent=l;await onBeat();await say(l,{i:0,pitch:1.05})}
  if(now===me){burst(80);stopPlay();const af=el.querySelector('.meganturn');if(af)af.hidden=false;if(cp)cp.textContent=''}}
@@ -719,7 +719,7 @@ function startReply(n){replyTo=n.id;recTo.hidden=true;resetRec()}
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of['audio/mp4','audio/webm;codecs=opus','audio/webm',''])if(!m||MediaRecorder.isTypeSupported(m))return m;return''}
 function setStep(st){const r=$('#rec');r.dataset.step=st;r.classList.toggle('reply',!!replyTo||!!pendingFacts);
  const who=replyTo&&notes[replyTo]?notes[replyTo].n:'';
- $('#recHead').textContent=st==='name'?(who?'Reply to '+who+'. What\'s your name?':"What's your name?"):st==='rec'?(who?'Record your reply to '+who:'Say happy 11th birthday to Megan! 🎂'):st==='type'?'Type your message':st==='done'?'Sounds great! Send it?':'Sent! 🎂';
+ $('#recHead').textContent=st==='name'?(who?'Reply to '+who+'. What\'s your name?':"What's your name?"):st==='rec'?(who?'Record your reply to '+who:'Say happy 10th birthday to Megan! 🎂'):st==='type'?'Type your message':st==='done'?'Sounds great! Send it?':'Sent! 🎂';
  if(st==='rec'){recBtn.innerHTML='🎙<br>Record';recInfo.textContent=who?'':'Rap it, sing it or just say it. Any language!'}
  if(st==='type'){recInfo.textContent='';setTimeout(()=>recText.focus(),50)}
  if(st==='name'){recInfo.textContent='';setTimeout(()=>recName.focus(),50)}}
@@ -774,7 +774,7 @@ async function sendNote(nm,facts){const txt=recText.value.trim().slice(0,400);if
  r=await fetch(MDB+'/notes/'+id+'.json',{method:'PUT',body:JSON.stringify({n:nm.slice(0,24),d:recBlob?recBlob.secs:0,m:txt||null,r:replyTo||'',b:(recBlob&&!replyTo&&recBlob.baked)?1:0,a:(!replyTo&&facts)?Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,String(v).slice(0,30)])):null,t:{'.sv':'timestamp'}})});if(!r.ok)throw r.status;
  const my=mine();my.push(id);LSset('mbbMine',JSON.stringify(my));return id}
 function sendErr(e){recInfo.textContent=e==='rude'?"Let's keep the message kind and clean!":e==='empty'?'Record or type a message first 👆':e==='big'?'That one is too long to save, sorry. Could you record it again a bit shorter?':(e===401||e===403)?'⚠️ Messages need a one-time database setup first.':'Could not send. Check your connection and try again.'}
-function sentOK(){replyTo=null;pendingFacts=null;burst(80);render();recBlob=null;recText.value='';$('#rec').hidden=false;setStep('sent');recInfo.textContent='Megan will love it on her 11th birthday. Look for your boombox on the dance floor!';adding=true;setTimeout(()=>{if($('#rec').dataset.step==='sent'){adding=false;updRec()}},3500)}
+function sentOK(){replyTo=null;pendingFacts=null;burst(80);render();recBlob=null;recText.value='';$('#rec').hidden=false;setStep('sent');recInfo.textContent='Megan will love it on her 10th birthday. Look for your boombox on the dance floor!';adding=true;setTimeout(()=>{if($('#rec').dataset.step==='sent'){adding=false;updRec()}},3500)}
 recSend.onclick=async()=>{if(!recBlob&&!recText.value.trim())return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
  LSset('mbbName',nm);recSend.disabled=true;recInfo.textContent='Sending…';
  try{await sendNote(nm,pendingFacts);sentOK()}catch(e){sendErr(e)}recSend.disabled=false};
@@ -798,13 +798,13 @@ async function meganQA2(c,run,greet){stopPlay();ensureAC();await initAudio();bea
   f.append(i,g);f.onsubmit=e=>{e.preventDefault();if(i.value.trim())r(i.value.trim())};qa.append(ch,f);
   const chk=setInterval(()=>{if(!alive()){clearInterval(chk);r(null)}},500)});
  const A={};
- if(greet)for(const l of ["Yo Megan, it's your 11th birthday!","Let's make your rap, tell me this:"])await line(l);
+ if(greet)for(const l of ["Yo Megan, it's your 10th birthday!","Let's make your rap, tell me this:"])await line(l);
  for(const q of QUESTIONS){if(!alive())return;await line(q.ask.replaceAll('{name}','Megan'));
   let said=await askQ(q.chips);if(said===null||!alive())return;qa.innerHTML='';
   if(rude(said)){said=q.chips[Math.floor(Math.random()*q.chips.length)];for(const l of KEEP_CLEAN.concat(["Let's go with "+said+", a super pick!"]))await line(l)}
   const {raw,key}=cleanAns(said);A[q.id]=raw;burst(30);for(const l of answerRap(raw,key,'Megan'))await line(l)}
  if(!alive())return;
- for(const l of ["Megan, what a rap, you're a superstar,","eleven years old and you'll go far!"])await line(l);
+ for(const l of ["Megan, what a rap, you're a superstar,","ten years old and you'll go far!"])await line(l);
  const facts=Object.fromEntries(Object.entries(A).map(([k,v])=>[k,String(v).slice(0,30)]));
  notes.megan={n:'Megan',a:facts,t:Date.now()};try{await fetch(MDB+'/notes/megan.json',{method:'PUT',body:JSON.stringify({n:'Megan',a:facts,t:{'.sv':'timestamp'}})})}catch(e){}
  beat(false);qa.remove();cp.textContent='';burst(120);qaActive=false;fillDetail()}
