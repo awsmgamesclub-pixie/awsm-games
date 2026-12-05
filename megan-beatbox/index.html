@@ -640,7 +640,7 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   c.onclick=()=>openDetail(n.id);place(c,SLOTS[k]||{x:10+((k*37)%80),y:16,s:.25});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
 
  /* typed messages drift down through the background */
- const qs=tops.filter(n=>n.m).slice(-12);qs.forEach((n,i)=>{const q=document.createElement('div');q.className='fq';q.textContent='“'+n.m.slice(0,90)+(n.m.length>90?'…':'')+'” · '+n.n;
+ const qs=tops.filter(n=>n.m||n.tr).slice(-12);qs.forEach((n,i)=>{const q=document.createElement('div');q.className='fq';const w=n.m||n.tr;q.textContent='“'+w.slice(0,90)+(w.length>90?'…':'')+'” · '+n.n;
   q.style.setProperty('--x',(38+((i*23)%25))+'%');q.style.setProperty('--d',(-i*(16/Math.max(qs.length,1))).toFixed(1)+'s');mList.appendChild(q)});
  const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Join the party');
  sp.innerHTML='<span>🎉 Join the party!</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=150;sp.onclick=()=>startAdd();mList.appendChild(sp);
@@ -679,7 +679,7 @@ function fillDetail(){const {tops,kids}=lists();
  const nm=document.createElement('div');nm.className='bigname';nm.textContent=n.n;c.appendChild(nm);
  c.insertAdjacentHTML('beforeend','<div class="bbwrap">'+boxSVG(97+k,true)+'<div class="pops"></div></div>');const t=c.querySelector('.nm');t.textContent=n.n.toUpperCase();if(n.n.length>9){t.setAttribute('textLength','132');t.setAttribute('lengthAdjust','spacingAndGlyphs')}
  const w=document.createElement('div');w.className='when';w.textContent=(n.r&&notes[n.r]?'↩ reply to '+notes[n.r].n+' · ':'')+ago(n.t)+(n.d?' · '+n.d+' sec '+(n.r?'reply':'message'):n.m?' · ✍️ typed':'');c.appendChild(w);
- if(n.m){const q=document.createElement('div');q.className='quote';q.textContent='“'+n.m+'”';c.appendChild(q)}
+ if(n.m||n.tr){const q=document.createElement('div');q.className='quote';q.textContent='“'+(n.m||n.tr)+'”';c.appendChild(q)}
  if(n.a&&typeof n.a==='object'){const f=document.createElement('div');f.className='facts';for(const q in FICON)if(n.a[q]){const s=document.createElement('span');s.textContent=FICON[q]+' '+cap(String(n.a[q]).slice(0,30));f.appendChild(s)}c.appendChild(f)}
  const cp=document.createElement('div');cp.className='capt';c.appendChild(cp);
  const my=mine(),row=document.createElement('div');row.className='crow';
@@ -775,7 +775,25 @@ async function sendNote(nm,facts){const txt=recText.value.trim().slice(0,400);if
   r=await fetch(MDB+'/audio/'+id+'.json',{method:'PUT',body:JSON.stringify(data)});if(!r.ok)throw r.status}
  else if(!txt)throw 'empty';
  r=await fetch(MDB+'/notes/'+id+'.json',{method:'PUT',body:JSON.stringify({n:nm.slice(0,24),d:recBlob?recBlob.secs:0,m:txt||null,r:replyTo||'',b:(recBlob&&!replyTo&&recBlob.baked)?1:0,a:(!replyTo&&facts)?Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,String(v).slice(0,30)])):null,t:{'.sv':'timestamp'}})});if(!r.ok)throw r.status;
- const my=mine();my.push(id);LSset('mbbMine',JSON.stringify(my));return id}
+ const my=mine();my.push(id);LSset('mbbMine',JSON.stringify(my));if(recBlob)transcribeLater(id,recBlob);return id}
+/* speech-to-text in a background worker (Whisper tiny, runs on the phone); any failure is silent */
+const ASR_URL='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';let asrW=null,asrMain=null,asrQ=Promise.resolve();
+function asrWorker(){if(asrW)return asrW;const code=`import {pipeline,env} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+env.allowLocalModels=false;let asr=null;
+self.onmessage=async e=>{try{if(!asr)asr=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny');
+ const out=await asr(e.data.audio,{chunk_length_s:30,stride_length_s:5,task:'transcribe'});self.postMessage({id:e.data.id,text:(out&&out.text)||''})}
+ catch(err){self.postMessage({id:e.data.id,text:'',err:String(err)})}};`;
+ asrW=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})),{type:'module'});return asrW}
+async function to16k(blob){const buf=await blob.arrayBuffer();ensureAC();const dec=await ac.decodeAudioData(buf.slice(0));
+ const len=Math.ceil(dec.duration*16000),off=new OfflineAudioContext(1,len,16000),src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+ return new Float32Array((await off.startRendering()).getChannelData(0))}
+function transcribeLater(id,blob){asrQ=asrQ.then(async()=>{try{if(!window.Worker||!window.OfflineAudioContext)return;
+ const audio=await to16k(blob);let text='';
+ /* try the background worker first; if it can't start on this phone, do it on the page */
+ try{const w=asrWorker();text=await new Promise((r,j)=>{const t=setTimeout(()=>j('timeout'),180000);w.onerror=()=>{clearTimeout(t);j('worker')};const h=e=>{if(e.data.id===id){clearTimeout(t);w.removeEventListener('message',h);e.data.err?j(e.data.err):r(e.data.text||'')}};w.addEventListener('message',h);w.postMessage({id,audio:audio.slice(0)})})}
+ catch(e){asrW=null;const m=await import(ASR_URL);m.env.allowLocalModels=false;if(!asrMain)asrMain=await m.pipeline('automatic-speech-recognition','Xenova/whisper-tiny');const out=await asrMain(audio,{chunk_length_s:30,stride_length_s:5,task:'transcribe'});text=(out&&out.text)||''}
+ const clean=text.replace(/\[[^\]]*\]|\([^)]*\)/g,'').replace(/\s+/g,' ').trim().slice(0,300);
+ if(clean.length>2&&!rude(clean))await fetch(MDB+'/notes/'+id+'/tr.json',{method:'PUT',body:JSON.stringify(clean)})}catch(e){}})}
 function sendErr(e){recInfo.textContent=e==='rude'?"Let's keep the message kind and clean!":e==='empty'?'Record or type a message first 👆':e==='big'?'That one is too long to save, sorry. Could you record it again a bit shorter?':(e===401||e===403)?'⚠️ Messages need a one-time database setup first.':'Could not send. Check your connection and try again.'}
 function sentOK(){replyTo=null;pendingFacts=null;burst(80);render();recBlob=null;recText.value='';$('#rec').hidden=false;setStep('sent');recInfo.textContent='Megan will love it on her 10th birthday. Look for your boombox on the dance floor!';adding=true;setTimeout(()=>{if($('#rec').dataset.step==='sent'){adding=false;updRec()}},3500)}
 recSend.onclick=async()=>{if(!recBlob&&!recText.value.trim())return;const nm=recName.value.trim();if(!nm||rude(nm)){recInfo.textContent='Pop a nice name in first 👆';return}
