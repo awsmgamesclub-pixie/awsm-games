@@ -154,6 +154,13 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .qform{display:flex;gap:.4em}.qform input{flex:1;font:900 1em Nunito;padding:.4em .7em;border-radius:.7em;border:.15em solid var(--pink);min-height:2.6em}.qform button{background:var(--pink);color:#fff;padding:0 .9em}
 .meganturn{display:flex;flex-direction:column;gap:.5em;width:100%}.meganturn[hidden]{display:none}
 .mt{background:var(--yel);color:var(--bg);font-size:1.15em;min-height:2.8em;border-radius:.9em;box-shadow:0 .2em 0 #b88a00}.mt2{background:rgba(255,255,255,.12);color:#fff;min-height:2.6em;border-radius:.9em}
+.swnav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:.5em;margin-top:.2em}
+.swnav button{background:rgba(255,255,255,.14);color:#fff;font:900 1.6em/1 Nunito;min-width:1.8em;min-height:1.6em;border-radius:.4em}
+.swnav button:disabled{opacity:.25}.swnav span{font-weight:900;font-size:.85em;opacity:.75}
+#detail .card{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#detail .card.inR{animation:inR .28s ease-out}#detail .card.inL{animation:inL .28s ease-out}#detail .card.bump{animation:bump .3s}
+@keyframes inR{from{transform:translateX(40%);opacity:0}}@keyframes inL{from{transform:translateX(-40%);opacity:0}}
+@keyframes bump{30%{transform:translateX(-4%)}70%{transform:translateX(4%)}}
 .quote{background:rgba(255,255,255,.08);border-radius:.8em;padding:.5em .8em;font-weight:700;text-align:center;max-height:6em;overflow:auto}
 #recName{font:900 1.05em Nunito;padding:.5em .8em;border-radius:.7em;border:.15em solid var(--pink);min-height:2.6em;width:100%}
 .recrow{display:flex;gap:.5em}
@@ -706,6 +713,28 @@ function openDetail(id){stopPlay();openId=id;mList.querySelectorAll('.ch').forEa
 function hush(){qaRun++;qaActive=false;stopPlay();try{speechSynthesis.cancel()}catch(e){}if(typeof prevA!=='undefined'&&prevA){try{prevA.pause()}catch(e){}prevA=null}try{if(player){player.pause();player.onended=null}}catch(e){}if(ac&&cardBeat){holdOff=false;master.gain.value=.55;beat(true)}}
 function closeDetail(){hush();openId=null;mList.querySelectorAll('.still').forEach(c=>c.classList.remove('still'));detail.hidden=true;detail.innerHTML=''}
 detail.onclick=e=>{if(e.target===detail)closeDetail()};
+/* swipe between boomboxes: Megan first, then everyone in order; the new one plays straight away */
+function swipeOrder(){return['megan'].concat(lists().tops.map(n=>n.id))}
+function goSwipe(dir){const o=swipeOrder(),i=o.indexOf(openId);if(i<0)return;const j=i+dir;if(j<0||j>=o.length){const c=detail.querySelector('.card');if(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}return}
+ hush();ensureAC();getPlayer();openDetail(o[j]);const c=detail.querySelector('.card');if(c){c.classList.add(dir>0?'inR':'inL')}
+ const b=detail.querySelector('.crow button');if(b)b.click()}
+let sw0=null,swL=null;
+function swEnd(){if(!sw0||!swL||detail.hidden){sw0=null;return}const dx=swL.x-sw0.x,dy=swL.y-sw0.y,fast=Date.now()-sw0.t<900;sw0=null;
+ if(fast&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)goSwipe(dx<0?1:-1)}
+detail.addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,.qa,button'))return;sw0={x:e.clientX,y:e.clientY,t:Date.now()};swL={x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{if(sw0)swL={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',e=>{if(sw0)swL={x:e.clientX,y:e.clientY};swEnd()});
+addEventListener('pointercancel',swEnd);
+detail.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t||e.target.closest('input,textarea,.qa,button'))return;sw0={x:t.clientX,y:t.clientY,t:Date.now()};swL={x:t.clientX,y:t.clientY}},{passive:true});
+detail.addEventListener('touchmove',e=>{const t=e.touches[0];if(sw0&&t)swL={x:t.clientX,y:t.clientY}},{passive:true});
+detail.addEventListener('touchend',swEnd);
+detail.addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(detail.hidden)return;if(e.key==='ArrowRight')goSwipe(1);if(e.key==='ArrowLeft')goSwipe(-1)});
+function addNav(c){const o=swipeOrder(),i=o.indexOf(openId);if(o.length<2)return;const nv=document.createElement('div');nv.className='swnav';
+ const pv=document.createElement('button');pv.type='button';pv.textContent='‹';pv.setAttribute('aria-label','Previous boombox');pv.disabled=i<=0;pv.onclick=()=>goSwipe(-1);
+ const lb=document.createElement('span');lb.textContent=(i+1)+' of '+o.length+' · swipe';
+ const nx=document.createElement('button');nx.type='button';nx.textContent='›';nx.setAttribute('aria-label','Next boombox');nx.disabled=i>=o.length-1;nx.onclick=()=>goSwipe(1);
+ nv.append(pv,lb,nx);c.appendChild(nv)}
 $('#rec').addEventListener('click',e=>{if(e.target.id==='rec')$('#recX').click()});
 function fillDetail(){const {tops,kids}=lists();
  if(openId==='megan'){if(qaActive||(now&&detail.contains(now.el)))return;detail.innerHTML='';const c=document.createElement('div');c.className='card megan';
@@ -719,7 +748,7 @@ function fillDetail(){const {tops,kids}=lists();
   const after=document.createElement('div');after.className='meganturn';after.hidden=!MA;
   const t1=document.createElement('button');t1.type='button';t1.className='mt';t1.textContent=MA?"🎤 Do your rap again, Megan!":"🎤 Megan's turn: make your rap!";t1.onclick=()=>meganQA(c);
   const t2=document.createElement('button');t2.type='button';t2.className='mt2';t2.textContent="▶ Play everyone's messages";t2.onclick=()=>{after.hidden=true;playNext('megan',true)};after.append(t1,t2);c.appendChild(after);
-  detail.appendChild(c);if(MA)popFaves(c,MA);return}
+  addNav(c);detail.appendChild(c);if(MA)popFaves(c,MA);return}
  const k=tops.findIndex(x=>x.id===openId),n=tops[k];if(!n){closeDetail();return}
  if(now&&detail.contains(now.el))return; /* don't rebuild while it's playing */
  detail.innerHTML='';const c=document.createElement('div');c.className='card';
@@ -737,7 +766,7 @@ function fillDetail(){const {tops,kids}=lists();
  const reps=kids[n.id]||[];if(reps.length){const R=document.createElement('div');R.className='replies';
   reps.forEach(x=>{const r=document.createElement('div');r.className='rp';const b=document.createElement('button');b.type='button';b.textContent='▶';b.onclick=()=>togglePlay(x.id,r,b,x);
    const s=document.createElement('span');s.textContent='↩ '+x.n+' · '+ago(x.t);r.append(b,s);if(my.includes(x.id))r.appendChild(delBtn(x.id));R.appendChild(r)});c.appendChild(R)}
- detail.appendChild(c);if(n.a&&typeof n.a==='object')popFaves(c,n.a)}
+ addNav(c);detail.appendChild(c);if(n.a&&typeof n.a==='object')popFaves(c,n.a)}
 function delBtn(id){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='🗑';b.style.cssText='background:rgba(255,255,255,.15);color:#fff;min-height:2.4em;padding:0 .7em';
  b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await fetch(MDB+'/notes/'+id+'.json',{method:'DELETE'});await fetch(MDB+'/audio/'+id+'.json',{method:'DELETE'})}catch(e){}}else{b.dataset.sure=1;b.textContent='Delete?'}};return b}
 function stopPlay(){if(typeof prevA!=='undefined'&&prevA){try{prevA.pause()}catch(e){}prevA=null}if(now){if(holdOff){holdOff=false;if(cardBeat)beat(true)}if(ac)beat(false);if(ac&&cardBeat)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause();now.a.onended=null}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
