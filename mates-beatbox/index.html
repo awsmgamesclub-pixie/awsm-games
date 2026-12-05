@@ -437,11 +437,12 @@ function kick(t){const o=ac.createOscillator(),v=ac.createGain();o.frequency.set
  setTimeout(()=>{boxesEl.classList.add('thump');setTimeout(()=>boxesEl.classList.remove('thump'),110)},Math.max(0,(t-ac.currentTime)*1000))}
 function hit(t,f,type,len,vol){const s=ac.createBufferSource();s.buffer=NB;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;const v=ac.createGain();v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(fl).connect(v).connect(master);s.start(t);s.stop(t+len+.02)}
 function snare(t){hit(t,1800,'bandpass',.22,.8);const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=190;v.gain.setValueAtTime(.4,t);v.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(v).connect(master);o.start(t);o.stop(t+.13)}
-function tick(){if(!beatOn)return;while(nextT<ac.currentTime+.12){const s=step%16;
+let tickId=0;
+function tick(id){if(!beatOn||id!==tickId)return;while(nextT<ac.currentTime+.12){const s=step%16;
  if(KICK.includes(s))kick(nextT);if(SNARE.includes(s))snare(nextT);if(s%2===0)hit(nextT,8000,'highpass',s===14?.18:.05,.25);
- nextT+=S16;step++}setTimeout(tick,25)}
+ nextT+=S16;step++}setTimeout(()=>tick(id),25)}
 let cardBeat=false,holdOff=false;
-function beat(on){if(!on&&cardBeat&&!holdOff&&!document.getElementById('msgs').hidden)return;if(on===beatOn)return;if(!ac)return;beatOn=on;if(on){nextT=ac.currentTime+.05;step=0;tick()}}
+function beat(on){if(!on&&cardBeat&&!holdOff&&!document.getElementById('msgs').hidden)return;if(on===beatOn)return;if(!ac)return;beatOn=on;if(on){nextT=ac.currentTime+.05;step=0;tick(++tickId)}else tickId++;}
 function horn(){const t=ac.currentTime;[0,.18,.36].forEach((d,i)=>{[440,554,660].forEach(f=>{const o=ac.createOscillator(),v=ac.createGain();o.type='sawtooth';o.frequency.value=f*(i===2?1.12:1);v.gain.setValueAtTime(.08,t+d);v.gain.linearRampToValueAtTime(0,t+d+(i===2?.6:.15));o.connect(v).connect(master);o.start(t+d);o.stop(t+d+.7)})})}
 
 /* ---- voice ---- */
