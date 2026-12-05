@@ -666,7 +666,7 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
  const qs=tops.filter(n=>n.m||n.tr).slice(-12);qs.forEach((n,i)=>{const q=document.createElement('div');q.className='fq';const w=n.m||n.tr;q.textContent='“'+w.slice(0,90)+(w.length>90?'…':'')+'” · '+n.n;
   q.style.setProperty('--x',(38+((i*23)%25))+'%');q.style.setProperty('--d',(-i*(16/Math.max(qs.length,1))).toFixed(1)+'s');mList.appendChild(q)});
  const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Join the party');
- sp.innerHTML='<span>🎉 Join the party!</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=150;sp.onclick=()=>startAdd();mList.appendChild(sp);
+ sp.innerHTML='<span>🎉 Join the party!</span>';place(sp,{x:50,y:50,s:1.15});sp.style.zIndex=2;sp.onclick=()=>startAdd();mList.appendChild(sp);
  const fans=new Set(tops.map(n=>n.n.trim().toLowerCase())).size,pc=document.createElement('div');pc.id='partyCount';
  pc.textContent=tops.length?('🎤 '+fans+(fans===1?' fan':' fans')+' · '+tops.length+(tops.length===1?' message':' messages')):'🎤 Be the first to join!';mList.appendChild(pc);
  const wc=$('#whoCount');if(wc)wc.textContent=fans?(fans===1?'1 fan has':fans+' fans have')+' already joined the party! 🎉':'';
