@@ -211,6 +211,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .spot{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*1em);width:12.5em;height:5em;border-radius:50%;border:.2em solid var(--mint);color:#fff;
  background:radial-gradient(ellipse at 50% 50%,rgba(62,224,181,.6),rgba(62,224,181,.15) 60%,rgba(62,224,181,0) 72%);box-shadow:0 0 1.4em rgba(62,224,181,.8),inset 0 0 1em rgba(62,224,181,.6);
  display:flex;align-items:center;justify-content:center;animation:spotglow 1.33s ease-in-out infinite alternate;padding:0}
+.spot.front{width:13em;height:3.4em}
 .spot span{font:900 1em/1.1 Nunito;text-shadow:0 .1em .3em #000;animation:pulse 1.33s infinite}
 @keyframes spotglow{to{box-shadow:0 0 2.4em rgba(62,224,181,1),inset 0 0 1.6em rgba(62,224,181,.9)}}
 .bigplay{position:absolute;left:50%;top:17%;transform:translate(-50%,-50%);z-index:200;width:7.5em;height:7.5em;border-radius:50%;border:.3em solid #fff;background:radial-gradient(circle at 35% 30%,#ff8cc6,#e0247f 70%);color:#fff;
@@ -220,7 +221,13 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .ch:nth-child(3n+1) svg{animation-delay:-.5s}.ch:nth-child(3n+2) svg{animation-delay:-1s}
 @keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6%) rotate(2deg)}}
 .ch .hat,#detail .card .hat{display:none}.ch.megan .hat,#detail .card.megan .hat{display:block}
-.ch.megan .who{color:var(--pink)}.ch .nm{font-size:22px}
+.ch.megan .who{color:#fff;background:linear-gradient(90deg,#ff4fa3,#ff8cc6,#ff4fa3);background-size:200% 100%;border:.12em solid #fff;border-radius:1em;padding:.2em .8em .25em;display:flex;flex-direction:column;align-items:center;line-height:1.05;box-shadow:0 0 1em rgba(255,79,163,.9);animation:sash 2s linear infinite;overflow:visible;white-space:nowrap}
+.ch.megan .who b{font:400 1.25em Bungee,Impact,sans-serif;letter-spacing:.03em}.ch.megan .who span{font:900 .78em Nunito}
+@keyframes sash{to{background-position:200% 0}}
+.floor .ch.megan::before{content:'';position:absolute;left:50%;bottom:.4em;width:16em;height:30em;transform:translateX(-50%);z-index:-2;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(255,240,200,0),rgba(255,240,200,.16) 40%,rgba(255,210,63,.28));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:spot 2.67s ease-in-out infinite alternate}
+@keyframes spot{from{opacity:.7}to{opacity:1}}
+.floor .ch.megan::after{left:0;right:0;height:1.3em;bottom:-.2em;background:radial-gradient(ellipse,rgba(255,79,163,.85),rgba(255,79,163,0) 70%);box-shadow:none}.ch .nm{font-size:22px}
 .ch .bub{font-size:.75em;font-weight:900;opacity:.8;min-height:1.2em}
 .ch.add{border:.15em dashed rgba(255,255,255,.35);border-radius:1em;justify-content:center;min-height:7.5em;font:900 1em Nunito;color:var(--mint)}
 .ch.add b{font-size:2.2em;line-height:1}
@@ -630,7 +637,7 @@ function lists(){const all=Object.entries(notes).filter(([id,n])=>n&&n.n&&id!=='
 const ROWS=[[78,.8,[24,76]],[64,.66,[10,36,64,90]],[52,.55,[18,40,60,82]],[42,.47,[9,27,45,63,81,95]],[34,.4,[16,32,48,64,80]],[27,.34,[8,22,36,50,64,78,92]],[21,.29,[15,29,43,57,71,85]]];
 const SLOTS=ROWS.flatMap(([y,s,xs],r)=>xs.map(x=>({x,y,s,r})));
 /* floor layout for N boomboxes: front rows first, rows get smaller and tighter towards the back, never up into the sky */
-function slotsFor(N){for(let R=1;R<=9;R++){const out=[];for(let i=0;i<R;i++){const y=80-i*(R>1?Math.min(13,40/(R-1)):0),sc=.85-(80-y)/40*.45;
+function slotsFor(N){for(let R=1;R<=9;R++){const out=[];for(let i=0;i<R;i++){const y=71-i*(R>1?Math.min(11,31/(R-1)):0),sc=.78-(71-y)/31*.38;
   let xs;if(i===0)xs=[22,78];else{const cap=Math.max(2,Math.floor(84/(sc*36)));xs=Array.from({length:cap},(_,j)=>8+j*(84/(cap-1))+(i%2?4:-4)*(cap>2?1:0))}
   xs.forEach(x=>out.push({x:Math.max(7,Math.min(93,x)),y,s:sc}))}
  if(out.length>=N||R===9)return out.slice(0,Math.max(N,1))}}
@@ -642,7 +649,7 @@ function placeSpot(sp){if(!sp.isConnected)return;const fr=mList.getBoundingClien
  /* floor full right to the back: sit on the back edge, in front, small */
  const h=sp.getBoundingClientRect().height;if(top-h/2-4<horizon+h*.3){sc=.55;sp.style.setProperty('--s',sc);const h2=sp.getBoundingClientRect().height;yc=horizon-h2*.15;sp.style.zIndex=200}else sp.style.zIndex=1;
  sp.style.top=(yc/fr.height*100)+'%'}
-addEventListener('resize',()=>{const sp=mList.querySelector('.spot');if(sp)placeSpot(sp)});
+
 function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
 /* the sky: a big 10 written in stars, built by shooting stars, then twinkling to the beat */
 const sky=document.createElement('canvas');sky.className='sky';sky.setAttribute('aria-label','A big 10 written in stars');
@@ -668,8 +675,8 @@ function skyFrame(now){requestAnimationFrame(skyFrame);if(!sky.isConnected||!sky
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(skyFrame);else setTimeout(()=>{skyT0=-1e7;requestAnimationFrame(skyFrame)},500);
 function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';mList.prepend(sky);
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
- const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 10 ♪';
- const mb=document.createElement('div');mb.className='bub';mb.textContent='10 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
+ const mw=document.createElement('div');mw.className='who';mw.innerHTML='<b>👑 MEGAN</b><span>Birthday girl · 10 today!</span>';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 10 ♪';
+ const mb=document.createElement('div');mb.className='bub';mb.textContent='';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:88.5,s:1.02});m.classList.add('d0');mList.appendChild(m);
  const lay=slotsFor(tops.length);
  tops.forEach((n,k)=>{const c=document.createElement('button');c.type='button';c.className='ch';c.setAttribute('aria-label','Play '+n.n+"'s rap");
   const w=document.createElement('div');w.className='who';w.textContent=n.n;c.appendChild(w);
@@ -682,7 +689,7 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   q.style.setProperty('--x',(38+((i*23)%25))+'%');q.style.setProperty('--d',(-i*(16/Math.max(qs.length,1))).toFixed(1)+'s');mList.appendChild(q)});
  const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Join the party');
  sp.innerHTML='<span>🎉 Join the party!</span>';/* the join circle sits just behind the back-most boombox, and moves back as the floor fills */
- place(sp,{x:50,y:60,s:1});sp.style.zIndex=1;requestAnimationFrame(()=>placeSpot(sp));sp.onclick=()=>startAdd();mList.appendChild(sp);
+ place(sp,{x:50,y:94.5,s:1});sp.style.zIndex=300;sp.classList.add('front');sp.onclick=()=>startAdd();mList.appendChild(sp);
  const fans=new Set(tops.map(n=>n.n.trim().toLowerCase())).size,pc=document.createElement('div');pc.id='partyCount';
  pc.textContent=tops.length?('🎤 '+fans+(fans===1?' fan':' fans')+' · '+tops.length+(tops.length===1?' message':' messages')):'🎤 Be the first to join!';mList.appendChild(pc);
  const wc=$('#whoCount');if(wc)wc.textContent=fans?(fans===1?'1 fan has':fans+' fans have')+' already joined the party! 🎉':'';
