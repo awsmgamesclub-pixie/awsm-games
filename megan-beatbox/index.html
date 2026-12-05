@@ -213,6 +213,13 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .floor .ch.add{width:5.5em;min-height:0;height:3em;border-radius:50%;transform:translate(-50%,-80%);border-color:var(--mint)}
 .floor .ch.add b{animation:pulse 1.33s infinite}
 .sky{position:absolute;left:0;top:0;width:100%;height:37%;z-index:0;pointer-events:none}
+.mlist.floor{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.scrubbing .ch:not(.focus){opacity:.45;filter:saturate(.6)}
+.floor .ch.focus{z-index:500!important;transform:translate(-50%,-100%) scale(calc(1.25 + .9 * (1 - var(--s))));transform-origin:50% 100%;transition:transform .12s ease-out}
+.floor .ch{transition:transform .15s ease-out,opacity .15s}
+.ch.focus .who{font-size:1.25em;color:#fff;background:rgba(20,6,32,.8);border-radius:.6em;padding:.1em .5em;overflow:visible}
+#focusName{position:absolute;left:0;right:0;top:38%;margin:0 auto;width:max-content;max-width:90%;z-index:600;pointer-events:none;background:var(--pink);color:#fff;font:400 1.25em Bungee,Impact,sans-serif;padding:.3em .9em;border-radius:1.2em;border:.12em solid #fff;box-shadow:0 0 1.2em rgba(255,79,163,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#focusName[hidden]{display:none}
 .fq{position:absolute;left:var(--x);top:-8%;width:62%;transform:translateX(-50%);z-index:1;pointer-events:none;text-align:center;font:italic 900 .95em/1.25 Nunito;color:#fff;text-shadow:0 .1em .4em rgba(0,0,0,.6);opacity:0;animation:qfall 16s linear var(--d) infinite}
 @keyframes qfall{0%{top:-8%;opacity:0}12%{opacity:.75}70%{opacity:.45}100%{top:92%;opacity:0}}
 .spot{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*1em);width:12.5em;height:5em;border-radius:50%;border:.2em solid var(--mint);color:#fff;
@@ -648,6 +655,23 @@ function slotsFor(N){for(let R=1;R<=9;R++){const out=[];for(let i=0;i<R;i++){con
   let xs;if(i===0)xs=[22,78];else{const cap=Math.max(2,Math.floor(84/(sc*36)));xs=Array.from({length:cap},(_,j)=>8+j*(84/(cap-1))+(i%2?4:-4)*(cap>2?1:0))}
   xs.forEach(x=>out.push({x:Math.max(7,Math.min(93,x)),y,s:sc}))}
  if(out.length>=N||R===9)return out.slice(0,Math.max(N,1))}}
+/* hold and drag around the floor: the boombox under your finger comes into focus with its name */
+let scrub=null,scrubFoc=null,eatClick=false;const fname=document.createElement('div');fname.id='focusName';
+function chId(c){return c.dataset.id||(c.classList.contains('megan')?'megan':'')}
+function nearestCh(x,y){let best=null,bd=1e9;mList.querySelectorAll('.ch').forEach(c=>{const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.55,d=Math.hypot(cx-x,(cy-y)*1.2);if(d<bd){bd=d;best=c}});return bd<Math.max(70,innerWidth*.16)?best:null}
+function setFocus(c){if(c===scrubFoc)return;if(scrubFoc){scrubFoc.classList.remove('focus');scrubFoc.style.transformOrigin=''}scrubFoc=c;
+ if(c){const lx=parseFloat(c.style.left)||50;c.style.transformOrigin=(lx<28?'0%':lx>72?'100%':'50%')+' 100%';c.classList.add('focus');const who=c.querySelector('.who');fname.textContent=(c.classList.contains('megan')?'👑 Megan, the birthday girl':'🎤 '+(who?who.textContent:''));fname.hidden=false;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+ else fname.hidden=true}
+function scrubEnd(open){if(!scrub)return;const was=scrub.on;scrub=null;mList.classList.remove('scrubbing');const c=scrubFoc;setFocus(null);fname.hidden=true;
+ if(was){eatClick=true;setTimeout(()=>eatClick=false,350);if(open&&c){const id=chId(c);if(id)openDetail(id)}}}
+mList.addEventListener('pointerdown',e=>{if(e.target.closest('.spot'))return;scrub={x:e.clientX,y:e.clientY,t:Date.now(),on:false,id:e.pointerId};
+ scrub.timer=setTimeout(()=>{if(scrub&&!scrub.on){scrub.on=true;mList.classList.add('scrubbing');setFocus(nearestCh(scrub.x,scrub.y))}},220)});
+addEventListener('pointermove',e=>{if(!scrub||e.pointerId!==scrub.id)return;if(!scrub.on&&Math.hypot(e.clientX-scrub.x,e.clientY-scrub.y)>10){scrub.on=true;mList.classList.add('scrubbing')}
+ if(scrub.on){scrub.x=e.clientX;scrub.y=e.clientY;setFocus(nearestCh(e.clientX,e.clientY))}});
+addEventListener('pointerup',e=>{if(scrub){clearTimeout(scrub.timer);scrubEnd(true)}});
+addEventListener('pointercancel',()=>{if(scrub){clearTimeout(scrub.timer);scrubEnd(false)}});
+mList.addEventListener('click',e=>{if(eatClick){e.stopPropagation();e.preventDefault()}},true);
+mList.addEventListener('contextmenu',e=>e.preventDefault());
 function placeSpot(sp){if(!sp.isConnected)return;const fr=mList.getBoundingClientRect();if(!fr.height)return;let top=fr.height;
  mList.querySelectorAll('.ch').forEach(c=>{const r=c.getBoundingClientRect();top=Math.min(top,r.top-fr.top)});
  const horizon=fr.height*.37;let yc=top-6,sc=1;
@@ -682,7 +706,7 @@ function skyFrame(now){requestAnimationFrame(skyFrame);if(!sky.isConnected||!sky
   g.globalAlpha=1;g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(m.x,m.y);g.lineTo(m.x-m.vx*10,m.y-m.vy*10);g.stroke()}
  g.globalAlpha=1}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(skyFrame);else setTimeout(()=>{skyT0=-1e7;requestAnimationFrame(skyFrame)},500);
-function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';mList.prepend(sky);
+function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';mList.prepend(sky);mList.appendChild(fname);if(!scrubFoc)fname.hidden=true;
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
  const mw=document.createElement('div');mw.className='who';mw.innerHTML='<b>👑 MEGAN</b><span>Birthday girl · 10 today!</span>';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 10 ♪';
  const mb=document.createElement('div');mb.className='bub';mb.textContent='';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:88.5,s:1.02});m.classList.add('d0');mList.appendChild(m);
