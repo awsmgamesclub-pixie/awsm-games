@@ -689,7 +689,7 @@ function fillDetail(){const {tops,kids}=lists();
  detail.appendChild(c);if(n.a&&typeof n.a==='object')popFaves(c,n.a)}
 function delBtn(id){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='🗑';b.style.cssText='background:rgba(255,255,255,.15);color:#fff;min-height:2.4em;padding:0 .7em';
  b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await fetch(MDB+'/notes/'+id+'.json',{method:'DELETE'});await fetch(MDB+'/audio/'+id+'.json',{method:'DELETE'})}catch(e){}}else{b.dataset.sure=1;b.textContent='Delete?'}};return b}
-function stopPlay(){if(now){if(holdOff){holdOff=false;if(cardBeat)beat(true)}if(ac)beat(false);if(ac&&cardBeat)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause();now.a.onended=null}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
+function stopPlay(){if(typeof prevA!=='undefined'&&prevA){try{prevA.pause()}catch(e){}prevA=null}if(now){if(holdOff){holdOff=false;if(cardBeat)beat(true)}if(ac)beat(false);if(ac&&cardBeat)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause();now.a.onended=null}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
 /* one shared player, unlocked by the first tap, so messages can carry on into each other (phones block new players without a tap) */
 let player=null,pAn=null,unlocked=false;const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function getPlayer(){if(!player){player=new Audio();player.playsInline=true;player.preload='auto';try{const src=ac.createMediaElementSource(player);pAn=ac.createAnalyser();pAn.fftSize=256;src.connect(pAn);pAn.connect(ac.destination)}catch(e){pAn=null}}
@@ -749,7 +749,7 @@ recBtn.onclick=async()=>{
  /* new messages: mix the beat into the recording with the voice */
  let recStream=stream,tap=null;baked=false;
  if(!replyTo){try{ensureAC();const dest=ac.createMediaStreamDestination(),v=ac.createMediaStreamSource(stream),vg=ac.createGain();vg.gain.value=1.4;v.connect(vg).connect(dest);
-  tap=ac.createGain();tap.gain.value=.2;master.connect(tap);tap.connect(dest);recStream=dest.stream;baked=true}catch(e){recStream=stream;baked=false}}
+  recStream=dest.stream;baked=false}catch(e){recStream=stream;baked=false}} /* voice only: the beat is added live on playback, so there's only ever one beat */
  mr=new MediaRecorder(recStream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
  mr.onstop=()=>{clearInterval(recTick);if(tap){try{master.disconnect(tap)}catch(e){}}if(ac){beat(false);try{master.gain.cancelScheduledValues(ac.currentTime)}catch(e){}master.gain.value=.9}stream.getTracks().forEach(t=>t.stop());recBtn.classList.remove('on');recBlob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});recBlob.baked=baked;recBlob.secs=Math.max(1,Math.round((Date.now()-recStart)/1000)-(autoQuiet?29:0));
@@ -764,7 +764,7 @@ recBtn.onclick=async()=>{
  const tick=()=>{const s=Math.floor((Date.now()-recStart)/1000);
   if(mic){mic.getFloatTimeDomainData(mbuf);let e=0;for(const v of mbuf)e+=v*v;if(Math.sqrt(e/mbuf.length)>.03)quietSince=Date.now()}
   const q=(Date.now()-quietSince)/1000;if(q>=30){autoQuiet=true;mr.stop();return}recBtn.innerHTML='⏹<br>'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(q<20&&s<60)recInfo.textContent='Recording… tap to stop';if(q>=20)recInfo.textContent='All quiet… stopping in '+Math.ceil(30-q)+' unless you say something.';else if(s>=60)recInfo.textContent='Just so you know, it\'s over a minute now. Carry on if you like!';if(s>=270)mr.stop()};tick();recTick=setInterval(tick,250)};
-recPlay.onclick=()=>{if(recBlob){const a=new Audio(URL.createObjectURL(recBlob)),end=recBlob.secs+.5;a.ontimeupdate=()=>{if(a.currentTime>end)a.pause()};a.play().catch(()=>{})}};
+var prevA=null;recPlay.onclick=()=>{if(!recBlob)return;stopPlay();if(prevA){prevA.pause();prevA=null}const a=new Audio(URL.createObjectURL(recBlob)),end=recBlob.secs+.5;prevA=a;a.ontimeupdate=()=>{if(a.currentTime>end)a.pause()};a.play().catch(()=>{})};
 async function sendNote(nm,facts){const txt=recText.value.trim().slice(0,400);if(txt&&rude(txt))throw 'rude';
  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);let r;
  if(recBlob){const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(recBlob)});
