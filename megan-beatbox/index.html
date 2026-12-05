@@ -653,17 +653,19 @@ function placeSpot(sp){if(!sp.isConnected)return;const fr=mList.getBoundingClien
 function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
 /* the sky: a big 10 written in stars, built by shooting stars, then twinkling to the beat */
 const sky=document.createElement('canvas');sky.className='sky';sky.setAttribute('aria-label','A big 10 written in stars');
-const skyG=sky.getContext('2d');let skyStars=[],skyBg=[],skyShoot=[],skyT0=0,skyW=0,skyH=0;
+const skyG=sky.getContext('2d');let skyFont='',skyStars=[],skyBg=[],skyShoot=[],skyT0=0,skyW=0,skyH=0;
 function skyBuild(){const r=sky.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!r.width)return;skyW=r.width;skyH=r.height;sky.width=skyW*dpr;sky.height=skyH*dpr;skyG.setTransform(dpr,0,0,dpr,0,0);
  const o=document.createElement('canvas'),ow=Math.round(skyW),oh=Math.round(skyH);o.width=ow;o.height=oh;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
- g.font='400 '+Math.round(oh*.86)+'px Bungee, Impact, sans-serif';g.fillText('10',ow/2,oh*.56);const d=g.getImageData(0,0,ow,oh).data,gap=Math.max(4,Math.round(oh/30)),pts=[];
+ skyFont='400 '+Math.round(oh*.6)+'px Bungee, Impact, sans-serif';g.font=skyFont;g.fillText('10',ow/2,oh*.52);const d=g.getImageData(0,0,ow,oh).data,gap=Math.max(3,Math.round(oh/34)),pts=[];
  for(let y=0;y<oh;y+=gap)for(let x=0;x<ow;x+=gap)if(d[(y*ow+x)*4+3]>128)pts.push([x+(Math.random()-.5)*gap*.5,y+(Math.random()-.5)*gap*.5]);
- skyStars=pts.map((p,i)=>({x:p[0],y:p[1],sx:skyW*(.7+Math.random()*.6),sy:-skyH*(.2+Math.random()*.6),d:i/pts.length*2.2+Math.random()*.3,ph:Math.random()*6.3,s:1.1+Math.random()*1.4}));
+ skyStars=pts.map((p,i)=>({x:p[0],y:p[1],sx:skyW*(.7+Math.random()*.6),sy:-skyH*(.2+Math.random()*.6),d:i/pts.length*2.2+Math.random()*.3,ph:Math.random()*6.3,s:.9+Math.random()*.9}));
  skyBg=Array.from({length:40},()=>({x:Math.random()*skyW,y:Math.random()*skyH,ph:Math.random()*6.3,s:.4+Math.random()*.9}));skyT0=performance.now()}
 new ResizeObserver(()=>skyBuild()).observe(sky);if(document.fonts)document.fonts.ready.then(()=>skyBuild());
 function skyFrame(now){requestAnimationFrame(skyFrame);if(!sky.isConnected||!skyW)return;const t=(now-skyT0)/1000,g=skyG;g.clearRect(0,0,skyW,skyH);
  const beatPulse=.5+.5*Math.cos((now/1000)*Math.PI*2/ (60/90)); /* 90 bpm */
  for(const b of skyBg){g.globalAlpha=.25+.35*(.5+.5*Math.sin(t*2+b.ph));g.fillStyle='#fff';g.fillRect(b.x,b.y,b.s,b.s)}
+ const glow=Math.min(1,Math.max(0,(t-2.4)/1.2));if(glow>0&&skyFont){g.save();g.font=skyFont;g.textAlign='center';g.textBaseline='middle';g.globalAlpha=glow*(.22+.08*beatPulse);
+  g.shadowColor='#ffd23f';g.shadowBlur=18;g.fillStyle='#ffd23f';g.fillText('10',skyW/2,skyH*.52);g.globalAlpha=glow*.9;g.shadowBlur=0;g.lineWidth=1.2;g.strokeStyle='rgba(255,230,150,.55)';g.strokeText('10',skyW/2,skyH*.52);g.restore()}
  for(const st of skyStars){const k=Math.min(1,Math.max(0,(t-st.d)/.9));if(k<=0)continue;const e=1-Math.pow(1-k,3),x=st.sx+(st.x-st.sx)*e,y=st.sy+(st.y-st.sy)*e;
   if(k<1){g.globalAlpha=.6;g.strokeStyle='#ffe9a8';g.lineWidth=1.5;g.beginPath();const tx=st.sx+(st.x-st.sx)*Math.max(0,e-.18),ty=st.sy+(st.y-st.sy)*Math.max(0,e-.18);g.moveTo(tx,ty);g.lineTo(x,y);g.stroke()}
   const tw=k<1?1:.6+.4*Math.sin(t*3+st.ph),r=st.s*(k<1?1.3:(1+beatPulse*.35))*tw;g.globalAlpha=k<1?1:.75+.25*tw;
