@@ -693,9 +693,6 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
   const r=(kids[n.id]||[]).length,par=n.r&&notes[n.r],bb=document.createElement('div');bb.className='bub';bb.textContent=par?'↩ '+par.n:r?'💬 '+r:'';c.appendChild(bb);
   c.onclick=()=>openDetail(n.id);place(c,lay[k]||{x:10+((k*37)%80),y:40,s:.35});c.classList.add('d'+((k+1)%4));c.dataset.id=n.id;mList.appendChild(c)});
 
- /* typed messages drift down through the background */
- const qs=tops.filter(n=>n.m||n.tr).slice(-12);qs.forEach((n,i)=>{const q=document.createElement('div');q.className='fq';const w=n.m||n.tr;q.textContent='“'+w.slice(0,90)+(w.length>90?'…':'')+'” · '+n.n;
-  q.style.setProperty('--x',(38+((i*23)%25))+'%');q.style.setProperty('--d',(-i*(16/Math.max(qs.length,1))).toFixed(1)+'s');mList.appendChild(q)});
  const sp=document.createElement('button');sp.type='button';sp.className='spot';sp.setAttribute('aria-label','Join the party');
  sp.innerHTML='<span>🎉 Join the party!</span>';/* the join circle sits just behind the back-most boombox, and moves back as the floor fills */
  place(sp,{x:50,y:94.5,s:1});sp.style.zIndex=300;sp.classList.add('front');sp.onclick=()=>startAdd();mList.appendChild(sp);
@@ -756,7 +753,7 @@ function fillDetail(){const {tops,kids}=lists();
  const nm=document.createElement('div');nm.className='bigname';nm.textContent=n.n;c.appendChild(nm);
  c.insertAdjacentHTML('beforeend','<div class="bbwrap">'+boxSVG(97+k,true)+'<div class="pops"></div></div>');const t=c.querySelector('.nm');t.textContent=n.n.toUpperCase();if(n.n.length>9){t.setAttribute('textLength','132');t.setAttribute('lengthAdjust','spacingAndGlyphs')}
  const w=document.createElement('div');w.className='when';w.textContent=(n.r&&notes[n.r]?'↩ reply to '+notes[n.r].n+' · ':'')+ago(n.t)+(n.d?' · '+n.d+' sec '+(n.r?'reply':'message'):n.m?' · ✍️ typed':'');c.appendChild(w);
- if(n.m||n.tr){const q=document.createElement('div');q.className='quote';q.textContent='“'+(n.m||n.tr)+'”';c.appendChild(q)}
+
  if(n.a&&typeof n.a==='object'){const f=document.createElement('div');f.className='facts';for(const q in FICON)if(n.a[q]){const s=document.createElement('span');s.textContent=FICON[q]+' '+cap(String(n.a[q]).slice(0,30));f.appendChild(s)}c.appendChild(f)}
  const cp=document.createElement('div');cp.className='capt';c.appendChild(cp);
  const my=mine(),row=document.createElement('div');row.className='crow';
@@ -769,7 +766,7 @@ function fillDetail(){const {tops,kids}=lists();
  addNav(c);detail.appendChild(c);if(n.a&&typeof n.a==='object')popFaves(c,n.a)}
 function delBtn(id){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='🗑';b.style.cssText='background:rgba(255,255,255,.15);color:#fff;min-height:2.4em;padding:0 .7em';
  b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await fetch(MDB+'/notes/'+id+'.json',{method:'DELETE'});await fetch(MDB+'/audio/'+id+'.json',{method:'DELETE'})}catch(e){}}else{b.dataset.sure=1;b.textContent='Delete?'}};return b}
-function stopPlay(){if(typeof prevA!=='undefined'&&prevA){try{prevA.pause()}catch(e){}prevA=null}if(now){if(holdOff){holdOff=false;if(cardBeat)beat(true)}if(ac)beat(false);if(ac&&cardBeat)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause();now.a.onended=null}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
+function stopPlay(){if(now&&now.el){const cc=now.el.querySelector&&now.el.querySelector('.capt');if(cc)cc.textContent=''}if(typeof prevA!=='undefined'&&prevA){try{prevA.pause()}catch(e){}prevA=null}if(now){if(holdOff){holdOff=false;if(cardBeat)beat(true)}if(ac)beat(false);if(ac&&cardBeat)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause();now.a.onended=null}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
 /* turn a typed message into a rap: intro, short lines on the beat, hype-man echoes, rhyming sign-off */
 function typedRap(n){const name=n.n||'A fan',f=famLine(name.split(' ').pop()),out=[];
  if(f)out.push(['Yo yo yo, a message from '+name+',',null],[up1(f),null]);
@@ -795,8 +792,8 @@ async function togglePlay(id,el,btn,note,chain){const same=now&&now.id===id;stop
  let url=null;try{url=await (await fetch(MDB+'/audio/'+id+'.json')).json()}catch(e){}
  if(!url){btn.textContent='⚠️';if(chain)setTimeout(()=>playNext(id),800);return}
  const me={id,a,el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent=btn.parentElement.className==='crow'?'⏹ Stop':'⏹';
- const buf=pAn?new Uint8Array(pAn.fftSize):null,spk=el.querySelectorAll('.spk');
- const loop=()=>{if(now!==me)return;if(note&&note.d&&a.currentTime>note.d+.5&&!a.paused){a.pause();a.onended&&a.onended();return}if(pAn){pAn.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const sc=1+m/128*.5;spk.forEach(s=>s.style.transform='scale('+sc+')')}me.raf=requestAnimationFrame(loop)};
+ const buf=pAn?new Uint8Array(pAn.fftSize):null,spk=el.querySelectorAll('.spk'),cpv=el.querySelector('.capt'),trc=note&&note.tr?(note.tr.match(/[^.!?,;]+[.!?,;]*/g)||[note.tr]).map(x=>x.trim()).filter(Boolean):null;
+ const loop=()=>{if(now!==me)return;if(trc&&cpv&&note.d){const k=Math.min(trc.length-1,Math.floor(a.currentTime/Math.max(1,note.d)*trc.length));if(cpv.textContent!==trc[k])cpv.textContent=trc[k]}if(note&&note.d&&a.currentTime>note.d+.5&&!a.paused){a.pause();a.onended&&a.onended();return}if(pAn){pAn.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));const sc=1+m/128*.5;spk.forEach(s=>s.style.transform='scale('+sc+')')}me.raf=requestAnimationFrame(loop)};
  a.onended=async()=>{a.onended=null;const A=note&&note.a;
   if(A&&A.animal&&now===me){const cp=el.querySelector('.capt');master.gain.value=.55;if(note.b)beat(true);
    for(const l of recap(note.n,{animal:A.animal||'',colour:A.colour||'',food:A.food||'',fun:A.fun||'',power:A.power||''})){if(now!==me)return;const L=up1(l);if(cp)cp.textContent=L;await onBeat();await say(L,{i:0,pitch:1.05})}}
