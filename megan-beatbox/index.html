@@ -741,15 +741,26 @@ function fillDetail(){const {tops,kids}=lists();
 function delBtn(id){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='🗑';b.style.cssText='background:rgba(255,255,255,.15);color:#fff;min-height:2.4em;padding:0 .7em';
  b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await fetch(MDB+'/notes/'+id+'.json',{method:'DELETE'});await fetch(MDB+'/audio/'+id+'.json',{method:'DELETE'})}catch(e){}}else{b.dataset.sure=1;b.textContent='Delete?'}};return b}
 function stopPlay(){if(typeof prevA!=='undefined'&&prevA){try{prevA.pause()}catch(e){}prevA=null}if(now){if(holdOff){holdOff=false;if(cardBeat)beat(true)}if(ac)beat(false);if(ac&&cardBeat)master.gain.value=.55;try{speechSynthesis.cancel()}catch(e){}const cp=now.el.querySelector('.capt');if(cp)cp.textContent='';try{now.a.pause();now.a.onended=null}catch(e){}now.el.classList.remove('talk');now.btn.textContent=now.btn.textContent.startsWith('⏹ ')?'▶ Play':'▶';cancelAnimationFrame(now.raf);now.el.querySelectorAll('.spk').forEach(s=>s.style.transform='');now=null}}
+/* turn a typed message into a rap: intro, short lines on the beat, hype-man echoes, rhyming sign-off */
+function typedRap(n){const name=n.n||'A fan',f=famLine(name.split(' ').pop()),out=[];
+ if(f)out.push(['Yo yo yo, a message from '+name+',',null],[up1(f),null]);
+ else out.push(['Here comes a message, turn it up loud,',null],['from '+name+', who is super proud!',null]);
+ /* split into clauses, then into balanced beat-sized lines (about 4 to 7 words) */
+ const clauses=String(n.m).replace(/\s+/g,' ').trim().match(/[^.!?,;]+[.!?,;]*/g)||[String(n.m)];
+ for(const c of clauses){const w=c.trim().split(' ').filter(Boolean);if(!w.length)continue;const parts=Math.ceil(w.length/7),size=Math.ceil(w.length/parts);
+  for(let i=0;i<w.length;i+=size){const l=w.slice(i,i+size).join(' '),last=(l.match(/([A-Za-zÀ-ɏ']{3,})[^A-Za-zÀ-ɏ']*$/)||[])[1];out.push([up1(l),last&&!rude(last)?last:null])}}
+ out.push(['That was '+name+', give a big cheer,',null],['Happy 10th birthday Megan, the best of the year!',null]);return out}
 /* one shared player, unlocked by the first tap, so messages can carry on into each other (phones block new players without a tap) */
 let player=null,pAn=null,unlocked=false;const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 function getPlayer(){if(!player){player=new Audio();player.playsInline=true;player.preload='auto';try{const src=ac.createMediaElementSource(player);pAn=ac.createAnalyser();pAn.fftSize=256;src.connect(pAn);pAn.connect(ac.destination)}catch(e){pAn=null}}
  if(!unlocked){unlocked=true;try{player.src=SILENT;player.play().catch(()=>{})}catch(e){}}return player}
 async function togglePlay(id,el,btn,note,chain){const same=now&&now.id===id;stopPlay();if(same)return;ensureAC();const a=getPlayer();
  if(note&&note.m&&!note.d){const me={id,a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent=btn.parentElement.className==='crow'?'⏹ Stop':'⏹';
-  master.gain.value=.55;beat(true);const cp=el.querySelector('.capt'),parts=(note.m.match(/[^.!?\n]+[.!?]*/g)||[note.m]).map(x=>x.trim()).filter(Boolean);
-  const A=note.a,lines=parts.concat(A&&A.animal?recap(note.n,{animal:A.animal||'',colour:A.colour||'',food:A.food||'',fun:A.fun||'',power:A.power||''}).map(up1):[]);
-  for(const l of lines){if(now!==me)return;if(cp)cp.textContent=l;await onBeat();await say(l,{i:1+(id.charCodeAt(0)%5),pitch:1.05})}
+  master.gain.value=.55;beat(true);const cp=el.querySelector('.capt'),v={i:1+(id.charCodeAt(0)%5),pitch:1.05};
+  const lines=typedRap(note),A=note.a,tail=A&&A.animal?recap(note.n,{animal:A.animal||'',colour:A.colour||'',food:A.food||'',fun:A.fun||'',power:A.power||''}).map(up1):[];
+  for(const [l,echo] of lines){if(now!==me)return;if(cp)cp.textContent=l;await onBeat();await say(l,v);
+   if(echo&&now===me){scratch();await say(echo+'!',{i:v.i+1,pitch:.65,rate:1.3})}}
+  for(const l of tail){if(now!==me)return;if(cp)cp.textContent=l;await onBeat();await say(l,v)}
   if(now===me){stopPlay();playNext(id)}return}
  btn.textContent='⏳';
  let url=null;try{url=await (await fetch(MDB+'/audio/'+id+'.json')).json()}catch(e){}
