@@ -120,7 +120,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 #imMegan,#imFan{width:100%;min-height:3em;font-size:1.3em;border-radius:1em;color:#fff}
 #imLook{background:none;color:var(--mint);text-decoration:underline;min-height:2.4em;font-size:1.05em}
 .whocount{font-weight:900;opacity:.85;min-height:1.2em}
-#partyCount{position:absolute;left:0;right:0;top:2.6em;margin:0 auto;width:max-content;z-index:160;background:rgba(20,6,32,.7);border:.12em solid var(--yel);color:var(--yel);font:400 .95em Bungee,Impact,sans-serif;padding:.25em .9em;border-radius:2em;pointer-events:none}
+#partyCount{position:absolute;left:.6em;top:.6em;width:max-content;font-size:.8em!important;z-index:160;background:rgba(20,6,32,.7);border:.12em solid var(--yel);color:var(--yel);font:400 .95em Bungee,Impact,sans-serif;padding:.25em .9em;border-radius:2em;pointer-events:none}
 #imMegan{background:var(--pink);box-shadow:0 .22em 0 #a3105a;animation:pulse 1.33s infinite}#imFan{background:#7444ec;box-shadow:0 .22em 0 #4b23b0}
 #tapMusic.meganTap{top:42%;font-size:1.6em;padding:.5em 1.2em;background:var(--pink);color:#fff;box-shadow:0 0 0 .3em rgba(255,79,163,.35),0 0 2em rgba(255,79,163,.8)}
 #tapMusic{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:9.2em;z-index:5;background:var(--yel);color:var(--bg);padding:.3em 1em;min-height:2.4em;border-radius:2em;animation:pulse 1s infinite;white-space:nowrap}
@@ -205,6 +205,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 @keyframes dspin{0%{transform:perspective(400px) rotateY(0)}100%{transform:perspective(400px) rotateY(360deg)}}
 .floor .ch.add{width:5.5em;min-height:0;height:3em;border-radius:50%;transform:translate(-50%,-80%);border-color:var(--mint)}
 .floor .ch.add b{animation:pulse 1.33s infinite}
+.sky{position:absolute;left:0;top:0;width:100%;height:37%;z-index:0;pointer-events:none}
 .fq{position:absolute;left:var(--x);top:-8%;width:62%;transform:translateX(-50%);z-index:1;pointer-events:none;text-align:center;font:italic 900 .95em/1.25 Nunito;color:#fff;text-shadow:0 .1em .4em rgba(0,0,0,.6);opacity:0;animation:qfall 16s linear var(--d) infinite}
 @keyframes qfall{0%{top:-8%;opacity:0}12%{opacity:.75}70%{opacity:.45}100%{top:92%;opacity:0}}
 .spot{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*1em);width:12.5em;height:5em;border-radius:50%;border:.2em solid var(--mint);color:#fff;
@@ -629,7 +630,29 @@ function lists(){const all=Object.entries(notes).filter(([id,n])=>n&&n.n&&id!=='
 const ROWS=[[78,.8,[24,76]],[64,.66,[10,36,64,90]],[52,.55,[18,40,60,82]],[42,.47,[9,27,45,63,81,95]],[34,.4,[16,32,48,64,80]],[27,.34,[8,22,36,50,64,78,92]],[21,.29,[15,29,43,57,71,85]]];
 const SLOTS=ROWS.flatMap(([y,s,xs])=>xs.map(x=>({x,y,s})));
 function place(el,sl){el.style.left=sl.x+'%';el.style.top=sl.y+'%';el.style.setProperty('--s',sl.s);el.style.zIndex=Math.round(sl.y)}
-function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';
+/* the sky: a big 10 written in stars, built by shooting stars, then twinkling to the beat */
+const sky=document.createElement('canvas');sky.className='sky';sky.setAttribute('aria-label','A big 10 written in stars');
+const skyG=sky.getContext('2d');let skyStars=[],skyBg=[],skyShoot=[],skyT0=0,skyW=0,skyH=0;
+function skyBuild(){const r=sky.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!r.width)return;skyW=r.width;skyH=r.height;sky.width=skyW*dpr;sky.height=skyH*dpr;skyG.setTransform(dpr,0,0,dpr,0,0);
+ const o=document.createElement('canvas'),ow=Math.round(skyW),oh=Math.round(skyH);o.width=ow;o.height=oh;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+ g.font='400 '+Math.round(oh*.86)+'px Bungee, Impact, sans-serif';g.fillText('10',ow/2,oh*.56);const d=g.getImageData(0,0,ow,oh).data,gap=Math.max(4,Math.round(oh/30)),pts=[];
+ for(let y=0;y<oh;y+=gap)for(let x=0;x<ow;x+=gap)if(d[(y*ow+x)*4+3]>128)pts.push([x+(Math.random()-.5)*gap*.5,y+(Math.random()-.5)*gap*.5]);
+ skyStars=pts.map((p,i)=>({x:p[0],y:p[1],sx:skyW*(.7+Math.random()*.6),sy:-skyH*(.2+Math.random()*.6),d:i/pts.length*2.2+Math.random()*.3,ph:Math.random()*6.3,s:1.1+Math.random()*1.4}));
+ skyBg=Array.from({length:40},()=>({x:Math.random()*skyW,y:Math.random()*skyH,ph:Math.random()*6.3,s:.4+Math.random()*.9}));skyT0=performance.now()}
+new ResizeObserver(()=>skyBuild()).observe(sky);if(document.fonts)document.fonts.ready.then(()=>skyBuild());
+function skyFrame(now){requestAnimationFrame(skyFrame);if(!sky.isConnected||!skyW)return;const t=(now-skyT0)/1000,g=skyG;g.clearRect(0,0,skyW,skyH);
+ const beatPulse=.5+.5*Math.cos((now/1000)*Math.PI*2/ (60/90)); /* 90 bpm */
+ for(const b of skyBg){g.globalAlpha=.25+.35*(.5+.5*Math.sin(t*2+b.ph));g.fillStyle='#fff';g.fillRect(b.x,b.y,b.s,b.s)}
+ for(const st of skyStars){const k=Math.min(1,Math.max(0,(t-st.d)/.9));if(k<=0)continue;const e=1-Math.pow(1-k,3),x=st.sx+(st.x-st.sx)*e,y=st.sy+(st.y-st.sy)*e;
+  if(k<1){g.globalAlpha=.6;g.strokeStyle='#ffe9a8';g.lineWidth=1.5;g.beginPath();const tx=st.sx+(st.x-st.sx)*Math.max(0,e-.18),ty=st.sy+(st.y-st.sy)*Math.max(0,e-.18);g.moveTo(tx,ty);g.lineTo(x,y);g.stroke()}
+  const tw=k<1?1:.6+.4*Math.sin(t*3+st.ph),r=st.s*(k<1?1.3:(1+beatPulse*.35))*tw;g.globalAlpha=k<1?1:.75+.25*tw;
+  g.fillStyle=k<1?'#fff':'#ffd23f';g.shadowColor='#ffd23f';g.shadowBlur=8;g.beginPath();g.arc(x,y,r,0,6.283);g.fill();g.shadowBlur=0}
+ if(t>3&&Math.random()<.012&&skyShoot.length<2)skyShoot.push({x:Math.random()*skyW*.6+skyW*.4,y:Math.random()*skyH*.3,vx:-(4+Math.random()*3),vy:2+Math.random()*1.5,l:1});
+ skyShoot=skyShoot.filter(m=>m.l>0);for(const m of skyShoot){m.x+=m.vx;m.y+=m.vy;m.l-=.018;const gr=g.createLinearGradient(m.x,m.y,m.x-m.vx*10,m.y-m.vy*10);gr.addColorStop(0,'rgba(255,255,255,'+m.l+')');gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.globalAlpha=1;g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(m.x,m.y);g.lineTo(m.x-m.vx*10,m.y-m.vy*10);g.stroke()}
+ g.globalAlpha=1}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(skyFrame);else setTimeout(()=>{skyT0=-1e7;requestAnimationFrame(skyFrame)},500);
+function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.innerHTML='<div class="disco"></div>';mList.prepend(sky);
  const m=document.createElement('button');m.type='button';m.className='ch megan';m.setAttribute('aria-label','Megan');
  const mw=document.createElement('div');mw.className='who';mw.textContent='Megan 🎂';m.appendChild(mw);m.insertAdjacentHTML('beforeend',boxSVG(96,true));m.querySelector('.nm').textContent='♪ 10 ♪';
  const mb=document.createElement('div');mb.className='bub';mb.textContent='10 today!';m.appendChild(mb);m.onclick=()=>openDetail('megan');place(m,{x:50,y:95,s:1.05});m.classList.add('d0');mList.appendChild(m);
