@@ -107,7 +107,7 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 <style>
 [hidden]{display:none!important}
 #msgBtn{background:var(--mint);color:var(--bg);font-size:1.1em;padding:.35em 1.2em}
-#msgs{position:absolute;inset:0;z-index:12;background:radial-gradient(circle at 50% 30%,#5b1f7a 0,transparent 60%),var(--bg);display:flex;flex-direction:column;padding:2.4em 1em 1em;gap:.6em}
+#msgs{position:absolute;inset:0;z-index:12;background:radial-gradient(circle at 50% 30%,#5b1f7a 0,transparent 60%),var(--bg);display:flex;flex-direction:column;padding:3.3em 1em 1em;gap:.6em}
 .mh{display:flex;justify-content:center;align-items:center;gap:.5em;text-align:center}
 #mClose{display:none!important}
 .mh h2{font:400 1.45em/1.1 Bungee,Impact,sans-serif;color:var(--yel);margin:0;text-shadow:.07em .07em 0 var(--pink)}
@@ -220,6 +220,15 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 .ch.focus .who{font-size:1.25em;color:#fff;background:rgba(20,6,32,.8);border-radius:.6em;padding:.1em .5em;overflow:visible}
 #focusName{position:absolute;left:0;right:0;top:38%;margin:0 auto;width:max-content;max-width:90%;z-index:600;pointer-events:none;background:var(--pink);color:#fff;font:400 1.25em Bungee,Impact,sans-serif;padding:.3em .9em;border-radius:1.2em;border:.12em solid #fff;box-shadow:0 0 1.2em rgba(255,79,163,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #focusName[hidden]{display:none}
+#peopleBtn{position:absolute;right:.7em;top:.6em;z-index:65;background:rgba(255,255,255,.14);color:#fff;font:900 .95em Nunito;padding:0 .8em;min-height:2.3em;border-radius:1.2em;border:.1em solid rgba(255,255,255,.3)}
+#peopleList{position:absolute;right:.7em;top:3.2em;z-index:66;width:min(18em,calc(100% - 1.4em));max-height:62%;overflow-y:auto;background:var(--card);border-radius:1em;box-shadow:0 .6em 2em rgba(0,0,0,.55);padding:.4em;display:flex;flex-direction:column;gap:.15em;border:.1em solid rgba(255,255,255,.15)}
+#peopleList[hidden]{display:none}
+#peopleList button{display:flex;align-items:center;gap:.6em;width:100%;text-align:left;background:none;color:#fff;padding:.4em .55em;min-height:2.7em;border-radius:.7em;font:900 1em Nunito}
+#peopleList button:hover,#peopleList button:focus-visible{background:rgba(255,255,255,.1)}
+#peopleList .dot{width:1em;height:1em;border-radius:50%;flex:none;border:.12em solid #fff}
+#peopleList .nm2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#peopleList .meta{font-size:.8em;opacity:.7;flex:none}
+#peopleList .ph{font:400 .8em Bungee,Impact,sans-serif;color:var(--yel);padding:.3em .55em 0}
 .fq{position:absolute;left:var(--x);top:-8%;width:62%;transform:translateX(-50%);z-index:1;pointer-events:none;text-align:center;font:italic 900 .95em/1.25 Nunito;color:#fff;text-shadow:0 .1em .4em rgba(0,0,0,.6);opacity:0;animation:qfall 16s linear var(--d) infinite}
 @keyframes qfall{0%{top:-8%;opacity:0}12%{opacity:.75}70%{opacity:.45}100%{top:92%;opacity:0}}
 .spot{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--s)*1em);width:12.5em;height:5em;border-radius:50%;border:.2em solid var(--mint);color:#fff;
@@ -256,6 +265,8 @@ button{font:900 1em Nunito;border:0;border-radius:.7em;cursor:pointer;min-height
 <div id="msgs" hidden>
  <div class="mh"><h2>🎂 Megan's 10th Birthday Rap Card</h2><button type="button" id="mClose" aria-label="Close messages">✕</button></div>
  <p class="mstat" id="mStat">Connecting…</p>
+ <button type="button" id="peopleBtn" aria-expanded="false" aria-controls="peopleList">👥 People ▾</button>
+ <div id="peopleList" hidden role="menu"></div>
  <button type="button" id="tapMusic" hidden>🔊 Tap to start the music</button>
  <div id="who"><div class="whobox"><div class="whoh">🎂 Megan's 10th Birthday!</div><p>Are you Megan, or a fan of Megan?</p>
   <button type="button" id="imMegan">🎂 I'm Megan!</button><button type="button" id="imFan">🎉 I'm a fan of Megan</button><button type="button" id="imLook">👀 Just looking</button><div class="whocount" id="whoCount"></div></div></div>
@@ -723,6 +734,7 @@ function render(){const {tops,kids}=lists();const keep=mList.scrollTop;mList.inn
  const fans=new Set(tops.map(n=>n.n.trim().toLowerCase())).size,pc=document.createElement('div');pc.id='partyCount';
  pc.textContent=tops.length?('🎤 '+fans+(fans===1?' fan':' fans')+' · '+tops.length+(tops.length===1?' message':' messages')):'🎤 Be the first to join!';mList.appendChild(pc);
  const wc=$('#whoCount');if(wc)wc.textContent=fans?(fans===1?'1 fan has':fans+' fans have')+' already joined the party! 🎉':'';
+ if(!pList.hidden)fillPeople();
  mList.scrollTop=keep;if(openId){mList.querySelectorAll('.ch').forEach(c=>c.classList.toggle('still',(c.dataset.id||(c.classList.contains('megan')?'megan':''))===openId));fillDetail()}}
 async function playMegan(el,btn,count){if(now&&now.id==='megan'){stopPlay();return}stopPlay();ensureAC();getPlayer();
  const me={id:'megan',a:{pause(){}},el,btn,raf:0};now=me;el.classList.add('talk');btn.textContent='⏹ Stop';master.gain.value=.55;beat(true);const cp=el.querySelector('.capt');
@@ -942,6 +954,19 @@ let meganStart=false;
 function startCardBeat(){if(cardBeat)return;ensureAC();if(!ac)return;cardBeat=true;master.gain.value=.55;beat(true);const t=$('#tapMusic');if(t)t.hidden=true;
  if(meganStart){meganStart=false;setTimeout(()=>{openDetail('megan');const c=detail.querySelector('.card');if(c)meganQA(c,true)},150)}}
 msgs.addEventListener('pointerdown',startCardBeat,{capture:true});
+/* People list: the easy way to find someone */
+const pBtn=$('#peopleBtn'),pList=$('#peopleList');
+function fillPeople(){const {tops}=lists();pList.innerHTML='';const h=document.createElement('div');h.className='ph';h.textContent=(tops.length+1)+' at the party';pList.appendChild(h);
+ const add=(id,name,col,meta)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');const d=document.createElement('span');d.className='dot';d.style.background=col;
+  const n=document.createElement('span');n.className='nm2';n.textContent=name;const m=document.createElement('span');m.className='meta';m.textContent=meta;b.append(d,n,m);
+  b.onclick=()=>{closePeople();hush();ensureAC();getPlayer();openDetail(id);const p=detail.querySelector('.crow button');if(p)p.click()};pList.appendChild(b)};
+ add('megan','👑 Megan',COLS[96%6][1],'birthday girl');
+ tops.forEach((n,k)=>{const par=n.r&&notes[n.r];add(n.id,n.n,COLS[(97+k)%6][1],(par?'↩ '+par.n+' · ':'')+(n.d?'🎙':n.m?'✍️':''))})}
+function openPeople(){fillPeople();pList.hidden=false;pBtn.setAttribute('aria-expanded','true');pBtn.textContent='👥 People ▴'}
+function closePeople(){pList.hidden=true;pBtn.setAttribute('aria-expanded','false');pBtn.textContent='👥 People ▾'}
+pBtn.onclick=e=>{e.stopPropagation();pList.hidden?openPeople():closePeople()};
+addEventListener('pointerdown',e=>{if(!pList.hidden&&!e.target.closest('#peopleList,#peopleBtn'))closePeople()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pList.hidden)closePeople()});
 let meganMode=false;
 async function startMeganRap(){closeDetail();msgs.hidden=true;if(location.hash)history.replaceState(null,'',location.pathname);await initAudio();
  cardMode=true;meganMode=true;heldName=null;lyr.innerHTML='';boxesEl.innerHTML='';players=[];const p=addPlayer();p.name='Megan';beat(true);await turn(p)}
