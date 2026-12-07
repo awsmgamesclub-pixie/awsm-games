@@ -1,27 +1,136 @@
 {
   "title": "Beaches near Ho Chi Minh City",
-  "sub": "6 beaches you can reach from Saigon, closest first after the best pick",
+  "sub": "7 beaches you can reach from Saigon, best first",
   "tip": "Weekends get packed with Saigon day-trippers, go midweek if you can. Easiest: the fast boat from District 1 to Vung Tau (~2h), or a car/Grab (~2-3h). Ho Tram and Ho Coc are best with a hotel night. Swimming can be rough at Ho Coc and Long Hai in the windy season (roughly Nov-Mar), stay near the flags.",
-  "area": "Ba Ria-Vung Tau, Vietnam",
+  "area": "Southern Vietnam",
   "noteLabel": "Why go",
   "places": [
-    { "name": "Ho Coc Beach", "area": "Xuyen Moc, ~125 km", "ll": [10.49964, 107.47866],
-      "notes": ["Best pick: about 5 km of golden sand backed by forest", "Quieter than Vung Tau, resorts but not built up", "~3h by car, stay the night"],
-      "tags": ["quiet", "overnight"], "wiki": "Hồ Cốc" },
-    { "name": "Ho Tram Beach", "area": "Xuyen Moc", "ll": [10.48333, 107.43333],
-      "notes": ["Long clean white-sand stretch with the fancy resorts", "10 km along the coast from Ho Coc, easy to do both", "~2.5-3h by car"],
-      "tags": ["resorts", "overnight"], "wiki": "Hồ Tràm" },
-    { "name": "Long Hai Beach", "area": "Long Hai, ~12 km from Vung Tau", "ll": [10.3827, 107.2367],
-      "notes": ["Local favourite, rocky headlands and tide pools", "Cheap seafood shacks on the sand", "~2h by car"],
-      "tags": ["local", "seafood"], "wiki": "Long Hải (township)" },
-    { "name": "Back Beach (Bai Sau)", "area": "Vung Tau", "ll": [10.3275, 107.08806],
-      "notes": ["Vung Tau's main swimming beach, long and busy", "Walk up to the Christ statue at the south end for the view", "Fast boat from Saigon ~2h"],
-      "tags": ["swim", "day trip"], "wiki": "Vũng Tàu" },
-    { "name": "Front Beach (Bai Truoc)", "area": "Vung Tau", "ll": [10.34389, 107.07417],
-      "notes": ["Not really for swimming, go for sunset and the seafront promenade", "Lots of seafood restaurants nearby"],
-      "tags": ["sunset", "food"] },
-    { "name": "30/4 Beach, Can Gio", "area": "Can Gio, ~1.5h incl. ferry", "ll": [10.41, 106.95],
-      "notes": ["Closest to the city: grey, silty sand from the river mouth, not for a swim", "Go for the mangroves, Monkey Island and clams on the beach", "Binh Khanh ferry on the way. Pin is approximate"],
-      "tags": ["closest", "day trip", "mangroves"], "wiki": "Cần Giờ" }
+    {
+      "name": "Mui Ne",
+      "area": "Phan Thiet, ~3-5h",
+      "ll": [
+        10.933,
+        108.283
+      ],
+      "notes": [
+        "The proper beach-holiday one: long coast, kitesurfing, red and white sand dunes",
+        "Too far for a day trip, plan 2-3 nights",
+        "Sleeper bus or car ~3-5h, or train to Phan Thiet (~4h) then 20 min",
+        "Kite season is windy Nov-Mar, so the sea is choppy now"
+      ],
+      "tags": [
+        "overnight",
+        "kitesurf",
+        "dunes"
+      ],
+      "wiki": "Mũi Né"
+    },
+    {
+      "name": "Ho Coc Beach",
+      "area": "Xuyen Moc, ~125 km",
+      "ll": [
+        10.49964,
+        107.47866
+      ],
+      "notes": [
+        "Best pick: about 5 km of golden sand backed by forest",
+        "Quieter than Vung Tau, resorts but not built up",
+        "~3h by car, stay the night"
+      ],
+      "tags": [
+        "quiet",
+        "overnight"
+      ],
+      "wiki": "Hồ Cốc"
+    },
+    {
+      "name": "Ho Tram Beach",
+      "area": "Xuyen Moc",
+      "ll": [
+        10.48333,
+        107.43333
+      ],
+      "notes": [
+        "Long clean white-sand stretch with the fancy resorts",
+        "10 km along the coast from Ho Coc, easy to do both",
+        "~2.5-3h by car"
+      ],
+      "tags": [
+        "resorts",
+        "overnight"
+      ],
+      "wiki": "Hồ Tràm"
+    },
+    {
+      "name": "Long Hai Beach",
+      "area": "Long Hai, ~12 km from Vung Tau",
+      "ll": [
+        10.3827,
+        107.2367
+      ],
+      "notes": [
+        "Local favourite, rocky headlands and tide pools",
+        "Cheap seafood shacks on the sand",
+        "~2h by car"
+      ],
+      "tags": [
+        "local",
+        "seafood"
+      ],
+      "wiki": "Long Hải (township)"
+    },
+    {
+      "name": "Back Beach (Bai Sau)",
+      "area": "Vung Tau",
+      "ll": [
+        10.3275,
+        107.08806
+      ],
+      "notes": [
+        "Vung Tau's main swimming beach, long and busy",
+        "Walk up to the Christ statue at the south end for the view",
+        "Fast boat from Saigon ~2h"
+      ],
+      "tags": [
+        "swim",
+        "day trip"
+      ],
+      "wiki": "Vũng Tàu"
+    },
+    {
+      "name": "Front Beach (Bai Truoc)",
+      "area": "Vung Tau",
+      "ll": [
+        10.34389,
+        107.07417
+      ],
+      "notes": [
+        "Not really for swimming, go for sunset and the seafront promenade",
+        "Lots of seafood restaurants nearby"
+      ],
+      "tags": [
+        "sunset",
+        "food"
+      ]
+    },
+    {
+      "name": "30/4 Beach, Can Gio",
+      "area": "Can Gio, ~1.5h incl. ferry",
+      "ll": [
+        10.41,
+        106.95
+      ],
+      "notes": [
+        "Closest to the city: grey, silty sand from the river mouth, not for a swim",
+        "Go for the mangroves, Monkey Island and clams on the beach",
+        "Binh Khanh ferry on the way. Pin is approximate"
+      ],
+      "tags": [
+        "closest",
+        "day trip",
+        "mangroves"
+      ],
+      "wiki": "Cần Giờ"
+    }
   ]
 }
