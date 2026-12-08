@@ -1,0 +1,109 @@
+{
+  "title": "Phnom Penh party streets",
+  "sub": "Where the bars are at night, Dec 2026",
+  "tip": "Bassac Lane is the cool cocktail-bar one; Street 136 is the cheap, rowdy riverside strip; Street 51 is the late clubs (from ~10pm). Fri and Sat are busiest.",
+  "area": "Phnom Penh, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "Your spot by Wat Phnom",
+    "short": "your spot",
+    "ll": [
+      11.57639,
+      104.92571
+    ],
+    "addr": "Khan Daun Penh"
+  },
+  "places": [
+    {
+      "name": "Bassac Lane (Street 308)",
+      "area": "BKK1",
+      "ll": [
+        11.5529714,
+        104.9297221
+      ],
+      "notes": [
+        "The cool one: tiny brick lane of cocktail bars, open from 5pm",
+        "~15 min tuk-tuk from you"
+      ],
+      "tags": [
+        "cocktails",
+        "best pick"
+      ]
+    },
+    {
+      "name": "Street 136",
+      "area": "Riverside",
+      "ll": [
+        11.5711571,
+        104.9288323
+      ],
+      "notes": [
+        "Cheap, loud backpacker and hostess bars near the river",
+        "~10 min walk from you"
+      ],
+      "tags": [
+        "cheap",
+        "rowdy"
+      ]
+    },
+    {
+      "name": "Street 51 (Heart of Darkness, Pontoon)",
+      "area": "Daun Penh",
+      "ll": [
+        11.5664668,
+        104.9235158
+      ],
+      "notes": [
+        "Late-night clubs, go after 10pm and stay till 4am",
+        "~18 min walk from you"
+      ],
+      "tags": [
+        "clubs",
+        "late"
+      ]
+    },
+    {
+      "name": "Roodbar",
+      "area": "Bassac Lane",
+      "ll": [
+        11.55292,
+        104.9298209
+      ],
+      "notes": [
+        "Craft cocktails, cosy, Tue–Sun"
+      ],
+      "tags": [
+        "cocktails"
+      ]
+    },
+    {
+      "name": "White Rabbit",
+      "area": "Bassac Lane",
+      "ll": [
+        11.5529602,
+        104.9297883
+      ],
+      "notes": [
+        "Quirky members-club-style micro bar"
+      ],
+      "tags": [
+        "cocktails"
+      ]
+    },
+    {
+      "name": "Back Street Bar",
+      "area": "Street 308",
+      "ll": [
+        11.5530916,
+        104.9301617
+      ],
+      "notes": [
+        "Garden villa bar with roof, music and dancing, open late"
+      ],
+      "tags": [
+        "late",
+        "dancing"
+      ]
+    }
+  ]
+}
