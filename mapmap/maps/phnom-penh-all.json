@@ -1,6 +1,6 @@
 {
   "title": "Phnom Penh: everything",
-  "sub": "Tomorrow's route, sights, party streets, rooftops and food on one map. Tap the labels to switch them on and off.",
+  "sub": "Tomorrow's route, sights, party streets, rooftops, food and the earlier food picks on one map. Tap the labels to switch them on and off.",
   "tip": "All labels start on; tap any to hide or show it. Tap a pin with ⏱ on for walk and tuk-tuk times from it. Times on each place are from Tribe.",
   "area": "Phnom Penh, Cambodia",
   "noteLabel": "Why go",
@@ -33,6 +33,10 @@
     {
       "slug": "phnom-penh-riverside-food",
       "name": "🍜 Food"
+    },
+    {
+      "slug": "phnom-penh-food",
+      "name": "🍲 Earlier food picks"
     }
   ]
 }
