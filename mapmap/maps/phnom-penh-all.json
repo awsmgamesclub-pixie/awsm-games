@@ -1,17 +1,17 @@
 {
   "title": "Phnom Penh: everything",
   "sub": "Tomorrow's route, sights, party streets, rooftops and food on one map. Tap the labels to switch them on and off.",
-  "tip": "All labels start on; tap any to hide or show it. Tap a pin with ⏱ on for walk and tuk-tuk times from it. Times on each place are from your spot by Wat Phnom.",
+  "tip": "All labels start on; tap any to hide or show it. Tap a pin with ⏱ on for walk and tuk-tuk times from it. Times on each place are from Tribe.",
   "area": "Phnom Penh, Cambodia",
   "noteLabel": "Why go",
   "home": {
-    "name": "Your spot by Wat Phnom",
-    "short": "your spot",
+    "name": "TRIBE Phnom Penh Post Office Square",
+    "short": "Tribe",
     "ll": [
-      11.57639,
-      104.92571
+      11.5766027,
+      104.9254018
     ],
-    "addr": "Khan Daun Penh"
+    "addr": "47 Corner St 01 & St 94, Post Office Square"
   },
   "layers": [
     {

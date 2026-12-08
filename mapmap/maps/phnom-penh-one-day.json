@@ -5,13 +5,13 @@
   "area": "Phnom Penh, Cambodia",
   "noteLabel": "Plan",
   "home": {
-    "name": "Your spot by Wat Phnom",
-    "short": "your spot",
+    "name": "TRIBE Phnom Penh Post Office Square",
+    "short": "Tribe",
     "ll": [
-      11.57639,
-      104.92571
+      11.5766027,
+      104.9254018
     ],
-    "addr": "Khan Daun Penh"
+    "addr": "47 Corner St 01 & St 94, Post Office Square"
   },
   "places": [
     {
@@ -22,7 +22,7 @@
         104.9230891
       ],
       "notes": [
-        "Quick walk up before breakfast, it's right by you",
+        "Quick walk up before breakfast, 5 min walk from Tribe",
         "Then tuk-tuk to the palace (~8 min)"
       ],
       "tags": [
@@ -153,7 +153,7 @@
         104.9254018
       ],
       "notes": [
-        "Nightcap on the roof, next to where you are"
+        "Nightcap on the roof, up on Tribe's own roof"
       ],
       "tags": [
         "drinks"

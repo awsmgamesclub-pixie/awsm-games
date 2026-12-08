@@ -5,13 +5,13 @@
   "area": "Phnom Penh, Cambodia",
   "noteLabel": "Why go",
   "home": {
-    "name": "Your spot by Wat Phnom",
-    "short": "your spot",
+    "name": "TRIBE Phnom Penh Post Office Square",
+    "short": "Tribe",
     "ll": [
-      11.57639,
-      104.92571
+      11.5766027,
+      104.9254018
     ],
-    "addr": "Khan Daun Penh"
+    "addr": "47 Corner St 01 & St 94, Post Office Square"
   },
   "places": [
     {
@@ -55,7 +55,7 @@
         104.9230891
       ],
       "notes": [
-        "The hill the city's named after, right by you",
+        "The hill the city's named after, near Tribe",
         "Go early morning for prayers before the crowds; monkeys around"
       ],
       "tags": [
@@ -122,7 +122,7 @@
       ],
       "notes": [
         "Huge yellow Art Deco dome market, food stalls inside",
-        "Easy walk from you"
+        "Easy walk from Tribe"
       ],
       "tags": [
         "7am–5pm"

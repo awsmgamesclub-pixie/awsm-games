@@ -5,13 +5,13 @@
   "area": "Phnom Penh, Cambodia",
   "noteLabel": "Why go",
   "home": {
-    "name": "Your spot by Wat Phnom",
-    "short": "your spot",
+    "name": "TRIBE Phnom Penh Post Office Square",
+    "short": "Tribe",
     "ll": [
-      11.57639,
-      104.92571
+      11.5766027,
+      104.9254018
     ],
-    "addr": "Khan Daun Penh"
+    "addr": "47 Corner St 01 & St 94, Post Office Square"
   },
   "places": [
     {
@@ -22,7 +22,7 @@
         104.9254018
       ],
       "notes": [
-        "Top of TRIBE hotel, practically on top of you",
+        "Top of TRIBE hotel, on the top floor of Tribe, your hotel",
         "River and Wat Phnom views, Khmer street-food plates, 5★"
       ],
       "tags": [
