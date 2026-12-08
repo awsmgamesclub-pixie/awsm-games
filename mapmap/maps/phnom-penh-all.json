@@ -1,0 +1,38 @@
+{
+  "title": "Phnom Penh: everything",
+  "sub": "Tomorrow's route, sights, party streets, rooftops and food on one map. Tap the labels to switch them on and off.",
+  "tip": "All labels start on; tap any to hide or show it. Tap a pin with ⏱ on for walk and tuk-tuk times from it. Times on each place are from your spot by Wat Phnom.",
+  "area": "Phnom Penh, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "Your spot by Wat Phnom",
+    "short": "your spot",
+    "ll": [
+      11.57639,
+      104.92571
+    ],
+    "addr": "Khan Daun Penh"
+  },
+  "layers": [
+    {
+      "slug": "phnom-penh-one-day",
+      "name": "🗓️ Tomorrow"
+    },
+    {
+      "slug": "phnom-penh-riverside-sights",
+      "name": "🏛️ Sights"
+    },
+    {
+      "slug": "phnom-penh-nightlife",
+      "name": "🎉 Party"
+    },
+    {
+      "slug": "phnom-penh-rooftops",
+      "name": "🍸 Rooftops"
+    },
+    {
+      "slug": "phnom-penh-riverside-food",
+      "name": "🍜 Food"
+    }
+  ]
+}
