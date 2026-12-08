@@ -1,0 +1,107 @@
+{
+  "title": "Boat to Chau Doc, birds, then Saigon",
+  "sub": "Phnom Penh speedboat → Chau Doc night → Tra Su bird forest at dawn → bus to Ho Chi Minh City",
+  "tip": "Speedboat ~6 hrs incl. the border. Stay the night in Chau Doc. Be at Tra Su for 7am when storks and herons take off (forest opens 6:30; ~35 min by Grab/taxi; entry 120k VND + boat 70k). Back by ~11, then the 5.5–6.5 hr bus to Saigon (Phuong Trang/Futa) gets you in by evening.",
+  "area": "Chau Doc, An Giang, Vietnam",
+  "noteLabel": "Plan",
+  "places": [
+    {
+      "name": "Day 1 · Speedboat from Phnom Penh",
+      "area": "Sisowath Quay",
+      "ll": [
+        11.5751462,
+        104.9272966
+      ],
+      "notes": [
+        "Leaves from the riverside terminal near Tribe",
+        "About 6 hrs down the Mekong incl. border stop"
+      ],
+      "tags": [
+        "boat"
+      ],
+      "mode": "boat"
+    },
+    {
+      "name": "Day 1 · Arrive Chau Doc riverfront",
+      "area": "Chau Doc",
+      "ll": [
+        10.7079104,
+        105.1228909
+      ],
+      "notes": [
+        "Hang Chau boats land by the town centre",
+        "Check in, find dinner by the river"
+      ],
+      "tags": [
+        "arrive"
+      ],
+      "mode": "drive"
+    },
+    {
+      "name": "Day 1 · Sam Mountain sunset",
+      "area": "Vinh Te",
+      "ll": [
+        10.6744219,
+        105.0761999
+      ],
+      "notes": [
+        "Temple-covered hill, ~15 min from town",
+        "Views over the flooded rice fields into Cambodia"
+      ],
+      "tags": [
+        "sunset",
+        "optional"
+      ],
+      "wiki": "Sam Mountain",
+      "mode": "drive"
+    },
+    {
+      "name": "Day 2 · 6:30 Tra Su Cajuput Forest",
+      "area": "Tinh Bien",
+      "ll": [
+        10.5850515,
+        105.0579324
+      ],
+      "notes": [
+        "The wildlife one: storks, herons, egrets over green duckweed canals",
+        "Arrive by 7 for the birds; boat + bamboo walkway + 23 m tower; ~2–3 hrs"
+      ],
+      "tags": [
+        "birds",
+        "must"
+      ],
+      "mode": "drive"
+    },
+    {
+      "name": "Day 2 · Floating fish farms & Cham village",
+      "area": "Chau Doc river",
+      "ll": [
+        10.7127781,
+        105.1248006
+      ],
+      "notes": [
+        "If time: short boat from the tourist wharf to the fish-farm rafts and Cham stilt village"
+      ],
+      "tags": [
+        "optional",
+        "boat"
+      ],
+      "mode": "drive"
+    },
+    {
+      "name": "Day 2 · ~12:00 Bus to Ho Chi Minh City",
+      "area": "Chau Doc → Saigon",
+      "ll": [
+        10.7096659,
+        105.122393
+      ],
+      "notes": [
+        "Phuong Trang/Futa and others, 5.5–6.5 hrs",
+        "Into Saigon early evening"
+      ],
+      "tags": [
+        "bus"
+      ]
+    }
+  ]
+}
