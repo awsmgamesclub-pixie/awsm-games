@@ -1,7 +1,7 @@
 {
   "title": "Phnom Penh in one day",
-  "sub": "Wed 9 Dec: a loop from Tribe and back. Palace, museum, market lunch, S-21, killing fields, sunset, dinner, your own rooftop",
-  "tip": "Starts and ends at Tribe. Morning: walk to Wat Phnom, then hop tuk-tuks. From lunch, hire one tuk-tuk for the afternoon (about $15–20 to wait at S-21 and Choeung Ek, or use PassApp/Grab). Palace shuts 11–2, so go first. Cover shoulders and knees, bring water.",
+  "sub": "Wed 9 Dec: palace and museum in the morning, S-21 and the Killing Fields on an afternoon tour, then sunset and dinner by Tribe",
+  "tip": "Book an afternoon S-21 + Killing Fields tour with hotel pickup at Tribe (most go at 1:30pm, about 4 hours, ~$19–45; entry fees often extra). Be back at Tribe by 1:15. Palace shuts 11–2, so it goes first. Cover shoulders and knees all day.",
   "area": "Phnom Penh, Cambodia",
   "noteLabel": "Plan",
   "home": {
@@ -23,7 +23,7 @@
       ],
       "notes": [
         "4 min walk from Tribe, quiet before the crowds",
-        "Then grab a tuk-tuk to the palace (~10 min)"
+        "Then tuk-tuk to the palace (~10 min)"
       ],
       "tags": [
         "30 min"
@@ -63,18 +63,18 @@
         "1 hr"
       ],
       "wiki": "National Museum of Cambodia",
-      "mode": "drive"
+      "mode": "walk"
     },
     {
-      "name": "11:30 Lunch at Russian Market",
-      "area": "Toul Tom Poung",
+      "name": "11:30 Lunch at Friends",
+      "area": "Street 13",
       "ll": [
-        11.5408118,
-        104.914366
+        11.5666948,
+        104.9290885
       ],
       "notes": [
-        "~13 min tuk-tuk. Eat at the stalls in the middle",
-        "Quick browse, then 1 km on to S-21"
+        "Next to the museum, opens 11:30",
+        "Khmer tapas; then tuk-tuk back to Tribe (~6 min)"
       ],
       "tags": [
         "lunch"
@@ -82,48 +82,63 @@
       "mode": "drive"
     },
     {
-      "name": "13:00 Tuol Sleng (S-21)",
-      "area": "Tuol Svay Prey",
+      "name": "13:30 Tour pickup at Tribe",
+      "area": "Tribe",
       "ll": [
-        11.548851,
-        104.9176751
+        11.5766027,
+        104.9254018
       ],
       "notes": [
-        "Audio guide, allow 1.5 hrs"
+        "Guide and car collect you from the hotel"
       ],
       "tags": [
-        "1.5 hrs"
+        "tour"
       ],
-      "wiki": "Tuol Sleng Genocide Museum",
       "mode": "drive"
     },
     {
-      "name": "14:45 Choeung Ek Killing Fields",
+      "name": "Tour: Choeung Ek Killing Fields",
       "area": "15 km south",
       "ll": [
         11.4842451,
         104.9013585
       ],
       "notes": [
-        "~35 min tuk-tuk; arrive by 3:45 at the latest",
-        "Audio-guide walk ~1.5 hrs, closes 5:30"
+        "Most tours do this first, then S-21",
+        "Memorial stupa and former orchard, very moving"
       ],
       "tags": [
-        "1.5 hrs"
+        "tour"
       ],
       "wiki": "Choeung Ek",
       "mode": "drive"
     },
     {
-      "name": "17:15 Sisowath Riverside",
+      "name": "Tour: Tuol Sleng Genocide Museum (S-21)",
+      "area": "Tuol Svay Prey",
+      "ll": [
+        11.548851,
+        104.9176751
+      ],
+      "notes": [
+        "The genocide museum: Khmer Rouge prison in an old school",
+        "Tour drops you back at Tribe ~5:30"
+      ],
+      "tags": [
+        "tour"
+      ],
+      "wiki": "Tuol Sleng Genocide Museum",
+      "mode": "drive"
+    },
+    {
+      "name": "17:40 Sisowath Riverside",
       "area": "Riverside",
       "ll": [
         11.570042,
         104.9303954
       ],
       "notes": [
-        "~45 min tuk-tuk back; get dropped at the river",
-        "Sunset ~5:45 over the Mekong"
+        "Drop bags, walk 5 min to the river for sunset (~5:45)"
       ],
       "tags": [
         "sunset"
@@ -131,14 +146,13 @@
       "mode": "walk"
     },
     {
-      "name": "18:00 Night Market dinner",
+      "name": "18:15 Night Market dinner",
       "area": "Riverside",
       "ll": [
         11.5740451,
         104.9271937
       ],
       "notes": [
-        "8 min stroll up the river",
         "Street food dinner, 6 min walk from Tribe"
       ],
       "tags": [
@@ -154,7 +168,7 @@
         104.9254018
       ],
       "notes": [
-        "Back home: nightcap on Tribe's own roof"
+        "Nightcap on Tribe's own roof"
       ],
       "tags": [
         "drinks"
