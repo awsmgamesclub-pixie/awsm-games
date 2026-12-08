@@ -1,0 +1,163 @@
+{
+  "title": "Phnom Penh in one day",
+  "sub": "Wed 9 Dec route: palace, museum, market lunch, S-21, killing fields, sunset drinks",
+  "tip": "Book a tuk-tuk for the afternoon (PassApp or Grab, or ~$15–20 to wait at S-21 and Choeung Ek). Palace shuts 11–2, so do it first. Bring water, cover shoulders and knees. S-21 and the killing fields are heavy: the rooftop after is a good reset.",
+  "area": "Phnom Penh, Cambodia",
+  "noteLabel": "Plan",
+  "home": {
+    "name": "Your spot by Wat Phnom",
+    "short": "your spot",
+    "ll": [
+      11.57639,
+      104.92571
+    ],
+    "addr": "Khan Daun Penh"
+  },
+  "places": [
+    {
+      "name": "7:15 Wat Phnom",
+      "area": "Daun Penh",
+      "ll": [
+        11.5761468,
+        104.9230891
+      ],
+      "notes": [
+        "Quick walk up before breakfast, it's right by you",
+        "Then tuk-tuk to the palace (~8 min)"
+      ],
+      "tags": [
+        "30 min"
+      ],
+      "wiki": "Wat Phnom",
+      "mode": "drive"
+    },
+    {
+      "name": "8:00 Royal Palace & Silver Pagoda",
+      "area": "Riverside",
+      "ll": [
+        11.563877,
+        104.9312521
+      ],
+      "notes": [
+        "Be at the gate at 8 for the cool and the quiet",
+        "Last in before 10:30 (shuts 11)"
+      ],
+      "tags": [
+        "1.5–2 hrs"
+      ],
+      "wiki": "Royal Palace, Phnom Penh",
+      "mode": "walk"
+    },
+    {
+      "name": "10:00 National Museum",
+      "area": "Riverside",
+      "ll": [
+        11.5654881,
+        104.92928
+      ],
+      "notes": [
+        "2 min walk from the palace",
+        "Angkor statues; sit in the garden courtyard"
+      ],
+      "tags": [
+        "1 hr"
+      ],
+      "wiki": "National Museum of Cambodia",
+      "mode": "drive"
+    },
+    {
+      "name": "11:45 Lunch at Russian Market",
+      "area": "Toul Tom Poung",
+      "ll": [
+        11.5408118,
+        104.914366
+      ],
+      "notes": [
+        "Tuk-tuk ~15 min. Eat at the food stalls in the middle",
+        "Quick browse, then 1 km to S-21"
+      ],
+      "tags": [
+        "lunch",
+        "1 hr"
+      ],
+      "mode": "drive"
+    },
+    {
+      "name": "13:00 Tuol Sleng (S-21)",
+      "area": "Tuol Svay Prey",
+      "ll": [
+        11.548851,
+        104.9176751
+      ],
+      "notes": [
+        "Audio guide, allow 1.5 hours"
+      ],
+      "tags": [
+        "1.5 hrs"
+      ],
+      "wiki": "Tuol Sleng Genocide Museum",
+      "mode": "drive"
+    },
+    {
+      "name": "15:00 Choeung Ek Killing Fields",
+      "area": "15 km south",
+      "ll": [
+        11.4842451,
+        104.9013585
+      ],
+      "notes": [
+        "~40 min tuk-tuk; arrive by 3:45 at the latest",
+        "Audio guide walk takes ~1.5 hrs, closes 5:30"
+      ],
+      "tags": [
+        "1.5 hrs"
+      ],
+      "wiki": "Choeung Ek",
+      "mode": "drive"
+    },
+    {
+      "name": "17:15 Riverside sunset walk",
+      "area": "Riverside",
+      "ll": [
+        11.570042,
+        104.9303954
+      ],
+      "notes": [
+        "Back for the last light by the Mekong (sunset ~5:45)"
+      ],
+      "tags": [
+        "sunset"
+      ],
+      "mode": "walk"
+    },
+    {
+      "name": "18:00 Night Market",
+      "area": "Riverside",
+      "ll": [
+        11.5740451,
+        104.9271937
+      ],
+      "notes": [
+        "Street food dinner and stalls"
+      ],
+      "tags": [
+        "dinner"
+      ],
+      "mode": "walk"
+    },
+    {
+      "name": "19:30 Khmer Funk Sky Bar",
+      "area": "Post Office Square",
+      "ll": [
+        11.5766027,
+        104.9254018
+      ],
+      "notes": [
+        "Nightcap on the roof, next to where you are"
+      ],
+      "tags": [
+        "drinks"
+      ]
+    }
+  ]
+}

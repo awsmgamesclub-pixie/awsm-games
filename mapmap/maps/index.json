@@ -1,5 +1,33 @@
 [
   {
+    "slug": "phnom-penh-one-day",
+    "title": "Phnom Penh in one day",
+    "sub": "Wed 9 Dec sightseeing route, 9 stops",
+    "group": "phnom-penh-dec",
+    "tab": "🗓️ Tomorrow"
+  },
+  {
+    "slug": "phnom-penh-riverside-sights",
+    "title": "Phnom Penh sights",
+    "sub": "11 sights, Dec 2026",
+    "group": "phnom-penh-dec",
+    "tab": "🏛️ Sights"
+  },
+  {
+    "slug": "phnom-penh-rooftops",
+    "title": "Phnom Penh rooftops & bars",
+    "sub": "6 sunset spots, Dec 2026",
+    "group": "phnom-penh-dec",
+    "tab": "🍸 Rooftops"
+  },
+  {
+    "slug": "phnom-penh-riverside-food",
+    "title": "Phnom Penh food & coffee",
+    "sub": "8 eats, cafés and art, Dec 2026",
+    "group": "phnom-penh-dec",
+    "tab": "🍜 Food"
+  },
+  {
     "slug": "phnom-penh-sights",
     "title": "Phnom Penh sights",
     "sub": "7 sights near Baitong Hotel, Nov 2026",
@@ -66,5 +94,94 @@
     "slug": "hcmc-beaches",
     "title": "Beaches near Ho Chi Minh City",
     "sub": "7 beaches you can reach from Saigon, Dec 2026"
+  },
+  {
+    "slug": "koh-lanta-top-things",
+    "title": "Koh Lanta top things to do",
+    "sub": "9 best days out, Nov 2026",
+    "group": "koh-lanta",
+    "tab": "⭐ Top things"
+  },
+  {
+    "slug": "koh-lanta-sunsets",
+    "title": "Koh Lanta sunsets",
+    "sub": "10 sunset spots, Nov 2026",
+    "group": "koh-lanta",
+    "tab": "🌅 Sunsets"
+  },
+  {
+    "slug": "koh-lanta-rooftops",
+    "title": "Koh Lanta rooftops & high bars",
+    "sub": "5 up-high drinks spots, Nov 2026",
+    "group": "koh-lanta",
+    "tab": "🍸 Rooftops"
+  },
+  {
+    "slug": "koh-lanta-spas",
+    "title": "Koh Lanta spas",
+    "sub": "5 spa spots, Nov 2026",
+    "group": "koh-lanta",
+    "tab": "🌿 Spas"
+  },
+  {
+    "slug": "phuket-airport-stays",
+    "title": "Phuket airport stays",
+    "sub": "8 places near HKT, Nov 2026"
+  },
+  {
+    "slug": "saigon-all",
+    "title": "Saigon: everything",
+    "sub": "All Saigon maps as switchable layers, Nov 2026",
+    "group": "saigon",
+    "tab": "🗺️ All"
+  },
+  {
+    "slug": "hcmc-hipster-areas",
+    "title": "Saigon hipster areas",
+    "sub": "5 cool neighbourhoods, Nov 2026",
+    "group": "saigon",
+    "tab": "🕶️ Hipster areas"
+  },
+  {
+    "slug": "saigon-near-wink",
+    "title": "Cool stuff near Wink Saigon",
+    "sub": "6 spots within ~1 km of Wink, Nov 2026",
+    "group": "saigon",
+    "tab": "🏨 Near Wink"
+  },
+  {
+    "slug": "saigon-music-nov-26-27",
+    "title": "Saigon music: Thu 26 & Fri 27 Nov",
+    "sub": "4 venues, club nights & disco, Nov 2026",
+    "group": "saigon",
+    "tab": "🎧 Music 26–27 Nov"
+  },
+  {
+    "slug": "saigon-usd-cash",
+    "title": "Getting US dollars in Saigon",
+    "sub": "4 places to buy USD cash, Nov 2026",
+    "group": "saigon",
+    "tab": "💵 USD cash"
+  },
+  {
+    "slug": "saigon-sights",
+    "title": "Saigon sights & cool places",
+    "sub": "3 cool places: Burning Monk, Đỗ Phủ, Bánh Xèo 46A",
+    "group": "saigon",
+    "tab": "🏛️ Sights"
+  },
+  {
+    "slug": "saigon-oliver-chi",
+    "title": "Oliver & Chi's Saigon picks",
+    "sub": "6 food, drink & coffee tips from Oliver",
+    "group": "saigon",
+    "tab": "💌 Oliver & Chi"
+  },
+  {
+    "slug": "saigon-markets",
+    "title": "Saigon markets",
+    "sub": "7 markets: electronics, fabric, tailors, clothes",
+    "group": "saigon",
+    "tab": "🛍️ Markets"
   }
 ]

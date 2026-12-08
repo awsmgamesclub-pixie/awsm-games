@@ -1,0 +1,135 @@
+{
+  "title": "Phnom Penh food & coffee",
+  "sub": "Cheap Khmer eats, cafés and a few galleries near the riverside, Dec 2026",
+  "area": "Phnom Penh, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "Your spot by Wat Phnom",
+    "short": "your spot",
+    "ll": [
+      11.57639,
+      104.92571
+    ],
+    "addr": "Khan Daun Penh"
+  },
+  "places": [
+    {
+      "name": "Friends the Restaurant",
+      "area": "Near museum",
+      "ll": [
+        11.5666948,
+        104.9290885
+      ],
+      "notes": [
+        "Training restaurant for street kids, great Khmer tapas",
+        "Closed Mondays"
+      ],
+      "tags": [
+        "Tue–Sun",
+        "good cause"
+      ]
+    },
+    {
+      "name": "Hong Sin",
+      "area": "Street 154",
+      "ll": [
+        11.567927,
+        104.9257934
+      ],
+      "notes": [
+        "Super cheap, tasty fish amok and pork belly"
+      ],
+      "tags": [
+        "$1–5",
+        "local"
+      ]
+    },
+    {
+      "name": "Café Bora",
+      "area": "Near palace",
+      "ll": [
+        11.564134,
+        104.9274537
+      ],
+      "notes": [
+        "Chill café: Khmer iced coffee and amok, rooftop seats"
+      ],
+      "tags": [
+        "coffee"
+      ]
+    },
+    {
+      "name": "Lagràce Café",
+      "area": "Street 178",
+      "ll": [
+        11.5665439,
+        104.9298334
+      ],
+      "notes": [
+        "Cool AC hideout, good coffee and croissants"
+      ],
+      "tags": [
+        "coffee",
+        "laptop"
+      ]
+    },
+    {
+      "name": "Don's Mumbai Chaat",
+      "area": "Riverside",
+      "ll": [
+        11.5698223,
+        104.9296471
+      ],
+      "notes": [
+        "Indian street snacks, pani puri, happy hour 5–8"
+      ],
+      "tags": [
+        "street food"
+      ]
+    },
+    {
+      "name": "B&B Kitchen",
+      "area": "Street 154",
+      "ll": [
+        11.5674294,
+        104.9235357
+      ],
+      "notes": [
+        "Burmese: tea leaf salad and Shan noodles"
+      ],
+      "tags": [
+        "Burmese"
+      ]
+    },
+    {
+      "name": "Sra'Art Gallery",
+      "area": "Sothearos",
+      "ll": [
+        11.5674009,
+        104.9306106
+      ],
+      "notes": [
+        "Small contemporary Cambodian art gallery",
+        "Closed Sun–Mon"
+      ],
+      "tags": [
+        "art",
+        "Tue–Sat"
+      ]
+    },
+    {
+      "name": "Artisans Angkor",
+      "area": "Street 13",
+      "ll": [
+        11.5752205,
+        104.9261037
+      ],
+      "notes": [
+        "Proper handmade Cambodian crafts, near you"
+      ],
+      "tags": [
+        "shop"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "title": "Phnom Penh rooftops & bars",
+  "sub": "Sunset drinks up high near the riverside, Dec 2026",
+  "tip": "Sun sets around 5:45pm in December. Most rooftops open at 4 or 5pm.",
+  "area": "Phnom Penh, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "Your spot by Wat Phnom",
+    "short": "your spot",
+    "ll": [
+      11.57639,
+      104.92571
+    ],
+    "addr": "Khan Daun Penh"
+  },
+  "places": [
+    {
+      "name": "Khmer Funk Sky Bar",
+      "area": "Post Office Square",
+      "ll": [
+        11.5766027,
+        104.9254018
+      ],
+      "notes": [
+        "Top of TRIBE hotel, practically on top of you",
+        "River and Wat Phnom views, Khmer street-food plates, 5★"
+      ],
+      "tags": [
+        "5pm–12am",
+        "views"
+      ]
+    },
+    {
+      "name": "Juniper Gin Bar",
+      "area": "Riverside",
+      "ll": [
+        11.571774,
+        104.9289095
+      ],
+      "notes": [
+        "12 floors up, craft G&Ts and wood-fired pizza",
+        "Happy hour sunset spot"
+      ],
+      "tags": [
+        "4pm–12am",
+        "gin"
+      ]
+    },
+    {
+      "name": "Le Moon Rooftop",
+      "area": "Riverside",
+      "ll": [
+        11.5689975,
+        104.9301825
+      ],
+      "notes": [
+        "Classic river-view rooftop, lively at weekends"
+      ],
+      "tags": [
+        "5pm–12am"
+      ]
+    },
+    {
+      "name": "UP by KVL",
+      "area": "Riverside",
+      "ll": [
+        11.5666603,
+        104.9317161
+      ],
+      "notes": [
+        "Panorama over the Mekong and Royal Palace, live music"
+      ],
+      "tags": [
+        "4pm–12am",
+        "sunset"
+      ]
+    },
+    {
+      "name": "FiveFive Rooftop",
+      "area": "Riverside",
+      "ll": [
+        11.5661962,
+        104.9281461
+      ],
+      "notes": [
+        "Royal Palace view, live music, book a table"
+      ],
+      "tags": [
+        "5pm–1am",
+        "book"
+      ]
+    },
+    {
+      "name": "Sora (Vattanac Tower)",
+      "area": "Daun Penh",
+      "ll": [
+        11.5734276,
+        104.9184948
+      ],
+      "notes": [
+        "37th floor, fanciest view in town",
+        "Smart dress; book ahead"
+      ],
+      "tags": [
+        "5pm–12am",
+        "$$$"
+      ]
+    }
+  ]
+}

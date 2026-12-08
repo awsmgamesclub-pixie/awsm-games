@@ -1,0 +1,193 @@
+{
+  "title": "Phnom Penh sights",
+  "sub": "The big sights around Daun Penh and the riverside, Dec 2026",
+  "tip": "Royal Palace shuts 11am–2pm, so go first thing or after 2. Cover shoulders and knees for the palace and pagodas. Riverside closes to cars on weekend evenings.",
+  "area": "Phnom Penh, Cambodia",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "Your spot by Wat Phnom",
+    "short": "your spot",
+    "ll": [
+      11.57639,
+      104.92571
+    ],
+    "addr": "Khan Daun Penh"
+  },
+  "places": [
+    {
+      "name": "Royal Palace & Silver Pagoda",
+      "area": "Riverside",
+      "ll": [
+        11.563877,
+        104.9312521
+      ],
+      "notes": [
+        "The headline sight: gold Khmer roofs plus the silver-tiled pagoda",
+        "8–11am and 2–5pm only, shoulders and knees covered"
+      ],
+      "tags": [
+        "must-see",
+        "~$10"
+      ],
+      "wiki": "Royal Palace, Phnom Penh"
+    },
+    {
+      "name": "National Museum of Cambodia",
+      "area": "Riverside",
+      "ll": [
+        11.5654881,
+        104.92928
+      ],
+      "notes": [
+        "Red 1920s building packed with Angkor sculpture",
+        "Good warm-up before Angkor; garden courtyard is lovely"
+      ],
+      "tags": [
+        "8am–5pm"
+      ],
+      "wiki": "National Museum of Cambodia"
+    },
+    {
+      "name": "Wat Phnom",
+      "area": "Daun Penh",
+      "ll": [
+        11.5761468,
+        104.9230891
+      ],
+      "notes": [
+        "The hill the city's named after, right by you",
+        "Go early morning for prayers before the crowds; monkeys around"
+      ],
+      "tags": [
+        "7am–7pm",
+        "~$1"
+      ],
+      "wiki": "Wat Phnom"
+    },
+    {
+      "name": "Tuol Sleng (S-21)",
+      "area": "Tuol Svay Prey",
+      "ll": [
+        11.548851,
+        104.9176751
+      ],
+      "notes": [
+        "Khmer Rouge prison in an old school. Heavy but essential",
+        "Get the audio guide"
+      ],
+      "tags": [
+        "8am–5pm",
+        "audio guide"
+      ],
+      "wiki": "Tuol Sleng Genocide Museum"
+    },
+    {
+      "name": "Choeung Ek Killing Fields",
+      "area": "15 km south",
+      "ll": [
+        11.4842451,
+        104.9013585
+      ],
+      "notes": [
+        "Memorial stupa and former orchard, very moving",
+        "Audio guide is excellent. ~40 min tuk-tuk each way"
+      ],
+      "tags": [
+        "8am–5:30pm",
+        "tuk-tuk"
+      ],
+      "wiki": "Choeung Ek"
+    },
+    {
+      "name": "Wat Ounalom",
+      "area": "Riverside",
+      "ll": [
+        11.5683816,
+        104.9298647
+      ],
+      "notes": [
+        "Centre of Cambodian Buddhism, monks everywhere, free and quiet"
+      ],
+      "tags": [
+        "free"
+      ],
+      "wiki": "Wat Ounalom"
+    },
+    {
+      "name": "Phsar Thmey (Central Market)",
+      "area": "Daun Penh",
+      "ll": [
+        11.5695634,
+        104.921002
+      ],
+      "notes": [
+        "Huge yellow Art Deco dome market, food stalls inside",
+        "Easy walk from you"
+      ],
+      "tags": [
+        "7am–5pm"
+      ],
+      "wiki": "Phsar Thmei"
+    },
+    {
+      "name": "Independence Monument",
+      "area": "BKK1",
+      "ll": [
+        11.5563917,
+        104.9282396
+      ],
+      "notes": [
+        "Lotus-tower monument, nice lit up at night"
+      ],
+      "tags": [
+        "free",
+        "24h"
+      ],
+      "wiki": "Independence Monument (Cambodia)"
+    },
+    {
+      "name": "Sisowath Riverside",
+      "area": "Riverside",
+      "ll": [
+        11.570042,
+        104.9303954
+      ],
+      "notes": [
+        "Evening stroll by the Mekong with street carts and locals out"
+      ],
+      "tags": [
+        "sunset",
+        "free"
+      ]
+    },
+    {
+      "name": "Night Market",
+      "area": "Riverside",
+      "ll": [
+        11.5740451,
+        104.9271937
+      ],
+      "notes": [
+        "Riverside food and stalls from 5pm, busiest at weekends"
+      ],
+      "tags": [
+        "5–11pm"
+      ]
+    },
+    {
+      "name": "Toul Tom Poung (Russian Market)",
+      "area": "Toul Tom Poung",
+      "ll": [
+        11.5408118,
+        104.914366
+      ],
+      "notes": [
+        "Covered maze of fabric, antiques, souvenirs and food stalls",
+        "Near S-21; cool cafes and bars around it"
+      ],
+      "tags": [
+        "6am–4:30pm"
+      ]
+    }
+  ]
+}
