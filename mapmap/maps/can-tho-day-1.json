@@ -1,0 +1,132 @@
+{
+  "title": "Can Tho in 2 days (day 1)",
+  "sub": "Sunrise floating market, old town riverside, night market",
+  "tip": "Boats to Cai Rang leave Ninh Kieu wharf from about 5-5:30am; the market is busiest before 8am. Go back to the hotel late morning for a nap. Be at the pedestrian bridge by about 5:15pm for sunset, it lights up after dark.",
+  "area": "Can Tho, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Ninh Kieu Wharf",
+      "area": "Ninh Kieu",
+      "ll": [
+        10.03835,
+        105.78843
+      ],
+      "addr": "Hai Ba Trung, Tan An",
+      "notes": [
+        "Grab a boat here for the floating market, around 5:30am",
+        "Haggle, a private boat for 2-3 hours is the norm"
+      ],
+      "tags": [
+        "early",
+        "boat"
+      ],
+      "mode": "boat"
+    },
+    {
+      "name": "Cai Rang Floating Market",
+      "area": "Cai Rang",
+      "ll": [
+        10.005,
+        105.746
+      ],
+      "notes": [
+        "Biggest floating market in the Delta, boats hang their goods on poles",
+        "Get noodle soup and coffee sold from boats"
+      ],
+      "tags": [
+        "must-see",
+        "sunrise"
+      ],
+      "wiki": "Cái Răng Floating Market",
+      "mode": "boat"
+    },
+    {
+      "name": "Can Tho Old Market",
+      "area": "Ninh Kieu",
+      "ll": [
+        10.031503,
+        105.78779
+      ],
+      "addr": "Hai Ba Trung, Tan An",
+      "notes": [
+        "Restored riverside market hall",
+        "Souvenirs, dried fruit, quick look"
+      ],
+      "tags": [
+        "walk"
+      ],
+      "mode": "walk"
+    },
+    {
+      "name": "Ong Pagoda",
+      "area": "Ninh Kieu",
+      "ll": [
+        10.03407,
+        105.78836
+      ],
+      "addr": "32 Hai Ba Trung",
+      "notes": [
+        "Chinese temple from 1894, incense coils hanging from the roof",
+        "Free, 5 min walk along the river"
+      ],
+      "tags": [
+        "free",
+        "temple"
+      ],
+      "mode": "walk"
+    },
+    {
+      "name": "Munirangsyaram Pagoda",
+      "area": "Ninh Kieu",
+      "ll": [
+        10.0336,
+        105.78391
+      ],
+      "addr": "36 Hoa Binh",
+      "notes": [
+        "Khmer Buddhist pagoda, gold and colourful",
+        "Free, quick stop then back for a pool/nap break"
+      ],
+      "tags": [
+        "free",
+        "temple"
+      ],
+      "mode": "walk"
+    },
+    {
+      "name": "Ninh Kieu Pedestrian Bridge",
+      "area": "Ninh Kieu",
+      "ll": [
+        10.032276,
+        105.78818
+      ],
+      "notes": [
+        "Sunset spot over the river",
+        "Colour-changing lights after dark"
+      ],
+      "tags": [
+        "sunset",
+        "free"
+      ],
+      "mode": "walk"
+    },
+    {
+      "name": "Tay Do Night Market",
+      "area": "Ninh Kieu",
+      "ll": [
+        10.031558,
+        105.78754
+      ],
+      "addr": "Hai Ba Trung, by the wharf",
+      "notes": [
+        "Dinner from the stalls, grilled stuff and che",
+        "Right next to the bridge, easy end to the day"
+      ],
+      "tags": [
+        "food",
+        "night"
+      ]
+    }
+  ]
+}

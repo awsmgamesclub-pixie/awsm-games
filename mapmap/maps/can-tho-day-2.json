@@ -1,0 +1,101 @@
+{
+  "title": "Can Tho in 2 days (day 2)",
+  "sub": "Old house, monastery and orchards out west, rooftop drinks",
+  "tip": "Grab or a driver for the day: Binh Thuy house is ~6 km out, the monastery and My Khanh ~15 km. Go in the morning, it gets hot. Book the rooftop for sunset or after dark.",
+  "area": "Can Tho, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Binh Thuy Ancient House",
+      "area": "Binh Thuy",
+      "ll": [
+        10.067,
+        105.7498
+      ],
+      "addr": "144 Bui Huu Nghia",
+      "notes": [
+        "150-year-old French-Vietnamese family villa",
+        "Small entry fee, 30-45 min"
+      ],
+      "tags": [
+        "history",
+        "morning"
+      ],
+      "wiki": "Bình Thủy Ancient House",
+      "mode": "drive"
+    },
+    {
+      "name": "Truc Lam Phuong Nam Zen Monastery",
+      "area": "Phong Dien",
+      "ll": [
+        9.99042,
+        105.70394
+      ],
+      "addr": "My Khanh, Phong Dien",
+      "notes": [
+        "Big peaceful Zen monastery, gardens and halls",
+        "Free, cover knees and shoulders"
+      ],
+      "tags": [
+        "free",
+        "temple",
+        "quiet"
+      ],
+      "mode": "drive"
+    },
+    {
+      "name": "My Khanh Tourist Village",
+      "area": "Phong Dien",
+      "ll": [
+        9.990783,
+        105.706195
+      ],
+      "addr": "335 Lo Vong Cung",
+      "notes": [
+        "Fruit orchards, river village, folk shows",
+        "Lunch here, next door to the monastery"
+      ],
+      "tags": [
+        "lunch",
+        "orchards"
+      ],
+      "mode": "drive"
+    },
+    {
+      "name": "Banh Xeo 7 Toi",
+      "area": "Ninh Kieu",
+      "ll": [
+        10.01017,
+        105.74667
+      ],
+      "addr": "45 Hoang Quoc Viet",
+      "notes": [
+        "Famous crispy banh xeo pancakes, huge plates of herbs",
+        "Cheap, local and busy"
+      ],
+      "tags": [
+        "food",
+        "local"
+      ],
+      "mode": "drive"
+    },
+    {
+      "name": "Sky Bar, Muong Thanh Luxury",
+      "area": "Cai Khe",
+      "ll": [
+        10.042784,
+        105.790036
+      ],
+      "addr": "Khu E1, Con Cai Khe",
+      "notes": [
+        "Rooftop drinks with the whole river and city below",
+        "Best at sunset"
+      ],
+      "tags": [
+        "rooftop",
+        "sunset",
+        "drinks"
+      ]
+    }
+  ]
+}
