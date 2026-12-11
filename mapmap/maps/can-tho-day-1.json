@@ -1,9 +1,18 @@
 {
   "title": "Can Tho in 2 days (day 1)",
   "sub": "Sunrise floating market, old town riverside, night market",
-  "tip": "Boats to Cai Rang leave Ninh Kieu wharf from about 5-5:30am; the market is busiest before 8am. Go back to the hotel late morning for a nap. Be at the pedestrian bridge by about 5:15pm for sunset, it lights up after dark.",
+  "tip": "Everything today is a short walk from Wink. Boats to Cai Rang leave Ninh Kieu wharf (3 min from Wink) from about 5-5:30am; the market is busiest before 8am. Back to Wink late morning for the rooftop pool. Be at the pedestrian bridge by about 5:15pm for sunset.",
   "area": "Can Tho, Vietnam",
   "noteLabel": "Why go",
+  "home": {
+    "name": "Wink Hotel Can Tho",
+    "short": "Wink",
+    "ll": [
+      10.033345,
+      105.786731
+    ],
+    "addr": "14 Phan Dinh Phung, Ninh Kieu"
+  },
   "places": [
     {
       "name": "Ninh Kieu Wharf",

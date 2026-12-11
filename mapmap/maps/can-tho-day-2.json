@@ -1,9 +1,18 @@
 {
   "title": "Can Tho in 2 days (day 2)",
   "sub": "Old house, monastery and orchards out west, rooftop drinks",
-  "tip": "Grab or a driver for the day: Binh Thuy house is ~6 km out, the monastery and My Khanh ~15 km. Go in the morning, it gets hot. Book the rooftop for sunset or after dark.",
+  "tip": "Grab or a driver from Wink for the day: Binh Thuy house is ~6 km out, the monastery and My Khanh ~15 km. Go in the morning, it gets hot. Pool break back at Wink mid-afternoon, then rooftop drinks: Sky Bar for the big view, or Wink's own rooftop pool bar if you can't be bothered.",
   "area": "Can Tho, Vietnam",
   "noteLabel": "Why go",
+  "home": {
+    "name": "Wink Hotel Can Tho",
+    "short": "Wink",
+    "ll": [
+      10.033345,
+      105.786731
+    ],
+    "addr": "14 Phan Dinh Phung, Ninh Kieu"
+  },
   "places": [
     {
       "name": "Binh Thuy Ancient House",
