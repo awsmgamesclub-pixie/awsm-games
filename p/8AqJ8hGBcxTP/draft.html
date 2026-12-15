@@ -443,8 +443,10 @@ const withFlags = t => t.split(/(\s*\u2192\s*)/).map(p => FLAGS[p.trim()] ? FLAG
 const BATCH = 12; let rendered = 0, curDay = -1, curGroup = null, grid = null;
 const m = document.getElementById('m');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const im = e.target;
-  if (im.dataset.srcset) { im.sizes = '(max-width: 600px) 100vw, 500px'; im.srcset = im.dataset.srcset; }
+  if (im.dataset.srcset) { im.sizes = imgSizes(im); im.srcset = im.dataset.srcset; }
   im.src = im.dataset.src; io.unobserve(im); } }), {rootMargin: '2500px 0px'});   // load photos well before they scroll into view
+// small grid squares only need the small file; the stream gets the sharp one
+const imgSizes = im => document.body.classList.contains('compact') && !im.closest('article.big') ? '25vw' : '(max-width: 600px) 100vw, 500px';
 function addBatch() {
   const stop = Math.min(all.length, rendered + BATCH);
   for (; rendered < stop; rendered++) {
@@ -542,6 +544,7 @@ function reflow() {
     const ng = makeGrid(); cards.forEach(a => place(ng, a, a._item)); g.replaceWith(ng);
     if (grid === g) grid = ng;
   });
+  document.querySelectorAll('article img[srcset]').forEach(im => im.sizes = imgSizes(im));
   fillMore();
 }
 addEventListener('resize', reflow);
@@ -559,7 +562,7 @@ gridw.onclick = () => {
 };
 const sentinel = document.getElementById('sentinel');
 function fillMore() {   // keep adding until the end marker is well below the screen (the small grid needs many batches)
-  while (rendered < all.length && sentinel.getBoundingClientRect().top < innerHeight + 3500) addBatch(); }
+  while (rendered < all.length && (document.body.classList.contains('compact') || sentinel.getBoundingClientRect().top < innerHeight + 3500)) addBatch(); }   // the small grid lays out the whole trip at once (pictures still load as you reach them)
 const more = new IntersectionObserver(es => { if (es[0].isIntersecting) fillMore(); }, {rootMargin: '3500px 0px'});
 addBatch(); more.observe(document.getElementById('sentinel'));
 // country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
