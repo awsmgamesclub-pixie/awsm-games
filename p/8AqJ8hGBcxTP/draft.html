@@ -234,10 +234,14 @@
   #gridw svg{width:20px;height:20px}
   @media (max-width:600px){ #rmapw{display:none} #gridw{display:grid} .pick #gridw{display:none}
     .compact .g,.compact .g .col{gap:3px}
+    .compact .g .col{display:grid;grid-template-columns:repeat(12,1fr)}
+    .compact article{grid-column:span 3}
+    .compact article.big,.compact article.phone.big{grid-column:1/-1;padding:8px 8px 0;border-radius:14px;margin:6px 0}
+    .compact article.big .ph{aspect-ratio:auto;border-radius:8px;overflow:hidden}
     .compact article,.compact article.phone{padding:0;border-radius:3px}
     .compact article .ph{aspect-ratio:1;border-radius:0}
-    .compact article img{aspect-ratio:auto!important;height:100%;object-fit:cover}
-    .compact article .meta,.compact article .snd,.compact article .pbadge{display:none}
+    .compact article:not(.big) img{aspect-ratio:auto!important;height:100%;object-fit:cover}
+    .compact article:not(.big) .meta,.compact article:not(.big) .snd,.compact article:not(.big) .pbadge{display:none}
   }
   #cred a{display:block;width:max-content;max-width:100%}   /* old blog link on its own line */
   /* side scrubber: how far through the trip you are; drag it to jump */
@@ -467,7 +471,7 @@ function addBatch() {
     if (!grid) { grid = makeGrid(); daySecs[curDay].appendChild(grid); }
     const a = document.createElement('article');
     const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
-    a.classList.add('phone');   // every card gets the same snapshot frame, so phone vs camera isn't shown
+    a.classList.add('phone'); if (i.video || ((i.note || '').trim() && !AI_CAP.has(i.id))) a.classList.add('big');   /* videos always full width too */   // photos with Rob's own comment show big in the phone grid (not Claude's bird/plant captions)   // every card gets the same snapshot frame, so phone vs camera isn't shown
     a.innerHTML = `<div class="ph"><img alt=""></div><div class="meta"><p></p><div class="det"></div></div>`;
     const im = a.querySelector('img'); im.dataset.src = i.thumb; im.onload = () => im.classList.add('ld'); io.observe(im);
     if (!i.video && i.fw) im.dataset.srcset = `${i.thumb} ${i.tw}w, ${i.full} ${i.fw}w`;
@@ -524,7 +528,8 @@ function autoVid(ph, i) {
 let compact = true;   // phones always open in the small-photo grid
 const isPhone = () => innerWidth <= 600;
 document.body.classList.toggle('compact', compact && isPhone());
-const nCols = () => isPhone() ? (compact ? 4 : 1) : innerWidth < 1000 ? 2 : 3;
+const AI_CAP = new Set(["d2-566", "d2-569", "d2-626", "d2-652", "d2-653", "d2-660", "d2-664", "d3-696", "d3-699", "d3-744", "d3-754", "d5-1007", "d5-1120", "d5-1249", "d5-1273", "d5-1474", "d5-1478", "d5-1497", "d5-1548", "d5-1591", "d5-1978", "d5-2070", "d5-2072", "d5-2079", "d5-2088", "d5-2120", "d5-2236", "d5-2259", "d5-2299", "d5-2329", "d5-2347", "d5-2435", "d5-2444", "d5-2463", "d5-970", "d5-974", "d5-C0010", "p-1033", "p-320", "p-328", "p-540", "q-143", "q-176", "q-1820", "q-2165", "q-2201", "q-2237", "q-2274", "q-2287", "q-2639", "q-2656", "q-2820", "q-326", "q-557", "q-977"]);   // captions Claude wrote (bird and plant IDs), unless Rob has since changed them
+const nCols = () => isPhone() ? 1 : innerWidth < 1000 ? 2 : 3;   // the phone grid is one CSS grid, so captioned photos can take 2x2
 function makeGrid() {
   const g = document.createElement('div'); g.className = 'g'; g._h = [];
   for (let c = 0; c < nCols(); c++) { const col = document.createElement('div'); col.className = 'col'; g.appendChild(col); g._h.push(0); }
@@ -546,7 +551,7 @@ function reflow() {
     if (grid === g) grid = ng;
   });
   document.querySelectorAll('article img[srcset]').forEach(im => im.sizes = imgSizes(im));
-  fillMore();
+  fillMore(); fitRuns();
 }
 addEventListener('resize', reflow);
 // phone: button that switches the photos to a compact 4-across grid and back
@@ -561,9 +566,19 @@ gridw.onclick = () => {
   compact = !compact;
   paintGridw(); reflow(); if (anchor) anchor.scrollIntoView({block: 'start'}); scrollBy(0, -70);
 };
+{ const ab = addBatch; addBatch = function () { ab(); fitRuns(); }; }
 const sentinel = document.getElementById('sentinel');
+function fitRuns() {   // in the phone grid, a short last row of small photos stretches to fill the width
+  document.querySelectorAll('.g .col').forEach(col => {
+    let run = [];
+    const fit = () => { const r = run.length % 4, last = r ? run.slice(-r) : [];
+      run.forEach(a => { a.style.gridColumn = ''; a.querySelector('.ph').style.aspectRatio = ''; });
+      if (!document.body.classList.contains('compact')) { run = []; return; }
+      last.forEach(a => { a.style.gridColumn = 'span ' + 12 / r; a.querySelector('.ph').style.aspectRatio = (4 / r) + ''; });
+      run = []; };
+    [...col.children].forEach(a => { if (a.classList.contains('big')) fit(); else run.push(a); }); fit(); }); }
 function fillMore() {   // keep adding until the end marker is well below the screen (the small grid needs many batches)
-  while (rendered < all.length && (document.body.classList.contains('compact') || sentinel.getBoundingClientRect().top < innerHeight + 3500)) addBatch(); }   // the small grid lays out the whole trip at once (pictures still load as you reach them)
+  while (rendered < all.length && (document.body.classList.contains('compact') || sentinel.getBoundingClientRect().top < innerHeight + 3500)) addBatch(); fitRuns(); }   // the small grid lays out the whole trip at once (pictures still load as you reach them)
 const more = new IntersectionObserver(es => { if (es[0].isIntersecting) fillMore(); }, {rootMargin: '3500px 0px'});
 addBatch(); more.observe(document.getElementById('sentinel'));
 // country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
@@ -742,7 +757,7 @@ function paintLb() { const b = document.getElementById('lbtog'), r = removed.has
 document.getElementById('lbtog').onclick = () => toggle(all[cur].id);
 // ---- Publish (edit link only): writes the changes straight into this page on GitHub (main + staging).
 // Needs a GitHub token that is kept ONLY in this browser (never in the page). Nothing is sent until you confirm.
-const GH_REPO = 'awsmgamesclub-pixie/awsm-games', GH_FILE = 'p/8AqJ8hGBcxTP/index.html'   /* draft.html is now a copy of the live page: its edits publish to the live page */, GH_BRANCHES = ['main', 'staging'];
+const GH_REPO = 'awsmgamesclub-pixie/awsm-games', GH_FILE = 'p/8AqJ8hGBcxTP/index.html', GH_BRANCHES = ['main', 'staging'];
 function notesDeleted() { return (D.notes || []).some(o => !notes.some(n => n.id === o.id && n.text.trim())); }
 const pub = document.getElementById('pub'), pubin = document.getElementById('pubin');
 const ghTok = () => { try { return localStorage.getItem('rr-gh') || ''; } catch (e) { return ''; } };
