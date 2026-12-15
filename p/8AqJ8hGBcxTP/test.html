@@ -588,6 +588,8 @@ scrub.innerHTML = '<div class="fill"></div><div class="th"></div><div class="tip
 const sFill = scrub.querySelector('.fill'), sTh = scrub.querySelector('.th'), sTip = scrub.querySelector('.tip');
 let sDrag = false, sK = 0, sRaf = 0;
 function paintScrub(k) {
+  const hb = document.querySelector('header').getBoundingClientRect().bottom, tb = document.getElementById('top').getBoundingClientRect().bottom;
+  scrub.style.top = Math.max(90, hb + 12, tb + 12) + 'px';   // start below the title and blog link, so they never overlap
   const f = all.length > 1 ? k / (all.length - 1) : 0, h = scrub.clientHeight, y = Math.round(f * h) + 'px';
   sFill.style.height = y; sTh.style.top = y; sTip.style.top = y; sTh.textContent = Math.round(f * 100) + '%';
   const i = all[k]; if (i) { const d = D.days[i.day]; sTip.textContent = withFlags(d.place || d.label) + (d.date ? ' · ' + d.date : ''); }
