@@ -85,16 +85,10 @@ Photos start loading about 2,500px (a few screens) before they scroll into view,
 `img/rob-dance.gif` sits next to the title: a 24×30 pixel Rob (curly hair, shades, olive overshirt, white tee, navy shorts, cream sandals) shown at 2×. It loops through dance, chill (one sip of a cocktail), wildlife (binoculars, a bird flies past), relax (swaying in a hammock between two palms, Zzz) and work (laptop), about 13 seconds in all. It's drawn by a script kept in the project files (`rob-sprite/make2.py`). It sits in the header, so it scrolls away with the page (it is not sticky).
 Pixel Rob is also the favicon (`img/favicon-32.png`, `img/favicon-64.png`), the home-screen icon (`img/apple-touch-icon.png`, `img/icon-512.png`) and the link-share picture (`img/og.png`, 1200×630, set with the og:/twitter: tags in the head). These are still frames from the dance; previews in chat apps can take a while to refresh because they cache old link previews.
 
-## Background route map (WIP)
-`map.js` draws a very faint pixel-style map behind the photos (a fixed canvas, `#rmap`). As you scroll, it pans and zooms gently to where that day's photos were taken and draws the route in the accent colour; the rest of the trip shows as a faint dashed line. Scrolling down goes back in time (the feed is newest first), and over the last screen it flies back to Dubai and Amsterdam.
-- **Places are approximate:** the photos carry no GPS, so `STOPS` at the top of `map.js` maps each day `key` to `[lat, lon, label]` stops (oldest first), guessed from captions and the photos. Edit them there. A new day with no entry stays at the last known place.
-- Land outlines are baked into `map.js` from Natural Earth (public domain; 10m detail around Thailand/Vietnam/Cambodia, 110m elsewhere), so nothing is fetched from other sites.
-- The small "🗺️ WIP" pill bottom left switches the map off or on for that browser (`localStorage` `rr-map`). It's hidden on the edit link.
-
-## Draft page: `draft.html` (oldest first)
-A separate copy of the page for the next big update; the live `index.html` is untouched until Rob says go live.
-- Open it at `.../p/8AqJ8hGBcxTP/draft.html` (edit link: `draft.html?edit`). Its Publish/autosave write to `draft.html` (GH_FILE follows the page's file name), and its phone-side edits are kept separately from the live page's.
-- Days run oldest first (`"order": "oldest"` in the data), starting from Amsterdam, and it has a red DRAFT badge.
-- New: 278 picks from 28 Nov to 14 Dec (camera set 5 as `d5-*`, phone as `q-*`, friend shots and tiny planets as `f-*`), one day each, in time order. Categories were guessed from the shortlist descriptions; captions are empty for Rob to write.
-- Items can carry `"ll": [lat, lon]` (from the phones' GPS; camera and friend shots take the nearest phone shot in time). The draft's map (`map-draft.js`) follows those photo by photo, zooming in around Angkor; older days still use `STOPS`.
-- Going live: copy `draft.html` to `index.html` and `map-draft.js` to `map.js` (fix the script tag), take out the DRAFT badge and the `<title>` prefix.
+## Background route map
+`map.js` draws a very faint pixel-style map behind the photos (a fixed canvas, `#rmap`). As you scroll it pans and zooms to where the photos were taken and draws the route in the accent colour; the rest of the trip shows as a faint dashed line. Days run oldest first (`"order": "oldest"` in the data).
+- Items can carry `"ll": [lat, lon]` (phone GPS; camera and friend shots took the nearest phone shot in time), and the map follows those photo by photo, zooming in around Angkor. Days without `ll` use `STOPS` at the top of `map.js` (guessed from captions; edit them there). A new day with neither stays at the last known place. Place labels come from the small `GAZ` list in `map.js`.
+- Land outlines are baked in from Natural Earth (public domain), so nothing is fetched from other sites.
+- The small 🗺️ pill bottom left switches the map off or on for that browser (`localStorage` `rr-map`). It's hidden on the edit link.
+- Country titles are big, centred and get a flag (`FLAGS` / `withFlags` in index.html).
+- `draft.html` was the draft for this version (shipped 15 Dec 2026); it now just redirects to the page.

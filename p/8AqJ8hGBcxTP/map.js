@@ -1,9 +1,9 @@
-// Faint background route map (WIP). Pans and draws the trip route as you scroll.
+// Faint background route map. Pans and draws the trip route as you scroll.
 // Places are approximate (the photos have no GPS); edit STOPS below to fix them.
 // Each day key gets one or more stops, oldest first: [lat, lon, label].
 (() => {
 const STOPS = {
-  m20261112: [[52.31, 4.76, 'Amsterdam'], [25.25, 55.36, 'Dubai']],
+  m20261112: [[52.31, 4.76, 'Amsterdam']],
   m20261113: [[7.89, 98.30, 'Phuket']], m20261114: [[7.89, 98.30, 'Phuket']], m20261116: [[7.89, 98.30, 'Phuket']],
   m20261117: [[7.89, 98.30, 'Phuket']],
   m20261118: [[8.03, 98.82, 'Ao Nang']], m20261119: [[8.03, 98.82, 'Ao Nang']],
@@ -26,40 +26,55 @@ dec(LAND.w, .1); dec(LAND.r, .01);
 
 const cv = document.createElement('canvas'); cv.id = 'rmap'; cv.setAttribute('aria-hidden', 'true');
 document.body.prepend(cv); const cx = cv.getContext('2d');
-const pill = document.createElement('button'); pill.id = 'rmapw'; pill.title = 'Background route map (work in progress). Tap to switch it off or on.';
+const pill = document.createElement('button'); pill.id = 'rmapw'; pill.title = 'Background route map. Tap to switch it off or on.';
 document.body.appendChild(pill);
 let on = localStorage.getItem(KEY) !== 'off';
-function paintPill() { pill.textContent = (on ? '🗺️' : '🗺️ off') + ' WIP'; cv.style.display = on ? '' : 'none'; pill.classList.toggle('off', !on); }
+function paintPill() { pill.textContent = on ? '🗺️' : '🗺️ off'; cv.style.display = on ? '' : 'none'; pill.classList.toggle('off', !on); }
 pill.onclick = () => { on = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} paintPill(); dirty = true; };
 paintPill();
 
-// stops in scroll order (newest first), each tied to a day
+// stops in page order. Photos with their own GPS (ll) make their own stops; older days use STOPS above
+const chrono = D.order === 'oldest';
+const GAZ = [[11.562, 104.922, 'Phnom Penh'], [13.360, 103.857, 'Siem Reap'], [13.412, 103.866, 'Angkor Wat'], [13.441, 103.859, 'Bayon'],
+  [13.435, 103.889, 'Ta Prohm'], [13.435, 103.921, 'Pre Rup'], [13.463, 103.895, 'Neak Pean'], [13.462, 103.873, 'Preah Khan'],
+  [13.446, 103.920, 'East Mebon'], [13.430, 103.900, 'Srah Srang'], [13.098, 103.200, 'Battambang'], [11.077, 106.175, 'Border'],
+  [10.900, 105.183, 'Border'], [10.573, 105.048, 'Tra Su'], [10.033, 105.786, 'Can Tho'], [10.001, 105.744, 'Cai Rang'], [10.776, 106.700, 'Saigon']];
+const nameAt = (la, lo) => { let b = null, bd = .03; GAZ.forEach(g => { const d = Math.hypot(g[0] - la, g[1] - lo); if (d < bd) { bd = d; b = g[2]; } }); return b; };
 function stopsFor(di) { const d = D.days[di]; let s = STOPS[d.key];
-  if (!s) { for (let k = di + 1; k < D.days.length && !s; k++) s = STOPS[D.days[k].key]; }   // new day with no stop yet: stay at the last known place
+  for (let k = chrono ? di - 1 : di + 1; !s && k >= 0 && k < D.days.length; k += chrono ? -1 : 1) {   // a day with no place yet stays at the last known one
+    const o = D.days[k], ll = o.items.filter(x => x.ll).pop(); s = STOPS[o.key] || (ll && [[ll.ll[0], ll.ll[1], '']]); }
   return s || []; }
-function seqNow() { const out = [];
-  daySecs.forEach((sec, di) => { if (!sec) return; const s = stopsFor(di).slice().reverse();
-    s.forEach((st, j) => { const prev = out[out.length - 1];
-      if (prev && prev.lat === st[0] && prev.lon === st[1]) { prev.secs.push([sec, (j + .5) / s.length]); return; }
-      out.push({lat: st[0], lon: st[1], label: st[2], p: P(st[0], st[1]), secs: [[sec, (j + .5) / s.length]]}); }); });
+let dots = [];
+function seqNow() { const out = []; dots = [];
+  const add = (la, lo, label, anchor) => { const prev = out[out.length - 1];
+    if (prev && Math.hypot(prev.lat - la, prev.lon - lo) < .025) { prev.anchors.push(anchor); return; }
+    out.push({lat: la, lon: lo, label, p: P(la, lo), anchors: [anchor]}); };
+  daySecs.forEach((sec, di) => { if (!sec) return; const d = D.days[di];
+    if (d.items.some(x => x.ll)) { let last = null;
+      d.items.forEach(x => { const el = document.getElementById('c' + x.id); if (!el) return; const ll = x.ll || last; if (!ll) return; last = ll;
+        dots.push(P(ll[0], ll[1])); add(ll[0], ll[1], nameAt(ll[0], ll[1]), [el, .5]); });
+      if (last) return; }
+    let s = stopsFor(di).slice(); if (!chrono) s.reverse();
+    s.forEach((st, j) => add(st[0], st[1], st[2], [sec, (j + .5) / s.length])); });
+  out.forEach((e, k) => { const n = [out[k - 1], out[k + 1]].filter(Boolean).map(o => Math.hypot(o.p[0] - e.p[0], o.p[1] - e.p[1]));
+    e.w = e.lon < 70 ? WIDE : Math.max(.6, Math.min(NEAR, 3.2 * Math.min(...n.concat([NEAR])))); });
   return out; }
 const WIDE = 30, NEAR = 5;   // view width in degrees of longitude
-const vw = st => st.lon < 70 ? WIDE : NEAR;
+const vw = st => st.w;
 // each leg is a gentle arc (quadratic curve)
 function ctrl(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], k = .18; return [(a[0] + b[0]) / 2 - dy * k, (a[1] + b[1]) / 2 + dx * k]; }
 const qb = (a, c, b, t) => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]];
 const ease = t => t * t * (3 - 2 * t);
 
 let seq = [], target = null, cam = null, dirty = true, raf = 0, lastT = 0;
-function anchorY(e) { // page y of a stop: the middle of its run of day sections
-  const r0 = e.secs[0][0].getBoundingClientRect(), r1 = e.secs[e.secs.length - 1][0].getBoundingClientRect();
-  if (e.secs.length === 1) return r0.top + r0.height * e.secs[0][1];
-  return (r0.top + r1.bottom) / 2; }
+function anchorY(e) { // screen y of a stop: the middle of its photos (or its share of the day section)
+  const ys = e.anchors.map(([el, f]) => { const r = el.getBoundingClientRect(); return r.top + r.height * f; }); return (Math.min(...ys) + Math.max(...ys)) / 2; }
 function compute() {
   seq = seqNow(); if (!seq.length) return null;
   // the reading line sits 45% down the screen, and slides to the bottom over the last screen of scrolling so the first days are reached too
   const rem = document.documentElement.scrollHeight - innerHeight - scrollY, end = Math.max(0, 1 - rem / innerHeight);
-  const ys = seq.map(anchorY), line = rem <= 2 ? Infinity : innerHeight * (.45 + .6 * end);
+  const ys = seq.map(anchorY); for (let k = 1; k < ys.length; k++) ys[k] = Math.max(ys[k], ys[k - 1] + 1);
+  const line = rem <= 2 ? Infinity : innerHeight * (.45 + .6 * end);
   let i = 0; while (i < seq.length - 1 && ys[i + 1] < line) i++;
   let t = 0; if (i < seq.length - 1 && ys[i] < line) t = Math.min(1, (line - ys[i]) / Math.max(1, ys[i + 1] - ys[i]));
   if (ys[0] >= line) t = 0;
@@ -90,12 +105,14 @@ function draw() {
   if (cam.i < seq.length - 1 && cam.e > 0) { const a = seq[cam.i].p, b = seq[cam.i + 1].p, c = ctrl(a, b), n = 24; const m = Math.ceil(n * cam.e);
     for (let j = 1; j <= m; j++) { const q = T(qb(a, c, b, Math.min(cam.e, j / n))); cx.lineTo(q[0], q[1]); } }
   cx.stroke();
+  // every photo's spot, as a faint pixel
+  cx.fillStyle = 'rgba(255,255,255,.35)'; cx.globalAlpha = .5; dots.forEach(d => { const p = T(d); if (p[0] > -2 && p[0] < W + 2 && p[1] > -2 && p[1] < H + 2) cx.fillRect(Math.round(p[0]), Math.round(p[1]), 1, 1); });
   // stops and labels
   cx.globalAlpha = .45; cx.font = '600 6px system-ui,sans-serif'; cx.textBaseline = 'middle';
-  const seen = new Set();
+  const seen = new Set(), placed = [];
   seq.forEach((e, k) => { const p = T(e.p); if (p[0] < -40 || p[0] > W + 40 || p[1] < -10 || p[1] > H + 10) return;
-    const done = k <= cam.i; cx.fillStyle = done ? acc : 'rgba(255,255,255,.5)'; cx.fillRect(Math.round(p[0]) - 1, Math.round(p[1]) - 1, 2, 2);
-    if (e.label && !seen.has(e.label)) { seen.add(e.label); cx.fillStyle = done ? acc : 'rgba(255,255,255,.55)'; cx.fillText(e.label, Math.round(p[0]) + 3, Math.round(p[1])); } });
+    const done = chrono ? k <= cam.i : k <= cam.i; cx.fillStyle = done ? acc : 'rgba(255,255,255,.5)'; cx.fillRect(Math.round(p[0]) - 1, Math.round(p[1]) - 1, 2, 2);
+    if (e.label && !seen.has(e.label) && !placed.some(q => Math.abs(q[0] - p[0]) < 40 && Math.abs(q[1] - p[1]) < 8)) { seen.add(e.label); placed.push(p); cx.fillStyle = done ? acc : 'rgba(255,255,255,.55)'; cx.fillText(e.label, Math.round(p[0]) + 3, Math.round(p[1])); } });
   // you are here: a soft pulsing dot
   const h = T([cam.x, cam.y]), pulse = (Math.sin(performance.now() / 600) + 1) / 2;
   cx.globalAlpha = .18 + .14 * pulse; cx.fillStyle = acc; cx.beginPath(); cx.arc(h[0], h[1], 2.5 + 1.5 * pulse, 0, 7); cx.fill();
