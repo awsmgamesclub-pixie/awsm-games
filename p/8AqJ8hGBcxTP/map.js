@@ -3,7 +3,7 @@
 // Each day key gets one or more stops, oldest first: [lat, lon, label].
 (() => {
 const STOPS = {
-  m20261112: [[52.31, 4.76, 'Amsterdam']],
+  m20261112: [[52.31, 4.76, 'Amsterdam'], [25.25, 55.36, 'Dubai']],
   m20261113: [[7.89, 98.30, 'Phuket']], m20261114: [[7.89, 98.30, 'Phuket']], m20261116: [[7.89, 98.30, 'Phuket']],
   m20261117: [[7.89, 98.30, 'Phuket']],
   m20261118: [[8.03, 98.82, 'Ao Nang']], m20261119: [[8.03, 98.82, 'Ao Nang']],
