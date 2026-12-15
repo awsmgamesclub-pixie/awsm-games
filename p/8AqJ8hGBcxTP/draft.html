@@ -44,7 +44,7 @@
   #place:focus{outline:none}
   body{overflow-x:hidden} header p{overflow-wrap:anywhere}
   .day{scroll-margin-top:70px}
-  .day>h2,.ctitle{font-size:26px;margin:34px 0 10px}
+  .day>h2,.ctitle{font-size:clamp(34px,7vw,52px);line-height:1.15;text-align:center;margin:56px 0 22px}
   .day:not(:has(>h2)){margin-top:12px}
   input.ctin{display:block;width:100%;min-height:48px;background:#1a1a1a;color:var(--fg);border:1px dashed #555;border-radius:10px;padding:8px 12px;font:700 22px system-ui;box-sizing:border-box}
   .ctwrap{margin:30px 0 10px} .ctwrap .qdel{margin-top:8px;border:0;border-radius:8px;padding:8px 12px;font:600 13px system-ui;cursor:pointer;background:#333;color:#fff}
@@ -415,6 +415,10 @@ function tapOrHeart(el, e, id, single) {
   if (tapT && tapEl === el) { clearTimeout(tapT); tapT = null; heart(id, e.clientX, e.clientY); return; }
   clearTimeout(tapT); tapEl = el; tapT = setTimeout(() => { tapT = null; single(); }, 280); }
 
+// country titles get a flag in front of each place name
+const FLAGS = {Thailand: '\uD83C\uDDF9\uD83C\uDDED', Phuket: '\uD83C\uDDF9\uD83C\uDDED', Vietnam: '\uD83C\uDDFB\uD83C\uDDF3', Cambodia: '\uD83C\uDDF0\uD83C\uDDED',
+  Amsterdam: '\uD83C\uDDF3\uD83C\uDDF1', Netherlands: '\uD83C\uDDF3\uD83C\uDDF1', Dubai: '\uD83C\uDDE6\uD83C\uDDEA'};
+const withFlags = t => t.split(/(\s*\u2192\s*)/).map(p => FLAGS[p.trim()] ? FLAGS[p.trim()] + ' ' + p : p).join('');
 // ---- infinite scroll: render cards in batches as the reader nears the bottom
 const BATCH = 12; let rendered = 0, curDay = -1, curGroup = null, grid = null;
 const m = document.getElementById('m');
@@ -428,7 +432,7 @@ function addBatch() {
     if (i.day !== curDay) {
       curDay = i.day; curGroup = null; const d = D.days[curDay];
       const sec = document.createElement('section'); sec.className = 'day'; sec.id = 'day' + (curDay + 1);
-      if (grpOf[curDay] === curDay) { sec.innerHTML = '<h2></h2>'; sec.querySelector('h2').textContent = d.place || d.label; }
+      if (grpOf[curDay] === curDay) { sec.innerHTML = '<h2></h2>'; sec.querySelector('h2').textContent = withFlags(d.place || d.label); }
       m.appendChild(sec); daySecs[curDay] = sec;
       sec.appendChild(addBtn(d.key)); notesAfter(d.key).forEach(n => sec.appendChild(quoteEl(n)));
     }
