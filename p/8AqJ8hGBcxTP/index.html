@@ -223,6 +223,11 @@
   .cm .on img{width:40px;height:40px;object-fit:cover;border-radius:6px}
   #canonw{display:flex;align-items:center;gap:10px;color:#ccc;font-size:15px;cursor:pointer;min-height:36px;margin-top:-2px}
   #cform #cpriv{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none}
+  /* faint background route map (map.js, WIP) */
+  #rmap{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
+  #rmapw{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:4;border:1px solid #333;border-radius:999px;
+         background:rgba(17,17,17,.7);color:var(--mut);font:600 11px system-ui;padding:5px 9px;cursor:pointer;opacity:.75}
+  #rmapw.off{opacity:.45} .pick #rmapw{display:none}
 </style>
 </head>
 <body>
@@ -1019,5 +1024,6 @@ async function cStart() {
 }
 cStart();
 </script>
+<script src="map.js" defer></script>
 </body>
 </html>

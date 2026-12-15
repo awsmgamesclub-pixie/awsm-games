@@ -84,3 +84,9 @@ Photos start loading about 2,500px (a few screens) before they scroll into view,
 ## Pixel Rob
 `img/rob-dance.gif` sits next to the title: a 24×30 pixel Rob (curly hair, shades, olive overshirt, white tee, navy shorts, cream sandals) shown at 2×. It loops through dance, chill (one sip of a cocktail), wildlife (binoculars, a bird flies past), relax (swaying in a hammock between two palms, Zzz) and work (laptop), about 13 seconds in all. It's drawn by a script kept in the project files (`rob-sprite/make2.py`). It sits in the header, so it scrolls away with the page (it is not sticky).
 Pixel Rob is also the favicon (`img/favicon-32.png`, `img/favicon-64.png`), the home-screen icon (`img/apple-touch-icon.png`, `img/icon-512.png`) and the link-share picture (`img/og.png`, 1200×630, set with the og:/twitter: tags in the head). These are still frames from the dance; previews in chat apps can take a while to refresh because they cache old link previews.
+
+## Background route map (WIP)
+`map.js` draws a very faint pixel-style map behind the photos (a fixed canvas, `#rmap`). As you scroll, it pans and zooms gently to where that day's photos were taken and draws the route in the accent colour; the rest of the trip shows as a faint dashed line. Scrolling down goes back in time (the feed is newest first), and over the last screen it flies back to Dubai and Amsterdam.
+- **Places are approximate:** the photos carry no GPS, so `STOPS` at the top of `map.js` maps each day `key` to `[lat, lon, label]` stops (oldest first), guessed from captions and the photos. Edit them there. A new day with no entry stays at the last known place.
+- Land outlines are baked into `map.js` from Natural Earth (public domain; 10m detail around Thailand/Vietnam/Cambodia, 110m elsewhere), so nothing is fetched from other sites.
+- The small "🗺️ WIP" pill bottom left switches the map off or on for that browser (`localStorage` `rr-map`). It's hidden on the edit link.
