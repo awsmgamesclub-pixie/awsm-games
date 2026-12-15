@@ -239,6 +239,16 @@
     .compact article img{aspect-ratio:auto!important;height:100%;object-fit:cover}
     .compact article .meta,.compact article .snd,.compact article .pbadge{display:none}
   }
+  /* side scrubber: how far through the trip you are; drag it to jump */
+  #scrub{position:fixed;right:max(2px,env(safe-area-inset-right));top:90px;bottom:max(70px,env(safe-area-inset-bottom));width:30px;z-index:6;touch-action:none;cursor:pointer}
+  #scrub::before{content:"";position:absolute;right:8px;top:0;bottom:0;width:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+  #scrub .fill{position:absolute;right:8px;top:0;width:3px;border-radius:2px;background:var(--acc);opacity:.6}
+  #scrub .th{position:absolute;right:0;transform:translateY(-50%);background:rgba(17,17,17,.88);border:1px solid var(--acc);color:var(--acc);
+             font:700 11px system-ui;padding:3px 6px;border-radius:999px;white-space:nowrap;pointer-events:none}
+  #scrub .tip{display:none;position:absolute;right:46px;transform:translateY(-50%);background:rgba(17,17,17,.92);border:1px solid #444;color:#eee;
+              font:600 13px system-ui;padding:6px 10px;border-radius:10px;white-space:nowrap;pointer-events:none}
+  #scrub.sdrag .tip{display:block} #scrub.sdrag .th{background:var(--acc);color:#111}
+  .pick #scrub,#lb.on~#scrub{display:none}
 </style>
 </head>
 <body>
@@ -549,6 +559,38 @@ const more = new IntersectionObserver(es => { if (es[0].isIntersecting && render
 addBatch(); more.observe(document.getElementById('sentinel'));
 // country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
 let jumping = 0;
+// ---- side scrubber: % through the trip (by photo), drag it to jump anywhere
+const scrub = document.createElement('div'); scrub.id = 'scrub';
+scrub.innerHTML = '<div class="fill"></div><div class="th"></div><div class="tip"></div>'; document.body.appendChild(scrub);
+const sFill = scrub.querySelector('.fill'), sTh = scrub.querySelector('.th'), sTip = scrub.querySelector('.tip');
+let sDrag = false, sK = 0, sRaf = 0;
+function paintScrub(k) {
+  const f = all.length > 1 ? k / (all.length - 1) : 0, h = scrub.clientHeight, y = Math.round(f * h) + 'px';
+  sFill.style.height = y; sTh.style.top = y; sTip.style.top = y; sTh.textContent = Math.round(f * 100) + '%';
+  const i = all[k]; if (i) { const d = D.days[i.day]; sTip.textContent = withFlags(d.place || d.label) + (d.date ? ' · ' + d.date : ''); }
+}
+function scrubFromPage() {   // the photo at the reading line (40% down the screen) sets the position
+  sRaf = 0; if (sDrag || !all.length) return;
+  let k = -1;
+  if (rendered >= all.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 8) k = all.length - 1;
+  else for (const x of [.5, .3, .7]) { const el = document.elementFromPoint(innerWidth * x, innerHeight * .4), a = el && el.closest && el.closest('article'); if (a && a._k != null) { k = a._k; break; } }
+  if (k < 0) { const arts = document.querySelectorAll('article'); let best = null; for (const a of arts) { if (a.getBoundingClientRect().top < innerHeight * .4) best = a; else break; } k = best ? best._k : 0; }
+  sK = k; paintScrub(k);
+}
+addEventListener('scroll', () => { if (!sRaf) sRaf = requestAnimationFrame(scrubFromPage); }, {passive: true});
+addEventListener('resize', () => paintScrub(sK));
+function scrubTo(e) {
+  const r = scrub.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+  const k = Math.round(f * (all.length - 1)); if (k === sK && e.type !== 'pointerdown') return; sK = k; paintScrub(k);
+  while (rendered <= k && rendered < all.length) addBatch();
+  const a = document.getElementById('c' + all[k].id);
+  if (a) { jumping = 0; scrollTo(0, a.getBoundingClientRect().top + scrollY - innerHeight * .4 + 10); }
+}
+scrub.addEventListener('pointerdown', e => { e.preventDefault(); sDrag = true; scrub.classList.add('sdrag'); try { scrub.setPointerCapture(e.pointerId); } catch (x) {} scrubTo(e); });
+scrub.addEventListener('pointermove', e => { if (sDrag) scrubTo(e); });
+const sEnd = () => { if (!sDrag) return; sDrag = false; scrub.classList.remove('sdrag'); };
+scrub.addEventListener('pointerup', sEnd); scrub.addEventListener('pointercancel', sEnd);
+setTimeout(scrubFromPage, 300);
 nav.addEventListener('change', () => { const di = +nav.value;
   while (!daySecs[di] && rendered < all.length) addBatch();
   jumping = Date.now(); daySecs[di].scrollIntoView({behavior: 'smooth'}); });
