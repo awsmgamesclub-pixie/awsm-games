@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ParkBee Type Generator (temporary)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .demo{background:#000;border-radius:10px;border:1px solid var(--line);position:relative;overflow:hidden}
+  .demo svg{display:block;width:100%;height:auto}
+  .demo button{position:absolute;right:14px;bottom:14px;background:var(--yellow);color:#241f21;border:0;border-radius:99px;padding:9px 18px;font:600 13px inherit;cursor:pointer}
+  .demo .cap{position:absolute;left:16px;bottom:16px;font:12px var(--mono);color:#8a8580}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="temp">Temporary page</span><a href="index.html">Overview</a><a href="type-generator.html" aria-current="page">Type Generator</a><a href="captain-conform.html">Captain Conform</a><a href="qc-contact-sheets.html">QC Contact Sheets</a></div>
+  <h1>ParkBee Type Generator</h1>
+  <p class="lede">A panel inside After Effects. Type in the copy and press <b>Build Text</b>. You get a finished comp: the brand type set correctly, each word animated in, and the blue P logo dropped in place. A job that took twenty minutes by hand now takes one click, and it comes out the same every time.</p>
+  <div class="facts">
+    <div><b>1 click</b><span>copy in, finished comp out</span></div>
+    <div><b>23</b><span>settings, all saved with the comp</span></div>
+    <div><b>Presets</b><span>one per format: DOOH, META, YT…</span></div>
+    <div><b>Grab</b><span>reads any built comp back into the panel</span></div>
+  </div>
+
+  <h2>What it makes</h2>
+  <p>This is the animation the tool builds, replayed in the browser from the same numbers: 25 fps, each word slides 64 px and its letters turn from 12°, 6-frame stagger, and the P badge drops with its word.</p>
+  <div class="demo">
+    <svg id="type" viewBox="-92.46 -302.81 870 538" xmlns="http://www.w3.org/2000/svg"></svg>
+    <span class="cap">Browser replay. The real comp uses Covik Sans Mono Black.</span>
+    <button id="replay">Replay</button>
+  </div>
+
+  <h2>Quick guide: the settings you'll use most</h2>
+  <p>You only need ten controls day to day. Everything else stays on the house defaults.</p>
+  <figure><img src="img/type-generator-quick-guide.jpg" alt="Quick guide: the panel with the ten most-used settings outlined in blue and explained in numbered cards"><figcaption>Click to open full size.</figcaption></figure>
+
+  <h2>How the settings work: every control</h2>
+  <p>The panel in ANIMATED mode, so every setting is active. Left side: what to write and how it looks. Right side: the logo swap and the buttons.</p>
+  <figure><img src="img/type-generator-settings.jpg" alt="Full settings diagram: all 23 controls of the Type Generator numbered and explained"><figcaption>Click to open full size.</figcaption></figure>
+
+  <h2>The system behind the settings</h2>
+  <div class="grid2">
+    <div class="card"><h3><span class="n">1</span>Copy and layout</h3><p><b>Mode</b> picks the animation: ANIMATED (words slide in one by one) or SUBTLE MOTION (all the type is on screen and only the P moves). <b>Name</b> files each build under <code>Animated_Text/&lt;Name&gt;</code>. <b>Text</b> is the copy: press Return for each new line. It is set in capitals automatically.</p></div>
+    <div class="card"><h3><span class="n">2</span>Type</h3><p>Font, Size and Leading default to the house spec: Covik Sans Mono Black at 90.1 / 77.1. <b>Colour</b> is one click for ParkBee Black or off-white. <b>Border</b> adds an equal margin round the comp. The top-left corner stays fixed, so every comp lines up with the others.</p></div>
+    <div class="card"><h3><span class="n">3</span>Animation</h3><p>Everything is counted in frames. <b>Slide X / Rotate</b> set where each word starts. <b>Travel</b> is how long a word takes to land, <b>Stagger</b> is the gap between words, and <b>Line gap</b> adds a pause before each new line. Tick <b>Fit to … seconds</b> and the tool works all three out for you.</p></div>
+    <div class="card"><h3><span class="n">4</span>Character swap</h3><p>One P in the copy is replaced by the animated <code>Character_P</code> comp, and the rest of the line closes up against it. <b>Nudge X / Y</b> were measured against the final renders, so leave them as they are.</p></div>
+    <div class="card"><h3><span class="n">5</span>Saving and reusing</h3><p>Any setting you change is added to the end of the comp name. The full settings are stored in the comp's Comment, so <b>Grab</b> can read any built comp back into the panel. <b>Save Preset / Load Preset</b> keeps a named file for each format.</p></div>
+    <div class="card"><h3><span class="n">6</span>Why it was worth building</h3><p>Covik Sans Mono isn't actually monospaced: I, i, l and full stops are half-width, and W and M are one and a half. Spacing it by hand drifted every time. The script measures each letter, so the layout matches the approved design to the pixel.</p></div>
+  </div>
+
+  <h2>How to use it</h2>
+  <ol class="steps">
+    <li>In After Effects choose <b>File › Scripts › Run Script File…</b> and pick <code>Parkbee_Type_Generator_V3_DELIVERY.jsx</code>.</li>
+    <li>Load the preset for your format (for example <code>DOOH_16x9</code>), or set <b>Name</b> yourself.</li>
+    <li>Type or paste the copy into <b>Text</b>, pressing Return for each new line. Pick a <b>Colour</b>.</li>
+    <li>Need an exact length? Tick <b>Fit to</b> and enter the seconds, or build at the house timing and time-stretch the comp.</li>
+    <li>Press <b>Build Text</b>. The new comp appears in <code>Animated_Text/&lt;Name&gt;</code>, ready to drop into a master.</li>
+    <li>To change a comp you've already built, select it in the Project panel and press <b>Grab</b>. Its settings and copy come back into the panel, ready to change and build again.</li>
+  </ol>
+</div>
+
+<script>
+var SPEC={"size":90.1,"colour":"#EAEAEA","slideX":64,"rotation":12,"travel":5,"fps":25,"total":60,"words":[{"t0":1,"chars":[["A",59.54,0,86.57],["R",113.6,0,140.63],["K",167.66,0,194.69],["E",221.72,0,248.75],["E",275.78,0,302.81],["R",329.84,0,356.87]]},{"t0":7,"chars":[["O",410.93,0,437.96],["P",464.99,0,492.02]]},{"t0":19,"chars":[["S",0,77.1,27.03],["T",54.06,77.1,81.09],["R",108.12,77.1,135.15],["A",162.18,77.1,189.21],["A",216.24,77.1,243.27],["T",270.3,77.1,297.33]]},{"t0":25,"chars":[["Z",351.39,77.1,378.42],["O",405.45,77.1,432.48],["N",459.51,77.1,486.54],["D",513.57,77.1,540.6],["E",567.63,77.1,594.66],["R",621.69,77.1,648.72]]},{"t0":37,"chars":[["S",0,154.2,27.03],["E",54.06,154.2,81.09],["R",108.12,154.2,135.15],["V",162.18,154.2,189.21],["I",216.24,154.2,229.75],["C",243.27,154.2,270.3],["E",297.33,154.2,324.36]]},{"t0":43,"chars":[["K",378.42,154.2,405.45],["O",432.48,154.2,459.51],["S",486.54,154.2,513.57],["T",540.6,154.2,567.63],["E",594.66,154.2,621.69],["N",648.72,154.2,675.75]]}],"badge":{"x":-12.46,"y":-222.81,"w":72,"h":229}};
+function bez(x1,y1,x2,y2){function A(a,b){return 1-3*b+3*a}function B(a,b){return 3*b-6*a}function C(a){return 3*a}function f(t,a,b){return((A(a,b)*t+B(a,b))*t+C(a))*t}function s(t,a,b){return 3*A(a,b)*t*t+2*B(a,b)*t+C(a)}return function(x){if(x<=0)return 0;if(x>=1)return 1;var t=x;for(var i=0;i<8;i++){var d=s(t,x1,x2);if(!d)break;t-=(f(t,x1,x2)-x)/d}return f(t,y1,y2)}}
+var EASE=bez(.2,0,.18,1),NS="http://www.w3.org/2000/svg",svg=document.getElementById("type");
+var groups=SPEC.words.map(function(w){var g=document.createElementNS(NS,"g");w.nodes=w.chars.map(function(c){var t=document.createElementNS(NS,"text");t.setAttribute("x",c[1]);t.setAttribute("y",c[2]);t.setAttribute("font-size",SPEC.size);t.setAttribute("font-weight",900);t.setAttribute("font-family",'"Covik Sans Mono",ui-monospace,Menlo,monospace');t.setAttribute("fill",SPEC.colour);t.textContent=c[0];g.appendChild(t);return t});svg.appendChild(g);return g});
+// P badge: blue rounded tile with a white P, sits on the first line's baseline
+var b=SPEC.badge,bg=document.createElementNS(NS,"g");
+bg.innerHTML='<rect x="0" y="0" width="65" height="65" rx="10" fill="#008CFF"/><path fill="#fff" d="M13.7 61l11.6-16.3h9.3c12 0 19.9-8 19.9-20S46.6 4.6 34.6 4.6H13.7zm11.6-25.6V15.4h7.6c5.2 0 8.8 4 8.8 9.6s-3.6 9.6-8.8 9.6z" transform="translate(0 -1)"/>';
+svg.appendChild(bg);
+function paintBadge(f){var sec=Math.max(0,(f-1)/SPEC.fps),fr=sec*30;if(f<1){bg.setAttribute("opacity",0);return}bg.setAttribute("opacity",1);
+  var drop=fr<5?(1-EASE(fr/5)):0,y=b.y+b.h-65-drop*40;
+  var sq=fr<5?1+.49*(1-fr/5):1+.12*Math.sin((fr-5)/30*2*Math.PI*2)*Math.exp(-2*(fr-5)/30);
+  var cx=b.x+3.5+32.5,by=b.y+b.h;
+  bg.setAttribute("transform","translate("+cx+","+by+") scale(1,"+sq.toFixed(3)+") translate("+(-32.5)+","+(y-by)+")");}
+function paint(f){for(var i=0;i<SPEC.words.length;i++){var w=SPEC.words[i],a;if(f<w.t0){a=100;groups[i].setAttribute("opacity",0)}else{groups[i].setAttribute("opacity",1);a=100*(1-EASE(Math.min(1,(f-w.t0)/SPEC.travel)))}
+  groups[i].setAttribute("transform","translate("+(SPEC.slideX*a/100).toFixed(2)+",0)");var r=SPEC.rotation*a/100;
+  for(var n=0;n<w.nodes.length;n++)w.nodes[n].setAttribute("transform",r<.001?"":"rotate("+r.toFixed(2)+","+w.chars[n][3]+","+w.chars[n][2]+")")}paintBadge(f)}
+var frame=0,last=0,on=false;
+function tick(now){if(!on)return;if(now-last>=40){last=now;frame++;if(frame>SPEC.total+20){on=false}paint(Math.min(frame,SPEC.total+20))}requestAnimationFrame(tick)}
+function play(){frame=0;on=true;last=performance.now();paint(0);requestAnimationFrame(tick)}
+document.getElementById("replay").onclick=play;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)paint(SPEC.total+20);else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}});io.observe(svg)}
+</script>
+<script src="lightbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Captain Conform (temporary)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .vid{background:#000;border:1px solid var(--line);border-radius:10px;min-height:150px;display:grid;place-items:center;overflow:hidden}
+  .vid video{width:100%;aspect-ratio:16/9;display:block}
+  .vid .ph{text-align:center;color:var(--muted);font:14px var(--mono);padding:20px}
+  .vid .ph b{display:block;font-size:40px;margin-bottom:6px}
+  /* mock AE panel */
+  .ae{background:#232323;border:1px solid #444;border-radius:8px;color:#d8d8d8;font:13px -apple-system,Arial,sans-serif;max-width:560px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .ae .tb{background:#323232;border-bottom:1px solid #444;border-radius:8px 8px 0 0;padding:6px 10px;text-align:center;color:#999;font-size:12px;position:relative}
+  .ae .tb i{position:absolute;left:10px;top:9px;width:10px;height:10px;border-radius:50%;background:#e5484d}
+  .ae .bd{padding:12px 14px}
+  .ae fieldset{border:1px solid #4a4a4a;border-radius:4px;padding:8px 10px 10px;margin-bottom:10px}
+  .ae legend{padding:0 4px;color:#bbb;font-size:12px}
+  .ae .row{display:flex;gap:8px;align-items:center}
+  .ae .in{flex:1;background:#151515;border:1px solid #555;border-radius:3px;padding:4px 7px;font:12px var(--mono);color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ae .btn{background:#3a3a3a;border:1px solid #5a5a5a;border-radius:4px;padding:5px 12px;font-size:12px;color:#ddd;white-space:nowrap}
+  .ae .btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+  .ae .list{background:#151515;border:1px solid #555;border-radius:3px;font:12px var(--mono);max-height:none}
+  .ae .list div{padding:4px 8px;border-bottom:1px solid #222;display:flex;gap:8px}
+  .ae .list div.sel{background:#2b4a7a}
+  .ae .ok{color:var(--green)} .ae .warn{color:var(--orange)} .ae .bad{color:var(--red)}
+  .split{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
+  @media(max-width:900px){.split{grid-template-columns:1fr}}
+  .report{background:#111;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font:12.5px/1.7 var(--mono);white-space:pre-wrap;color:#cfc9c0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="temp">Temporary page</span><a href="index.html">Overview</a><a href="type-generator.html">Type Generator</a><a href="captain-conform.html" aria-current="page">Captain Conform</a><a href="qc-contact-sheets.html">QC Contact Sheets</a></div>
+  <h1>Captain Conform</h1>
+  <p class="lede">An After Effects script that reads the client's delivery sheet and finds every file it lists. It checks each one is right: length, size, ratio, whether it has audio, and that the latest version is used. Then it builds the output comps, named and sized from the sheet. Problems are caught before anything is rendered, not after the client spots them.</p>
+  <div class="facts">
+    <div><b>Sheet-driven</b><span>the delivery sheet is the single source of truth</span></div>
+    <div><b>±1 frame</b><span>duration check on every file</span></div>
+    <div><b>v##-aware</b><span>always picks the highest version</span></div>
+    <div><b>30 checks</b><span>automated tests before it ever ran in AE</span></div>
+  </div>
+
+  <h2>See it running</h2>
+  <div class="vid" id="vid">
+    <div class="ph"><b>▶</b>Screen recording coming soon</div>
+  </div>
+
+  <h2>The panel</h2>
+  <div class="split">
+    <div>
+      <div class="illus">Illustration of the panel</div>
+      <div class="ae">
+        <div class="tb"><i></i>Captain Conform</div>
+        <div class="bd">
+          <fieldset><legend>Delivery sheet</legend>
+            <div class="row"><div class="in">…/[INT] ParkBee Delivery Overview - ALL DELIVERABLES.csv</div><span class="btn">Sheet CSV…</span></div></fieldset>
+          <fieldset><legend>Delivery files</legend>
+            <div class="row"><div class="in">…/SUPERHEROES/PARKBEE/EXPORTS/261001</div><span class="btn">Search folder…</span></div></fieldset>
+          <fieldset><legend>Delivery IDs</legend>
+            <div class="list">
+              <div class="sel"><span>PB-001</span><span>HEAD · YT · 15s · 16x9</span><span class="ok">✓ ready</span></div>
+              <div class="sel"><span>PB-002</span><span>HEAD · META · 6s · 4x5</span><span class="ok">✓ ready</span></div>
+              <div class="sel"><span>PB-003</span><span>HEAD · META · 6s · 9x16</span><span class="warn">⚠ 1 frame long</span></div>
+              <div class="sel"><span>PB-004</span><span>HEAD · CTV · 15s · 16x9</span><span class="ok">✓ ready</span></div>
+              <div><span>PB-005</span><span>HEAD · DOOH · 10s · 16x9</span><span class="bad">✕ VIDEO missing</span></div>
+              <div><span>PB-006</span><span>HEAD · DOOH · 6s · 9x16</span><span class="ok">✓ ready</span></div>
+            </div></fieldset>
+          <div class="row" style="justify-content:flex-end"><span class="btn">Check</span><span class="btn go">Check + Build</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="illus">Example report</div>
+      <div class="report">CAPTAIN CONFORM — 4 IDs checked
+
+PB-001  ✓  VIDEO  …_15S_16x9_v03.mov  1920×1080  15.00s  stereo
+            AUDIO  …_15S_v02.wav          15.00s
+            → comp built  001_PB_HEAD_YT_FR_15S_16x9
+
+PB-002  ✓  VIDEO  …_6S_4x5_v02.mov    1080×1350   6.00s
+            → comp built  002_PB_HEAD_META_FR_6S_4x5
+
+PB-003  ⚠  VIDEO  …_6S_9x16_v01.mov   1080×1920   6.04s
+            duration 151f, sheet says 150f (±1 allowed)
+            → comp built, check the tail
+
+PB-004  ✓  VIDEO  …_15S_16x9_v04.mov  1920×1080  15.00s
+            (v01–v03 ignored, highest version wins)
+            → comp built  004_PB_HEAD_CTV_FR_15S_16x9</div>
+    </div>
+  </div>
+
+  <h2>The system: what each part does</h2>
+  <div class="grid2">
+    <div class="card"><h3><span class="n">1</span>Sheet CSV…</h3><p>Load a CSV export of the delivery sheet (in Google Sheets: File › Download › CSV). Columns are found by name, so small header edits don't break it. An exact header match always wins, so "Duration" is never mistaken for "Ratio".</p></div>
+    <div class="card"><h3><span class="n">2</span>Search folder…</h3><p>The folder of delivery files, including every folder inside it. Names are matched with or without a <code>_v##</code> suffix, case doesn't matter, and the highest version wins.</p></div>
+    <div class="card"><h3><span class="n">3</span>Delivery IDs</h3><p>One line per ID from the sheet (PB-001, PB-002…), showing its concept, platform, duration and ratio. Select the IDs you want to check or build.</p></div>
+    <div class="card"><h3><span class="n">4</span>Check</h3><p>Imports each file into <code>Captain Conform/Footage/&lt;ID&gt;</code> and measures it there: real duration (±1 frame), resolution, ratio, file type and whether it has audio. Each one is compared with its sheet row. Files already imported are reused when you run it again.</p></div>
+    <div class="card"><h3><span class="n">5</span>Check + Build</h3><p>The same check, then it builds the output comp. The name, size and length come from the sheet's FINAL row, and the frame rate comes from the video file. Running it again replaces the comp instead of making a copy.</p></div>
+    <div class="card"><h3><span class="n">6</span>Remembers you</h3><p>The last CSV and folder you used are saved in After Effects' settings, so the next run starts where you left off.</p></div>
+  </div>
+
+  <h2>How to use it</h2>
+  <ol class="steps">
+    <li>Export the delivery sheet as a CSV.</li>
+    <li>In After Effects choose <b>File › Scripts › Run Script File…</b> and pick <code>Captain_Conform.jsx</code>.</li>
+    <li>Click <b>Sheet CSV…</b> and choose the export, then <b>Search folder…</b> and choose the delivery files folder.</li>
+    <li>Select the delivery IDs to work on.</li>
+    <li>Press <b>Check</b> to see the report only, or <b>Check + Build</b> to make the comps too. Fix anything marked ⚠ or ✕ and run it again.</li>
+  </ol>
+  <p class="note">Captain Conform checks the files. Its partner, <a href="qc-contact-sheets.html">QC Contact Sheets</a>, puts them on a page so you can watch them.</p>
+</div>
+<script>
+// Shows the screen recording once showcase/video/captain-conform.mp4 is added.
+(function(){var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src='video/captain-conform.mp4';
+v.addEventListener('loadedmetadata',function(){var h=document.getElementById('vid');h.innerHTML='';h.appendChild(v)});})();
+</script>
+</body>
+</html>

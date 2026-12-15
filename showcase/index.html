@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tools I've built (temporary)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px}
+  .tile{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s}
+  .tile:hover{transform:translateY(-3px);border-color:var(--yellow)}
+  .tile .pic{aspect-ratio:16/10;background:#111 center/cover no-repeat;border-bottom:1px solid var(--line)}
+  .tile .txt{padding:16px 18px 20px}
+  .tile h3{font-size:20px;margin-bottom:6px}
+  .tile p{color:#d6d0c7;font-size:15px}
+  .tag{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="temp">Temporary page</span><a href="index.html" aria-current="page">Overview</a><a href="type-generator.html">Type Generator</a><a href="captain-conform.html">Captain Conform</a><a href="qc-contact-sheets.html">QC Contact Sheets</a></div>
+  <h1>After Effects tools I've built</h1>
+  <p class="lede">Three After Effects scripts from the ParkBee French campaign: 38 masters across DOOH, YouTube, Meta, CTV and app formats. One builds the animated type, one checks every delivery file against the delivery sheet, and one lays every render out on a 4K page for review.</p>
+
+  <div class="tiles">
+    <a class="tile" href="type-generator.html">
+      <div class="pic" style="background-image:url(img/type-generator-quick-guide.jpg)"></div>
+      <div class="txt"><div class="tag">Build</div><h3>ParkBee Type Generator</h3><p>Type in the copy and press Build Text. You get a finished comp: the brand type set correctly, each word animated in, and the blue P logo dropped in place.</p></div>
+    </a>
+    <a class="tile" href="captain-conform.html">
+      <div class="pic" style="background:#111;display:grid;place-items:center;font:600 15px/1.9 ui-monospace,Menlo,monospace;color:#cfc9c0"><div>PB-001 <span style="color:#3fb37f">✓ ready</span><br>PB-003 <span style="color:#ff9a3c">⚠ 1 frame long</span><br>PB-005 <span style="color:#e5484d">✕ VIDEO missing</span></div></div>
+      <div class="txt"><div class="tag">Check</div><h3>Captain Conform</h3><p>Reads the delivery sheet and finds each file it lists. It checks duration, resolution, ratio and audio, then builds the output comps.</p></div>
+    </a>
+    <a class="tile" href="qc-contact-sheets.html">
+      <div class="pic" style="background-image:url(img/qc-pages-settings.jpg)"></div>
+      <div class="txt"><div class="tag">Review</div><h3>QC Contact Sheets</h3><p>Puts every render of one format on a single 4K page, plays them all together and flags anything that doesn't match the sheet.</p></div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
