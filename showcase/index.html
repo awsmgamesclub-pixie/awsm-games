@@ -133,8 +133,7 @@
   </div>
 
   <h3 class="sub">What a page looks like</h3>
-  <div class="illus">Illustration of a page, no client footage</div>
-  <div class="sheet" id="sheet"><div class="ptitle">DOOH 16x9 — page 1 of 1</div><div class="tiles" id="tiles"></div><div class="timer" id="timer">00:00:00:00</div></div>
+  <figure><img src="img/qc-meta-9x16-6s.gif" alt="A real QC page: all six META 9:16 6-second ParkBee ads playing side by side, each labelled with its file name, with a timer in the corner"><figcaption>A real QC page from the job: META 9:16 6s, six ads side by side, each labelled with its file name, on a loop.</figcaption></figure>
   <p class="note">Each clip holds its last frame, plus a 1-second tail, so the end cards can be compared side by side. A tile is never scaled past 100%. The page shows the picture and the file name and nothing else. Any other detail goes in the Flag report.</p>
 
   <h3 class="sub">The panel, and what each setting does</h3>
@@ -187,32 +186,7 @@ function play(){frame=0;on=true;last=performance.now();paint(0);requestAnimation
 document.getElementById("replay").onclick=play;
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)paint(SPEC.total+20);else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}});io.observe(svg)}
 })();</script>
-<script>(function(){
-var assets=[
- ["001_PB_HEAD_DOOH_FR_10S_16x9","#5a3b2a","PARKEER OP","ok"],
- ["004_PB_HEAD_DOOH_FR_6S_16x9","#2c4a3a","TROP CHER ?","ok"],
- ["007_PB_HOT_DOOH_FR_10S_16x9","#6a2e22","UN COUP\nDE CHAUD","ok"],
- ["010_PB_HOT_DOOH_FR_6S_16x9","#3c3550","STRAAT","flag"],
- ["013_PB_AIRPORT_DOOH_FR_10S_16x9","#24435a","ZONDER","ok"],
- ["016_PB_AIRPORT_DOOH_FR_6S_16x9","#4a4a2a","SERVICE","ok"],
- ["019_PB_YOGA_DOOH_FR_10S_16x9","#2a3a5a","KOSTEN","ok"],
- ["022_PB_YOGA_DOOH_FR_6S_16x9","","","miss"]];
-var host=document.getElementById("tiles"),tiles=[];
-assets.forEach(function(a,i){var d=document.createElement("div");d.className="t"+(a[3]=="miss"?" miss":"");
- if(a[3]=="miss"){d.innerHTML='<div class="fr">MISSING</div><div class="lbl">'+a[0]+'</div>'}
- else{d.innerHTML='<div class="fr"><div class="scene" style="background:linear-gradient(135deg,'+a[1]+',#111)"></div><div class="tile">P</div><div class="word">'+a[2]+'</div><div class="ec">ParkBee</div></div><div class="lbl'+(a[3]=="flag"?" flag":"")+'">'+a[0]+'</div>';
-  tiles.push({el:d,len:a[0].indexOf("_6S_")>0?6:10,i:i})}
- host.appendChild(d)});
-var t0=performance.now(),timer=document.getElementById("timer"),LOOP=12;
-function pad(n){return(n<10?"0":"")+n}
-function frame(now){var s=((now-t0)/1000)%LOOP,f=Math.floor(s*25);
- timer.textContent="00:00:"+pad(Math.floor(s))+":"+pad(f%25);
- tiles.forEach(function(t){var w=t.el.querySelector(".word"),ec=t.el.querySelector(".ec"),sc=t.el.querySelector(".scene");
-  var p=Math.min(s,t.len),slide=Math.max(0,1-p/0.4);w.style.transform="translateX("+(slide*40)+"%)";w.style.opacity=p<0.05?0:1;
-  sc.style.transform="scale("+(1.08-0.08*p/t.len)+")";ec.style.opacity=p>t.len-1.6?1:0});
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-})();</script>
+
 <script src="lightbox.js"></script>
 </body>
 </html>
