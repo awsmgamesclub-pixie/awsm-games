@@ -74,7 +74,8 @@ function compute() {
   // the reading line sits 45% down the screen, and slides to the bottom over the last screen of scrolling so the first days are reached too
   const rem = document.documentElement.scrollHeight - innerHeight - scrollY, end = Math.max(0, 1 - rem / innerHeight);
   const ys = seq.map(anchorY); for (let k = 1; k < ys.length; k++) ys[k] = Math.max(ys[k], ys[k - 1] + 1);
-  const line = rem <= 2 ? Infinity : innerHeight * (.45 + .6 * end);
+  // at the very top the reading line sits on the first stop, so the dot starts there; it never sits lower than 45% of the screen
+  const line = rem <= 2 ? Infinity : Math.min(innerHeight * .45, ys[0] + scrollY) + innerHeight * .6 * end;
   let i = 0; while (i < seq.length - 1 && ys[i + 1] < line) i++;
   let t = 0; if (i < seq.length - 1 && ys[i] < line) t = Math.min(1, (line - ys[i]) / Math.max(1, ys[i + 1] - ys[i]));
   if (ys[0] >= line) t = 0;
