@@ -228,6 +228,17 @@
   #rmapw{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:4;border:1px solid #333;border-radius:999px;
          background:rgba(17,17,17,.7);color:var(--mut);font:600 11px system-ui;padding:5px 9px;cursor:pointer;opacity:.75}
   #rmapw.off{opacity:.45} .pick #rmapw{display:none}
+  /* phone: compact photo grid toggle (replaces the map button there) */
+  #gridw{display:none;position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:4;width:40px;height:40px;border:1px solid #333;border-radius:50%;
+         background:rgba(17,17,17,.8);color:#ddd;cursor:pointer;padding:0;place-items:center}
+  #gridw svg{width:20px;height:20px}
+  @media (max-width:600px){ #rmapw{display:none} #gridw{display:grid} .pick #gridw{display:none}
+    .compact .g,.compact .g .col{gap:3px}
+    .compact article,.compact article.phone{padding:0;border-radius:3px}
+    .compact article .ph{aspect-ratio:1;border-radius:0}
+    .compact article img{aspect-ratio:auto!important;height:100%;object-fit:cover}
+    .compact article .meta,.compact article .snd,.compact article .pbadge{display:none}
+  }
 </style>
 </head>
 <body>
@@ -497,7 +508,10 @@ function autoVid(ph, i) {
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = i.thumb; v.dataset.src = i.video; ph.appendChild(v); vio.observe(v); vpre.observe(v);
   const b = document.createElement('button'); b.className = 'snd'; b._v = v; b.innerHTML = '<span></span>';
   b.onclick = ev => { ev.stopPropagation(); setSound(vidSound === v ? null : v); }; ph.appendChild(b); paintSnd(); }
-const nCols = () => innerWidth <= 600 ? 1 : innerWidth < 1000 ? 2 : 3;
+let compact = false; try { compact = localStorage.getItem('rr-compact') === '1'; } catch (e) {}
+const isPhone = () => innerWidth <= 600;
+document.body.classList.toggle('compact', compact && isPhone());
+const nCols = () => isPhone() ? (compact ? 4 : 1) : innerWidth < 1000 ? 2 : 3;
 function makeGrid() {
   const g = document.createElement('div'); g.className = 'g'; g._h = [];
   for (let c = 0; c < nCols(); c++) { const col = document.createElement('div'); col.className = 'col'; g.appendChild(col); g._h.push(0); }
@@ -505,19 +519,32 @@ function makeGrid() {
 }
 function place(g, a, i) {   // append to the shortest column, tracked by aspect ratio (+ caption allowance)
   let c = 0; g._h.forEach((h, k) => { if (h < g._h[c]) c = k; });
-  g.children[c].appendChild(a); g._h[c] += (i.h && i.w ? i.h / i.w : .66) + .16;
+  g.children[c].appendChild(a); g._h[c] += document.body.classList.contains('compact') ? 1 : (i.h && i.w ? i.h / i.w : .66) + .16;
   a._item = i;
 }
 // on a width change that alters the column count, re-flow existing cards in order (rare)
 let lastCols = nCols();
-addEventListener('resize', () => {
+function reflow() {
+  document.body.classList.toggle('compact', compact && isPhone());
   if (nCols() === lastCols) return; lastCols = nCols();
   document.querySelectorAll('.g').forEach(g => {
     const cards = [...g.querySelectorAll('article')].sort((x, y) => x._k - y._k);
     const ng = makeGrid(); cards.forEach(a => place(ng, a, a._item)); g.replaceWith(ng);
     if (grid === g) grid = ng;
   });
-});
+}
+addEventListener('resize', reflow);
+// phone: button that switches the photos to a compact 4-across grid and back
+const gridw = document.createElement('button'); gridw.id = 'gridw'; document.body.appendChild(gridw);
+const ICON_GRID = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="4" height="4" rx=".6"/><rect x="10" y="3" width="4" height="4" rx=".6"/><rect x="17" y="3" width="4" height="4" rx=".6"/><rect x="3" y="10" width="4" height="4" rx=".6"/><rect x="10" y="10" width="4" height="4" rx=".6"/><rect x="17" y="10" width="4" height="4" rx=".6"/><rect x="3" y="17" width="4" height="4" rx=".6"/><rect x="10" y="17" width="4" height="4" rx=".6"/><rect x="17" y="17" width="4" height="4" rx=".6"/></svg>';
+const ICON_BIG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="16" height="8" rx="1.2"/><rect x="4" y="13" width="16" height="8" rx="1.2"/></svg>';
+const paintGridw = () => { gridw.innerHTML = compact ? ICON_BIG : ICON_GRID; gridw.title = gridw.ariaLabel = compact ? 'Show big photos' : 'Show small photos in a grid'; };
+paintGridw();
+gridw.onclick = () => {
+  const anchor = [...document.querySelectorAll('article')].find(a => a.getBoundingClientRect().bottom > 60);   // keep your place
+  compact = !compact; try { localStorage.setItem('rr-compact', compact ? '1' : '0'); } catch (e) {}
+  paintGridw(); reflow(); if (anchor) anchor.scrollIntoView({block: 'start'}); scrollBy(0, -70);
+};
 const more = new IntersectionObserver(es => { if (es[0].isIntersecting && rendered < all.length) addBatch(); }, {rootMargin: '3500px 0px'});
 addBatch(); more.observe(document.getElementById('sentinel'));
 // country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
