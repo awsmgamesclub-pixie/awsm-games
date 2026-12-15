@@ -471,7 +471,7 @@ function addBatch() {
     if (i.w && i.h) im.style.aspectRatio = i.w + '/' + i.h;   // reserve space so the page doesn't jump while loading
     if (i.video) autoVid(a.querySelector('.ph'), i);
     a.querySelector('p').textContent = i.note; a.querySelector('.det').textContent = i.details || '';
-    a.onclick = e => tapOrHeart(a, e, i.id, () => show(k)); a._k = k; a.id = 'c' + i.id;
+    a.onclick = e => tapOrHeart(a, e, i.id, () => compact && isPhone() ? toStream(a) : show(k)); a._k = k;   /* grid tap: open the stream at this photo; tap again for full screen */ a.id = 'c' + i.id;
     if (owner) showCount(a.querySelector('.ph'), i.id);
     const tg = document.createElement('button'); tg.className = 'tog'; a.appendChild(tg);
     tg.onclick = ev => { ev.stopPropagation(); toggle(i.id); }; paintCard(a, i.id);
@@ -550,6 +550,7 @@ const ICON_GRID = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3
 const ICON_BIG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="16" height="8" rx="1.2"/><rect x="4" y="13" width="16" height="8" rx="1.2"/></svg>';
 const paintGridw = () => { gridw.innerHTML = compact ? ICON_BIG : ICON_GRID; gridw.title = gridw.ariaLabel = compact ? 'Show big photos' : 'Show small photos in a grid'; };
 paintGridw();
+function toStream(a) { compact = false; paintGridw(); reflow(); a.scrollIntoView({block: 'start'}); scrollBy(0, -70); }
 gridw.onclick = () => {
   const anchor = [...document.querySelectorAll('article')].find(a => a.getBoundingClientRect().bottom > 60);   // keep your place
   compact = !compact;
