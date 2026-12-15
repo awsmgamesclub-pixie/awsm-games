@@ -234,12 +234,13 @@
   #gridw svg{width:20px;height:20px}
   @media (max-width:600px){ #rmapw{display:none} #gridw{display:grid} .pick #gridw{display:none}
     .compact .g,.compact .g .col{gap:3px}
-    .compact .g .col{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense}
-    .compact article.big{grid-column:span 2;grid-row:span 2}
+    .compact .g .col{display:grid;grid-template-columns:repeat(4,1fr)}
+    .compact article.big,.compact article.phone.big{grid-column:1/-1;padding:8px 8px 0;border-radius:14px;margin:6px 0}
+    .compact article.big .ph{aspect-ratio:auto;border-radius:8px;overflow:hidden}
     .compact article,.compact article.phone{padding:0;border-radius:3px}
     .compact article .ph{aspect-ratio:1;border-radius:0}
-    .compact article img{aspect-ratio:auto!important;height:100%;object-fit:cover}
-    .compact article .meta,.compact article .snd,.compact article .pbadge{display:none}
+    .compact article:not(.big) img{aspect-ratio:auto!important;height:100%;object-fit:cover}
+    .compact article:not(.big) .meta,.compact article:not(.big) .snd,.compact article:not(.big) .pbadge{display:none}
   }
   /* side scrubber: how far through the trip you are; drag it to jump */
   #scrub{position:fixed;right:max(2px,env(safe-area-inset-right));top:90px;bottom:max(70px,env(safe-area-inset-bottom));width:30px;z-index:6;touch-action:none;cursor:pointer}
