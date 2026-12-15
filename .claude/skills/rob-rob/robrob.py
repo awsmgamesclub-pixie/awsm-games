@@ -54,7 +54,9 @@ def target(D, key):
         parts = key[4:].split(':', 1); place = parts[0]; date = parts[1] if len(parts) > 1 else ''
         n = 1 + max([int(re.sub(r'\D', '', d.get('label', '0')) or 0) for d in D['days']] + [0])
         d = {"key": f"u{n:03d}", "label": f"UPLOAD_{n:03d}", "sub": "", "items": [], "date": date, "place": place}
-        D['days'].insert(0, d); return d
+        if D.get('order') == 'oldest': D['days'].append(d)   # page runs oldest first: new days go at the end
+        else: D['days'].insert(0, d)
+        return d
     for d in D['days']:
         if d['key'] == key: return d
     sys.exit(f'no section with key {key}; run "days"')

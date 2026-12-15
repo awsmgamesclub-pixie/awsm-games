@@ -21,15 +21,16 @@ Rob's travel photo page, published with GitHub Pages:
 Chat attachments come at most 20 per message, named after the phone file number (e.g. `75453.jpg`), with a local upload path for each. Rob often picks more than 20, so he sends several batches. Say how many came through and how many he still needs to send.
 
 1. **Duplicates:** `python3 .claude/skills/rob-rob/robrob.py dupes <paths…>`. "SAME PHOTO" means skip it. "very similar" means look at both (make a side-by-side) and skip near-identical shots, saying so. Photos marked "file only" were removed by Rob, so don't re-add them unless he asks.
-2. **Which section:** `robrob.py days` lists sections, newest first. Phone numbers rise with time, and these anchors are known:
+2. **Which section:** `robrob.py days` lists sections in page order (the page now runs oldest first, `"order": "oldest"`, so the newest section is last). Phone numbers rise with time, and these anchors are known:
    | phone no. | date | place |
    |---|---|---|
    | 74380–74585 | Tue 24 Nov | Thailand (Mu Ko Lanta national park) |
    | 74690 | Wed 25 Nov | Thailand |
    | 74857–74932 | Thu 26 Nov | Thailand (last morning, then flight) |
    | 75048–75453 | 27–28 Nov | Vietnam (Saigon), section `u018` |
-   | 75533–75572 | after 28 Nov | Cambodia, section `u019` |
-   Anything newer goes in the newest section if it's the same country. If the country changed, make a new section with `new:PLACE[:DATE]`. The route is Thailand > Vietnam > Cambodia > Vietnam. If the photos themselves don't show where they were taken, ask Rob for the country rather than guessing.
+   | 75533–75572 | 28 Nov evening | Cambodia (Phnom Penh), section `u019` |
+   | (Pixel PXL_ files) | 29 Nov–14 Dec | one section per date, keys `m2026MMDD` |
+   Anything newer goes in the newest (last) section if it's the same country. Phone photos with GPS can carry `"ll": [lat, lon]` so the background map follows them (see the page README). If the country changed, make a new section with `new:PLACE[:DATE]`. The route is Thailand > Vietnam > Cambodia > Vietnam. If the photos themselves don't show where they were taken, ask Rob for the country rather than guessing.
 3. **Categories (`cats`):** each photo has one or more of these:
    - `nature`: beaches, sea, birds, monkeys, crabs, flowers, jungle, sunsets, hikes.
    - `disco`: bars, cocktails, beer, parties, DJs, live music, fire shows, nights out, most selfies with drinks or friends.
