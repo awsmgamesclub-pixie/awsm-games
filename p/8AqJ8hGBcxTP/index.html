@@ -315,7 +315,7 @@ const all = [];   // what is showing: ALL filtered by the Nature Boy / Party Boy
 const CATS = [['nature', '\uD83C\uDF3F', 'Nature'], ['disco', '\uD83E\uDEA9', 'Disco'], ['street', '\uD83C\uDF07', 'Street']];
 const mode = 'all';
 let catsOn = new Set(CATS.map(c => c[0]));
-try { const sv = JSON.parse(localStorage.getItem('rr-cats' + location.pathname) || 'null'); if (Array.isArray(sv)) catsOn = new Set(sv.filter(c => CATS.some(k => k[0] === c))); } catch (e) {}
+// every visit starts with all of them on
 if (!D.switch) catsOn = new Set(CATS.map(c => c[0]));
 const shown = i => (i.cats && i.cats.length ? i.cats : ['nature']).some(c => catsOn.has(c));
 document.getElementById('t').textContent = D.title;
@@ -335,10 +335,10 @@ const catsEl = document.getElementById('cats');
 if (!D.switch) catsEl.style.display = 'none';
 CATS.forEach(([c, em, name]) => { const b = document.createElement('button'); b.className = 'cat'; b.dataset.c = c; b.textContent = em;
   b.title = name; b.setAttribute('aria-label', name); b.onclick = () => { let n = new Set(catsOn);
-    if (n.size === CATS.length) n = new Set([c]); else { n.has(c) ? n.delete(c) : n.add(c); if (!n.size) n = new Set(CATS.map(k => k[0])); }
+    if (n.has(c)) { if (n.size === 1) { b.animate([{transform: 'translateX(-4px)'}, {transform: 'translateX(4px)'}, {transform: 'none'}], {duration: 220}); return; } n.delete(c); } else n.add(c);   // plain on/off; the last one stays on
     setCats(n); }; catsEl.appendChild(b); });
 function paintCats() { catsEl.querySelectorAll('.cat').forEach(b => { const o = catsOn.has(b.dataset.c); b.classList.toggle('off', !o); b.setAttribute('aria-pressed', o); }); }
-function setCats(n) { catsOn = n; try { localStorage.setItem('rr-cats' + location.pathname, JSON.stringify([...n])); } catch (e) {}
+function setCats(n) { catsOn = n;
   paintCats(); filterAll(); const top = m.getBoundingClientRect().top + scrollY - 70, y = scrollY; rerender(); if (y > top) scrollTo(0, top); }
 paintCats();
 // welcome pop-up: pick which emojis you want (every time the page opens; not on the edit link)
@@ -518,7 +518,7 @@ function autoVid(ph, i) {
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = i.thumb; v.dataset.src = i.video; ph.appendChild(v); vio.observe(v); vpre.observe(v);
   const b = document.createElement('button'); b.className = 'snd'; b._v = v; b.innerHTML = '<span></span>';
   b.onclick = ev => { ev.stopPropagation(); setSound(vidSound === v ? null : v); }; ph.appendChild(b); paintSnd(); }
-let compact = false; try { compact = localStorage.getItem('rr-compact') === '1'; } catch (e) {}
+let compact = true;   // phones always open in the small-photo grid
 const isPhone = () => innerWidth <= 600;
 document.body.classList.toggle('compact', compact && isPhone());
 const nCols = () => isPhone() ? (compact ? 4 : 1) : innerWidth < 1000 ? 2 : 3;
@@ -552,7 +552,7 @@ const paintGridw = () => { gridw.innerHTML = compact ? ICON_BIG : ICON_GRID; gri
 paintGridw();
 gridw.onclick = () => {
   const anchor = [...document.querySelectorAll('article')].find(a => a.getBoundingClientRect().bottom > 60);   // keep your place
-  compact = !compact; try { localStorage.setItem('rr-compact', compact ? '1' : '0'); } catch (e) {}
+  compact = !compact;
   paintGridw(); reflow(); if (anchor) anchor.scrollIntoView({block: 'start'}); scrollBy(0, -70);
 };
 const more = new IntersectionObserver(es => { if (es[0].isIntersecting && rendered < all.length) addBatch(); }, {rootMargin: '3500px 0px'});
