@@ -91,4 +91,4 @@ Pixel Rob is also the favicon (`img/favicon-32.png`, `img/favicon-64.png`), the 
 - Land outlines are baked in from Natural Earth (public domain), so nothing is fetched from other sites.
 - The small 🗺️ pill bottom left switches the map off or on for that browser (`localStorage` `rr-map`). It's hidden on the edit link.
 - Country titles are big, centred and get a flag (`FLAGS` / `withFlags` in index.html).
-- `draft.html` was the draft for this version (shipped 15 Dec 2026); it now just redirects to the page.
+- `draft.html` was the draft for this version (shipped 15 Dec 2026). It is now a copy of the live page whose edit link publishes into `index.html`, so edits still waiting on a phone under the draft link are not lost. Keep it in step (or turn it back into a redirect once nothing is pending).

@@ -1,1 +1,1033 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>The Adventures of Rob Rob</title><meta http-equiv="refresh" content="0;url=./"><script>location.replace("./"+location.search+location.hash)</script><a href="./">The Adventures of Rob Rob</a>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>The Adventures of Rob Rob</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="The Adventures of Rob Rob">
+<meta property="og:description" content="Reviving the spirit of the original 'The Adventures of Rob-Rob'. Double-tap to show some love.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://awsmgamesclub-pixie.github.io/awsm-games/p/8AqJ8hGBcxTP/">
+<meta property="og:image" content="https://awsmgamesclub-pixie.github.io/awsm-games/p/8AqJ8hGBcxTP/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://awsmgamesclub-pixie.github.io/awsm-games/p/8AqJ8hGBcxTP/img/og.png">
+<style>
+  :root{--bg:#111;--card:#1b1b1b;--fg:#eee;--mut:#9a9a9a;--acc:#f5b324;--navbg:rgba(17,17,17,.92)}
+  body[data-mode=nature]{--acc:#8fd16a;--bg:#0f1410;--card:#18201a;--navbg:rgba(15,20,16,.92)}
+  body[data-mode=party]{--acc:#ff4fb0;--bg:#120a1c;--card:#1d1428;--navbg:rgba(18,10,28,.92)}
+  body{transition:background-color .4s}
+  /* category emojis (sticky, each on/off) */
+  #top{position:sticky;top:0;z-index:5;background:var(--navbg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+       margin-top:18px;padding:8px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid #222}
+  #cats{display:flex;gap:6px;flex:none;padding-right:10px;border-right:1px solid #333}
+  .cat{width:42px;height:42px;border-radius:50%;border:2px solid var(--acc);background:#262626;font-size:21px;line-height:1;cursor:pointer;padding:0;
+       display:grid;place-items:center;transition:opacity .2s,filter .2s,transform .15s,border-color .2s}
+  .cat.off{opacity:.35;filter:grayscale(1);border-color:#444} .cat:active{transform:scale(.9)}
+  .empty{color:var(--mut);text-align:center;margin:60px 0;font-size:16px}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,system-ui,sans-serif;
+       padding:24px max(24px,env(safe-area-inset-right)) 60px max(24px,env(safe-area-inset-left))}
+  header h1{margin:0;font-size:28px}
+  header p{color:var(--mut);margin:6px 0 0}
+  #cred a{color:var(--acc);text-decoration:none;font-weight:600} #cred a:hover{text-decoration:underline}
+  #place{flex:1;min-width:0;max-width:260px;height:42px;appearance:none;-webkit-appearance:none;border:2px solid var(--acc);border-radius:999px;
+         background:#262626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5b324' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+         color:var(--fg);font:700 15px system-ui;padding:0 36px 0 16px;cursor:pointer;text-overflow:ellipsis}
+  #place:focus{outline:none}
+  body{overflow-x:hidden} header p{overflow-wrap:anywhere}
+  .day{scroll-margin-top:70px}
+  .day>h2,.ctitle{font-size:clamp(34px,7vw,52px);line-height:1.15;text-align:center;margin:56px 0 22px}
+  .day:not(:has(>h2)){margin-top:12px}
+  input.ctin{display:block;width:100%;min-height:48px;background:#1a1a1a;color:var(--fg);border:1px dashed #555;border-radius:10px;padding:8px 12px;font:700 22px system-ui;box-sizing:border-box}
+  .ctwrap{margin:30px 0 10px} .ctwrap .qdel{margin-top:8px;border:0;border-radius:8px;padding:8px 12px;font:600 13px system-ui;cursor:pointer;background:#333;color:#fff}
+  .addw{display:contents}
+  .day>.dsub{color:var(--mut);margin:0 0 6px}
+  h3.grp{color:var(--acc);margin:22px 0 12px;font-size:17px}
+  header,#top,main,.end{max-width:1500px;margin-left:auto;margin-right:auto}
+  /* flowing masonry: photos keep their own shape; more load in as you scroll */
+  .g{display:flex;gap:16px;align-items:flex-start}
+  .g .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+  article{background:var(--card);border-radius:10px;overflow:hidden;cursor:pointer}
+  article .ph{position:relative;background:#000}
+  article img{width:100%;height:auto;display:block;opacity:0;transition:opacity .35s}
+  article img.ld{opacity:1}
+  article .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+  article .play span{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+  article .play span::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  article .meta{padding:10px 12px 12px}
+  article p{margin:0;color:#ddd}
+  article .det{color:var(--mut);font-size:12px;margin-top:4px}
+  article .meta p:empty,article .meta .det:empty{display:none}
+  #sentinel{height:1px}
+  .end{color:var(--mut);text-align:center;margin:40px 0 0;font-size:13px}
+  /* full-screen viewer */
+  #lb{position:fixed;inset:0;background:#000;display:none;z-index:10;overscroll-behavior:contain}
+  #lb.on{display:block}
+  #lb img,#lb video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  #lb img{cursor:pointer;touch-action:manipulation}
+  #lb video{display:none;background:#000}
+  #lb.vid video{display:block;height:calc(100% - 120px - env(safe-area-inset-bottom))} #lb.vid img{display:none}
+  #lb.vid .keys{display:none}
+  #lb .bar{position:fixed;left:0;right:0;bottom:0;padding:14px max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+           display:flex;gap:12px;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.85));flex-wrap:wrap}
+  #lb .cap{flex:1;min-width:200px}
+  #lb .cap b{font-size:15px}
+  #lb .cap span{color:#ccc;margin-left:8px}
+  #lb .cap small{display:block;color:#999;margin-top:2px}
+  #lb button{border:0;border-radius:8px;padding:10px 14px;font:600 14px system-ui;cursor:pointer;color:#fff;background:#333}
+  #lb .nav{position:absolute;top:0;bottom:90px;width:18%;cursor:pointer}
+  #lb .prev{left:0} #lb .next{right:0}
+  #lb.vid .nav{bottom:140px}
+  .keys{color:#888;font-size:12px}
+  #pickbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:12px;align-items:center;justify-content:space-between;background:#1d1d1d;border-top:1px solid #333;
+           padding:12px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .pick #pickbar{display:flex} .pick{padding-bottom:110px!important}
+  #pickbar button{min-height:46px;border:0;border-radius:10px;padding:0 16px;font:600 15px system-ui;background:var(--acc);color:#111;cursor:pointer;flex:none}
+  #pickbar button:disabled{opacity:.4}
+  .pick .tog{min-height:44px;font-size:14px;padding:0 14px}
+  /* easy ways out of a full-screen photo */
+  #lb .top{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;justify-content:space-between;pointer-events:none}
+  #lb .top button{pointer-events:auto;height:48px;border-radius:999px;background:rgba(20,20,20,.78);border:1px solid rgba(255,255,255,.22);font-size:16px;-webkit-tap-highlight-color:transparent}
+  #lbback{padding:0 18px 0 14px} #lbx{width:48px;padding:0!important;font-size:26px!important;line-height:1}
+  #lb .nav{top:76px}
+  /* leave-the-page warning */
+  #leave{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(0,0,0,.72);padding:20px}
+  #leave.on{display:grid}
+  #leave>div{background:#1d1d1d;border:1px solid #333;border-radius:16px;padding:22px;max-width:360px;width:100%;text-align:center}
+  #leave h2{margin:0 0 6px;font-size:20px} #leave p{margin:0 0 18px;color:#bbb}
+  #leave button{display:block;width:100%;min-height:50px;border:0;border-radius:12px;font:600 16px system-ui;cursor:pointer;margin-top:10px}
+  #stay{background:var(--acc);color:#111} #go{background:#333;color:#fff}
+  /* phone photos: snapshot look (light frame, rounded inner corners) + phone badge */
+  article.phone{background:#f3efe7;padding:8px 8px 0;border-radius:14px}
+  article.phone .ph{border-radius:8px;overflow:hidden}
+  article.phone p{color:#222} article.phone .det{color:#6d6a63}
+  article.phone .meta{padding:10px 6px 12px}
+  .pbadge{position:absolute;bottom:10px;left:10px;z-index:1;display:flex;align-items:center;gap:5px;
+          background:rgba(0,0,0,.6);color:#fff;font:600 11px system-ui;padding:4px 8px 4px 6px;border-radius:999px;pointer-events:none}
+  .pbadge svg{width:12px;height:12px}
+  /* quote notes between the photos */
+  .quote{margin:34px auto;max-width:720px;padding:6px 0 6px 22px;border-left:3px solid var(--acc);font:italic 400 clamp(20px,2.6vw,27px)/1.45 Georgia,'Times New Roman',serif;color:var(--fg);white-space:pre-wrap}
+  .quote::before{content:"\201C";display:block;font-size:2.2em;line-height:.6;color:var(--acc);margin-bottom:6px;font-style:normal}
+  .quote.ed{white-space:normal}
+  .quote textarea{display:block;width:100%;min-height:96px;resize:vertical;background:#1a1a1a;color:var(--fg);border:1px dashed #555;border-radius:10px;padding:12px;font:inherit;box-sizing:border-box}
+  .quote textarea:focus{outline:none;border-color:var(--acc)}
+  .quote .qdel{margin-top:8px;border:0;border-radius:8px;padding:8px 12px;font:600 13px system-ui;cursor:pointer;background:#333;color:#fff}
+  .addq{display:none;border:1px dashed #666;background:transparent;color:#ccc;border-radius:8px;padding:6px 10px;font:600 13px system-ui;cursor:pointer;margin:0 12px 12px}
+  .edit .addq{display:inline-block} .addq:hover{border-color:var(--acc);color:var(--fg)}
+  .day>.addq{margin:0 0 10px}
+  .pick .addq{min-height:44px;font-size:14px}
+  /* edit mode (local only) */
+  #status{display:none;color:var(--mut);font-size:13px;margin:10px 0 0}
+  .edit #status{display:block} #status b{color:var(--fg)}
+  .tog{display:none;position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:6px;padding:7px 11px;font:600 12px system-ui;cursor:pointer;background:rgba(0,0,0,.7);color:#fff}
+  .edit .tog{display:block} .tog:hover{background:#e5484d}
+  article.removed{opacity:.3} article.removed .tog{background:#3fb950}
+  article.removed::after{content:"Removed";position:absolute;top:10px;left:10px;background:#e5484d;color:#fff;font:600 12px system-ui;padding:4px 8px;border-radius:4px}
+  article{position:relative}
+  #lbtog{display:none} .edit #lbtog{display:inline-block;background:#e5484d} .edit #lbtog.rs{background:#3fb950}
+  @media (max-width:600px){
+    body{padding:16px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left))}
+    #top{margin-top:14px}
+    header h1{font-size:23px}
+    .g,.g .col{gap:12px}
+    .keys{display:none}
+    #lb .cap span{display:block;margin:2px 0 0}
+  }
+  /* welcome pop-up: pick your Rob */
+  #pick{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}
+  #pick[hidden]{display:none}
+  #pick>div{background:#1b1b1b;border-radius:18px;padding:24px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  #pick h2{margin:0 0 18px;font-size:22px;line-height:1.25}
+  #pkcats{display:flex;justify-content:center;gap:14px;margin:6px 0 20px}
+  .pkc{border:0;background:none;color:#ddd;cursor:pointer;font:600 14px system-ui;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0}
+  .pkc span{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#262626;border:2px solid #444;transition:all .2s;filter:grayscale(1);opacity:.55}
+  .pkc.on span{filter:none;opacity:1;border-color:var(--acc);background:#333;transform:scale(1.06)}
+  #pkGo{display:block;width:100%;min-height:48px;border:0;border-radius:999px;background:var(--acc);color:#111;font:700 16px system-ui;cursor:pointer;margin-bottom:10px}
+  #pkGo:disabled{opacity:.35}
+  #pkAll{display:block;width:100%;min-height:48px;border:1px solid #555;border-radius:999px;background:transparent;color:#eee;font:600 16px system-ui;cursor:pointer}
+  /* hearts: double-tap a photo to heart it; counts only show on the owner's device (?hearts) */
+  article,#lbimg{touch-action:manipulation}
+  .burst,.chick{position:fixed;z-index:80;pointer-events:none;line-height:1;left:0;top:0;will-change:transform,opacity}
+  .burst{font-size:84px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+  .chick{font-size:30px}
+  .hc{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:3px 10px;font:700 13px system-ui;pointer-events:none}
+  #lbhc{margin-left:8px;color:#ff6b8b;font-weight:700}
+  /* edit link (?edit): captions + publish straight to the site */
+  .capin{display:none;width:100%;min-height:44px;margin:6px 0 4px;resize:vertical;background:#141414;color:var(--fg);border:1px dashed #555;border-radius:8px;padding:10px;font:15px/1.35 system-ui;box-sizing:border-box}
+  .pick .capin{display:block} .pick article .meta p{display:none} .capin:focus{outline:none;border-color:var(--acc)}
+  article.phone .capin{background:#fff;color:#222;border-color:#bbb}
+  #pickbar{flex-wrap:wrap} #pickbar #pickn{flex:1 1 100%;font-size:14px} #pickbar .btns{display:flex;gap:10px;flex:1 1 100%}
+  #pickbar .btns button{flex:1} #pickcopy{background:#333!important;color:#fff!important}
+  #pub{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.75);display:none;place-items:center;padding:16px}
+  #pub.on{display:grid} #pub>div{background:#1b1b1b;border-radius:16px;padding:20px;max-width:440px;width:100%;max-height:88vh;overflow:auto}
+  #pub h2{margin:0 0 10px;font-size:20px} #pub p,#pub li{color:#ccc;font-size:14px;line-height:1.45} #pub ol{padding-left:20px}
+  #pub input{width:100%;min-height:44px;margin:8px 0;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#111;color:#eee;font:14px monospace;box-sizing:border-box}
+  #pub .row{display:flex;gap:10px;margin-top:12px} #pub button{flex:1;min-height:46px;border:0;border-radius:10px;font:600 15px system-ui;cursor:pointer;background:#333;color:#fff}
+  /* drag to reorder (edit link) */
+  .drag{display:none;position:absolute;top:10px;left:10px;z-index:3;width:44px;height:44px;border:0;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font:700 22px/1 system-ui;cursor:grab;touch-action:none;align-items:center;justify-content:center}
+  .pick .drag{display:flex} .pick article.removed::after{left:62px}
+  article.dragging{opacity:.3}
+  article.dropb{box-shadow:0 -5px 0 0 var(--acc)} article.dropa{box-shadow:0 5px 0 0 var(--acc)}
+  #ghost{position:fixed;z-index:95;width:110px;pointer-events:none;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6);transform:translate(-50%,-50%) rotate(-3deg);opacity:.92}
+  #ghost img{display:block;width:100%}
+  body.dragmode{user-select:none;-webkit-user-select:none}
+  #pub button.go{background:var(--acc);color:#111} #pub button:disabled{opacity:.5} #pub .small{font-size:12px;color:#999}
+  /* edit link: category emojis under each photo */
+  .ecats{display:none;gap:8px;margin:6px 0 2px} .pick .ecats{display:flex}
+  .ecats button{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:#262626;font-size:21px;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
+  .ecats button.off{opacity:.35;filter:grayscale(1);border-color:#555}
+  /* comments: public ones show on the page, hidden ones are encrypted so only Rob's phone can read them */
+  #cjump{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--acc);background:#262626;font-size:19px;line-height:1;padding:0;cursor:pointer;display:none;place-items:center;position:relative;color:var(--fg)}
+  #cjump.on{display:grid} #cjump b{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#111;font:700 11px/18px system-ui;padding:0 4px}
+  #cmt{display:none;max-width:720px;margin:40px auto 0;scroll-margin-top:70px} #cmt.on{display:block}
+  #cmt h2{font-size:24px;margin:0 0 4px} #cmt h2 small{font:700 11px system-ui;background:var(--acc);color:#111;border-radius:6px;padding:3px 6px;vertical-align:middle;margin-left:6px}
+  #cmt .csub{color:var(--mut);margin:0 0 14px;font-size:14px}
+  #cform{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  #cform input,#cform textarea{width:100%;background:#111;color:var(--fg);border:1px solid #444;border-radius:10px;padding:10px 12px;font:16px/1.4 system-ui}
+  #cform textarea{min-height:90px;resize:vertical} #cform input:focus,#cform textarea:focus{outline:none;border-color:var(--acc)}
+  #cvhelp{color:var(--mut);font-size:13px;margin:-2px 0 0}
+  #csend{min-height:48px;border:0;border-radius:999px;background:var(--acc);color:#111;font:700 16px system-ui;cursor:pointer} #csend:disabled{opacity:.45}
+  #cmsg{font-size:14px;color:var(--mut);min-height:1em;margin:0} #cmsg.ok{color:#8fd16a} #cmsg.bad{color:#ff6b6b}
+  .clist{margin:18px 0 0;display:flex;flex-direction:column;gap:10px}
+  .cm{background:var(--card);border-radius:12px;padding:12px 14px} .cm .who{font-weight:700} .cm .when{color:var(--mut);font-size:12px;margin-left:8px}
+  .cm .tx{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd}
+  .cm.hid{border:1px dashed #666} .cm .mod{display:flex;gap:8px;margin-top:10px}
+  .cm .mod button{min-height:40px;border:0;border-radius:8px;padding:0 14px;font:600 13px system-ui;cursor:pointer;background:#333;color:#fff} .cm .mod .del{background:#e5484d}
+  #cown{margin-top:28px} #cown h3{margin:0 0 4px;font-size:17px} #cown .csub{margin:0}
+  #cstat{font-size:13px}
+  .cnone{color:var(--mut);font-size:14px}
+  /* pixel Rob next to the title (not sticky; scrolls away with the header): dances, chills, watches wildlife, relaxes, works, repeat */
+  .ttl{display:flex;align-items:center;gap:10px} .robsp{flex:none;position:relative;line-height:0}
+  .robsp img{width:48px;height:60px;image-rendering:pixelated;image-rendering:crisp-edges}
+  /* videos: play muted on their own while on screen; 🔇/🔊 switches the sound on */
+  article .ph video.av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+  .snd{position:absolute;right:10px;bottom:10px;z-index:3;height:40px;min-width:40px;border:0;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:600 18px/1 system-ui;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 10px}
+  .cbtn{display:none;margin-top:8px;border:1px solid #bbb;background:transparent;color:#444;border-radius:999px;padding:0 12px;min-height:34px;font:600 13px system-ui;cursor:pointer;align-items:center;gap:5px}
+  body.con .cbtn{display:inline-flex} article:not(.phone) .cbtn{color:#ccc;border-color:#555}
+  #lbcm{display:none} body.con #lbcm{display:inline-block}
+  #csheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center}
+  #csheet.on{display:flex} #csheet>div{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px max(18px,env(safe-area-inset-bottom))}
+  #cshead{display:flex;align-items:center;gap:12px;margin-bottom:12px} #cshead img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+  #cshead h3{flex:1;margin:0;font-size:18px} #csx{width:44px;height:44px;border-radius:50%;border:0;background:#333;color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:none}
+  #cslist{margin:0 0 14px} #csnote{margin:0 0 12px;font-size:14px;color:var(--fg);background:#2a2414;border:1px solid var(--acc);border-radius:10px;padding:10px 12px}
+  #canonw{background:#1c1c1c;border:1px solid #444;border-radius:10px;padding:6px 10px} #canonw:has(input:checked){border-color:var(--acc);background:#2a2414}
+  .cm .on{display:flex;align-items:center;gap:8px;margin-top:8px;border:0;background:none;padding:0;color:var(--mut);font:12px system-ui;cursor:pointer}
+  .cm .on img{width:40px;height:40px;object-fit:cover;border-radius:6px}
+  #canonw{display:flex;align-items:center;gap:10px;color:#ccc;font-size:15px;cursor:pointer;min-height:36px;margin-top:-2px}
+  #cform #cpriv{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none}
+  /* faint background route map (map.js) */
+  #rmap{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
+  #rmapw{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:4;border:1px solid #333;border-radius:999px;
+         background:rgba(17,17,17,.7);color:var(--mut);font:600 11px system-ui;padding:5px 9px;cursor:pointer;opacity:.75}
+  #rmapw.off{opacity:.45} .pick #rmapw{display:none}
+</style>
+</head>
+<body>
+<header><div class="ttl"><h1 id="t"></h1><span class="robsp" title="Rob: dance, chill, wildlife, relax, work, repeat"><img src="img/rob-dance.gif" alt="Pixel Rob dancing" width="48" height="60"></span></div><p id="cred">Reviving the spirit of the original <a href="https://journals.worldnomads.com/robrobjos/" target="_blank" rel="noopener">‘The Adventures of Rob-Rob’</a></p><p id="st"></p>
+
+<p id="status"></p></header>
+<div id="top"><div id="cats"></div><select id="place" aria-label="Jump to a country"></select><button id="cjump" aria-label="Comments">💬</button></div>
+<main id="m"></main>
+<div id="sentinel"></div>
+<section id="cmt" aria-labelledby="cmth">
+  <h2 id="cmth">💬 Comments</h2>
+  <p class="csub">Say hi to Rob. Pick <b>Public</b> to show it here, or <b>Only Rob</b> to send it privately.</p>
+  <form id="cform" autocomplete="off">
+    <input id="cname" maxlength="40" placeholder="Your name (optional)">
+    <textarea id="ctext" maxlength="1000" placeholder="Write a comment…"></textarea>
+    <label id="canonw"><input type="checkbox" id="cpriv"> 🔒 Only Rob will see this</label>
+    <p id="cvhelp"></p>
+    <button id="csend" type="submit">Post comment</button>
+    <p id="cmsg" aria-live="polite"></p>
+  </form>
+  <div id="clist" class="clist"></div>
+  <div id="cown" hidden><h3>🔒 Only you can see these</h3><p class="csub">Hidden comments, readable only on a phone that has your comments key.</p><div id="chid" class="clist"></div></div>
+</section>
+
+<div id="lb" aria-modal="true" role="dialog">
+  <img id="lbimg" alt="">
+  <video id="lbvid" controls playsinline loop preload="metadata"></video>
+  <div class="nav prev" title="Previous"></div><div class="nav next" title="Next"></div>
+  <div class="top"><button id="lbback" aria-label="Back to the album">‹ Album</button><button id="lbx" aria-label="Close photo">×</button></div>
+  <div class="bar">
+    <div class="cap"><b id="lbn"></b><span id="lbnote"></span><small id="lbdet"></small><span id="lbhc"></span></div>
+    <span class="keys">click photo = back to album · ← → browse · Esc close</span>
+    <button id="lbcm">💬 Comment</button>
+    <button id="lbtog"></button>
+  </div>
+</div>
+
+<div id="pick" role="dialog" aria-modal="true" aria-labelledby="pkh"><div>
+  <h2 id="pkh">How would you like your Rob today?</h2>
+  <div id="pkcats"></div>
+  <button id="pkGo" disabled>Pick at least one</button>
+  <button id="pkAll">All of Rob, please</button>
+</div></div>
+<div id="csheet" role="dialog" aria-modal="true" aria-labelledby="csh"><div><div id="cshead"><img alt=""><h3 id="csh">💬 Comments on this photo</h3><button id="csx" aria-label="Close">×</button></div><p id="csnote">🔒 Want only Rob to see it? Tick <b>Only Rob will see this</b> below and it goes only to Rob, never on the page.</p><div id="cslist" class="clist"></div><div id="csform"></div></div></div>
+<div id="pickbar"><span id="pickn"></span><div class="btns"><button id="pickcopy">Copy for Claude</button><button id="pickpub">Publish</button></div></div>
+<div id="pub" role="dialog" aria-modal="true"><div id="pubin"></div></div>
+
+<div id="leave" role="alertdialog" aria-modal="true" aria-labelledby="lvh"><div>
+  <h2 id="lvh">Leave the album?</h2><p id="lvp">You're about to leave this page.</p>
+  <button id="stay">Stay here</button><button id="go">Leave</button>
+</div></div>
+
+<script>
+const D = {"title": "The Adventures of Rob Rob", "subtitle": "Double-tap to show some love ❤️", "end": "That's everything so far, thanks for looking.", "switch": true, "days": [{"key": "m20261112", "label": "UPLOAD_001", "sub": "1 photo", "items": [{"group": "", "note": "The beginning - A good sign.", "details": "", "thumb": "img/p-29.jpg", "full": "img/full/p-29.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-29", "phone": true, "cats": ["nature", "street"]}], "date": "Thu 12 Nov", "place": "Amsterdam"}, {"key": "m20261113", "label": "UPLOAD_002", "sub": "3 photos", "items": [{"group": "", "note": "", "details": "", "thumb": "img/d1-68.jpg", "full": "img/full/d1-68.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d1-68", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-138.jpg", "full": "img/full/p-138.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-138", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Teaching a street kid some Rob", "details": "", "thumb": "img/p-73217.jpg", "full": "img/full/p-73217.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-73217", "phone": true, "cats": ["disco"]}], "date": "Fri 13 Nov", "place": "Thailand"}, {"key": "m20261118", "label": "UPLOAD_007", "sub": "2 photos", "items": [{"group": "", "note": "", "details": "", "thumb": "img/p-301.jpg", "full": "img/full/p-301.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-301", "phone": true, "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-309.jpg", "full": "img/full/p-309.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-309", "phone": true, "cats": ["nature"]}], "date": "Wed 18 Nov", "place": "Thailand"}, {"key": "m20261119", "label": "UPLOAD_008", "sub": "1 photo", "items": [{"group": "", "note": "", "details": "", "thumb": "img/d1-146.jpg", "full": "img/full/d1-146.jpg", "w": 4453, "h": 2505, "tw": 1000, "fw": 2560, "id": "d1-146", "cats": ["nature"]}], "date": "Thu 19 Nov", "place": "Thailand"}, {"key": "m20261120", "label": "UPLOAD_009", "sub": "6 photos", "items": [{"group": "", "note": "Beach morning glory, creeping across the sand", "details": "", "thumb": "img/p-320.jpg", "full": "img/full/p-320.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-320", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Blue water lily among water lettuce", "details": "", "thumb": "img/p-328.jpg", "full": "img/full/p-328.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-328", "phone": true, "cats": ["nature"]}, {"group": "", "note": "My favourite restaurant is still there 20 years later.", "details": "", "thumb": "img/d1-156.jpg", "full": "img/full/d1-156.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d1-156", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-160.jpg", "full": "img/full/d1-160.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d1-160", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-255.jpg", "full": "img/full/d1-255.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d1-255", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-297.jpg", "full": "img/full/d1-297.jpg", "w": 4104, "h": 2309, "tw": 1000, "fw": 2560, "id": "d1-297", "cats": ["nature"]}], "date": "Fri 20 Nov", "place": "Thailand"}, {"key": "m20261121", "label": "UPLOAD_010", "sub": "20 photos · 2 videos", "items": [{"group": "", "note": "Full frame of cat", "details": "", "thumb": "img/d1-311.jpg", "full": "img/full/d1-311.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d1-311", "cats": ["nature"]}, {"group": "", "note": "The mangrove", "details": "", "thumb": "img/d1-314.jpg", "full": "img/full/d1-314.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d1-314", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-319.jpg", "full": "img/full/d1-319.jpg", "w": 4378, "h": 2919, "tw": 1000, "fw": 2560, "id": "d1-319", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-389.jpg", "full": "img/full/p-389.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-389", "phone": true, "cats": ["nature"]}, {"group": "", "note": "In my natural habitat", "details": "", "thumb": "img/p-401.jpg", "full": "img/full/p-401.jpg", "w": 2268, "h": 4032, "tw": 1000, "fw": 1440, "id": "p-401", "phone": true, "cats": ["disco", "nature"]}, {"group": "", "note": "Audition for David Attenboroughs apprentice declined, that was clearly not a fish.", "details": "", "thumb": "img/p-495.jpg", "full": "img/full/p-495.jpg", "w": 1920, "h": 1080, "id": "p-495", "phone": true, "video": "img/p-495.mp4", "cats": ["nature"]}, {"group": "", "note": "Fiddler crabs in all colours of the pantone", "details": "", "thumb": "img/d1-378.jpg", "full": "img/full/d1-378.jpg", "w": 2400, "h": 1600, "tw": 1000, "fw": 2400, "id": "d1-378", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-395.jpg", "full": "img/full/d1-395.jpg", "w": 3000, "h": 2000, "tw": 1000, "fw": 2560, "id": "d1-395", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-411.jpg", "full": "img/full/p-411.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-411", "phone": true, "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-430.jpg", "full": "img/full/d1-430.jpg", "w": 3000, "h": 2000, "tw": 1000, "fw": 2560, "id": "d1-430", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-C0004.jpg", "full": "img/full/d1-C0004.jpg", "video": "img/d1-C0004.mp4", "w": 16, "h": 9, "id": "d1-C0004", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-457.jpg", "full": "img/full/d1-457.jpg", "w": 1650, "h": 1100, "tw": 1000, "fw": 1650, "id": "d1-457", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-498.jpg", "full": "img/full/d1-498.jpg", "w": 4378, "h": 2919, "tw": 1000, "fw": 2560, "id": "d1-498", "cats": ["nature"]}, {"group": "", "note": "Was quite apprehensive seeing this on the way in and hearing there are thousands on the mangrove, thankfully this is scale 1:1000 or something and they were mainly postage stamp size 😅", "details": "", "thumb": "img/p-419.jpg", "full": "img/full/p-419.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-419", "phone": true, "cats": ["nature", "street"]}, {"group": "", "note": "They did the fun run like this on soft sand in 30°. Legendary.", "details": "", "thumb": "img/p-450.jpg", "full": "img/full/p-450.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-450", "phone": true, "cats": ["disco", "nature", "street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-458.jpg", "full": "img/full/p-458.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-458", "phone": true, "cats": ["nature", "street"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-514.jpg", "full": "img/full/d1-514.jpg", "w": 5380, "h": 3587, "tw": 1000, "fw": 2560, "id": "d1-514", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-516.jpg", "full": "img/full/d1-516.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d1-516", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-469.jpg", "full": "img/full/p-469.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-469", "phone": true, "cats": ["disco", "nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-528.jpg", "full": "img/full/d1-528.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d1-528", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d1-541.jpg", "full": "img/full/d1-541.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d1-541", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-474.jpg", "full": "img/full/p-474.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-474", "phone": true, "cats": ["nature"]}], "date": "Sat 21 Nov", "place": "Thailand"}, {"key": "m20261122", "label": "UPLOAD_011", "sub": "20 photos · 1 video", "items": [{"group": "", "note": "", "details": "", "thumb": "img/p-504.jpg", "full": "img/full/p-504.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-504", "phone": true, "cats": ["nature"]}, {"group": "", "note": "(trying) to learn a new camera", "details": "", "thumb": "img/d2-560.jpg", "full": "img/full/d2-560.jpg", "w": 2400, "h": 1600, "tw": 1000, "fw": 2400, "id": "d2-560", "cats": ["nature"]}, {"group": "", "note": "Barn swallow, perched on a wire", "details": "", "thumb": "img/d2-566.jpg", "full": "img/full/d2-566.jpg", "w": 2400, "h": 1600, "tw": 1000, "fw": 2400, "id": "d2-566", "cats": ["nature"]}, {"group": "", "note": "Barn swallow, sitting out the rain on a wire", "details": "", "thumb": "img/d2-569.jpg", "full": "img/full/d2-569.jpg", "w": 2400, "h": 1600, "tw": 1000, "fw": 2400, "id": "d2-569", "cats": ["nature"]}, {"group": "", "note": "This is a bee eater flicking up a big to eat it, quite a moment.", "details": "", "thumb": "img/d2-594.jpg", "full": "img/full/d2-594.jpg", "w": 2000, "h": 1333, "tw": 1000, "fw": 2000, "id": "d2-594", "cats": ["nature"]}, {"group": "", "note": "Great egret, waiting by the water tank", "details": "", "thumb": "img/d2-626.jpg", "full": "img/full/d2-626.jpg", "w": 3600, "h": 2400, "tw": 1000, "fw": 2560, "id": "d2-626", "cats": ["nature"]}, {"group": "", "note": "Bengal clock vine, climbing up the café", "details": "", "thumb": "img/p-540.jpg", "full": "img/full/p-540.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-540", "phone": true, "cats": ["nature", "street"]}, {"group": "", "note": "", "details": "", "thumb": "img/d2-637.jpg", "full": "img/full/d2-637.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d2-637", "cats": ["nature"]}, {"group": "", "note": "Fisher near Koh Lanta old town", "details": "", "thumb": "img/d2-640.jpg", "full": "img/full/d2-640.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d2-640", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-554.jpg", "full": "img/full/p-554.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-554", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Pacific reef heron, fishing from a rock", "details": "", "thumb": "img/d2-652.jpg", "full": "img/full/d2-652.jpg", "w": 2200, "h": 1467, "tw": 1000, "fw": 2200, "id": "d2-652", "cats": ["nature"]}, {"group": "", "note": "Pacific reef heron, braving the waves", "details": "", "thumb": "img/d2-653.jpg", "full": "img/full/d2-653.jpg", "w": 2400, "h": 1600, "tw": 1000, "fw": 2400, "id": "d2-653", "cats": ["nature"]}, {"group": "", "note": "Pacific reef heron, stalking the shoreline", "details": "", "thumb": "img/d2-660.jpg", "full": "img/full/d2-660.jpg", "w": 3000, "h": 2000, "tw": 1000, "fw": 2560, "id": "d2-660", "cats": ["nature"]}, {"group": "", "note": "Pacific reef heron, hunting along the rocks", "details": "", "thumb": "img/d2-664.jpg", "full": "img/full/d2-664.jpg", "w": 2600, "h": 1733, "tw": 1000, "fw": 2560, "id": "d2-664", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d2-680.jpg", "full": "img/full/d2-680.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d2-680", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d2-684.jpg", "full": "img/full/d2-684.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d2-684", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d2-693.jpg", "full": "img/full/d2-693.jpg", "w": 5298, "h": 2980, "tw": 1000, "fw": 2560, "id": "d2-693", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d2-694.jpg", "full": "img/full/d2-694.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d2-694", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-558.jpg", "full": "img/full/p-558.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-558", "phone": true, "cats": ["disco", "nature"]}, {"group": "", "note": "Human Poi firework", "details": "", "thumb": "img/p-616.jpg", "full": "img/full/p-616.jpg", "w": 1080, "h": 1920, "id": "p-616", "phone": true, "video": "img/p-616.mp4", "cats": ["disco", "nature"]}, {"group": "", "note": "Locals!", "details": "", "thumb": "img/p-591.jpg", "full": "img/full/p-591.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-591", "phone": true, "cats": ["disco"]}], "date": "Sun 22 Nov", "place": "Thailand"}, {"key": "m20261123", "label": "UPLOAD_012", "sub": "7 photos · 3 videos", "items": [{"group": "", "note": "", "details": "", "thumb": "img/p-664.jpg", "full": "img/full/p-664.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-664", "phone": true, "cats": ["disco"]}, {"group": "", "note": "The owner and some new chums at Horizon Bar, I was the only one not on mushrooms, I've changed.", "details": "", "thumb": "img/p-679.jpg", "full": "img/full/p-679.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-679", "phone": true, "cats": ["disco"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-684.jpg", "full": "img/full/p-684.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-684", "phone": true, "cats": ["street"]}, {"group": "", "note": "Bar on the way home. This guy was very talented, invited me to stay for a lock in jam session, it was quite beautiful.", "details": "", "thumb": "img/p-688.jpg", "full": "img/full/p-688.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "p-688", "phone": true, "cats": ["disco"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-740.jpg", "full": "img/full/p-740.jpg", "w": 1080, "h": 1920, "id": "p-740", "phone": true, "video": "img/p-740.mp4", "cats": ["disco"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-741.jpg", "full": "img/full/p-741.jpg", "w": 3840, "h": 2160, "id": "p-741", "phone": true, "video": "img/p-741.mp4", "cats": ["disco"]}, {"group": "", "note": "Common myna, strutting along the wall", "details": "", "thumb": "img/d3-696.jpg", "full": "img/full/d3-696.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d3-696", "cats": ["nature"]}, {"group": "", "note": "Common myna, keeping watch", "details": "", "thumb": "img/d3-699.jpg", "full": "img/full/d3-699.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d3-699", "cats": ["nature"]}, {"group": "", "note": "Accidental discovery of a very local cultural festival and fun run, very beautiful experience", "details": "", "thumb": "img/p-750.jpg", "full": "img/full/p-750.jpg", "w": 1920, "h": 1080, "id": "p-750", "phone": true, "video": "img/p-750.mp4", "cats": ["disco"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-717.jpg", "full": "img/full/p-717.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-717", "phone": true, "cats": ["street"]}], "date": "Mon 23 Nov", "place": "Thailand"}, {"key": "m20261124", "label": "UPLOAD_013", "sub": "35 photos", "items": [{"group": "", "note": "", "details": "", "thumb": "img/d3-702.jpg", "full": "img/full/d3-702.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d3-702", "cats": ["nature"]}, {"group": "", "note": "Koh lanta trek a few monkeys and some birds identified by audio only", "details": "", "thumb": "img/d3-710.jpg", "full": "img/full/d3-710.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d3-710", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-786.jpg", "full": "img/full/p-786.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-786", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Beautiful canopy", "details": "", "thumb": "img/p-790.jpg", "full": "img/full/p-790.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-790", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Pizzaman on tour", "details": "", "thumb": "img/p-798.jpg", "full": "img/full/p-798.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-798", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Not a fan of these :(", "details": "", "thumb": "img/d3-715.jpg", "full": "img/full/d3-715.jpg", "w": 4400, "h": 2933, "tw": 1000, "fw": 2560, "id": "d3-715", "cats": ["nature"]}, {"group": "", "note": "I like these", "details": "", "thumb": "img/d3-737.jpg", "full": "img/full/d3-737.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d3-737", "cats": ["nature"]}, {"group": "", "note": "Humid pack horse selfie", "details": "", "thumb": "img/p-818.jpg", "full": "img/full/p-818.jpg", "w": 2268, "h": 4032, "tw": 1000, "fw": 1440, "id": "p-818", "phone": true, "cats": ["disco", "nature"]}, {"group": "", "note": "The reward after the treck", "details": "", "thumb": "img/d3-742.jpg", "full": "img/full/d3-742.jpg", "w": 4916, "h": 2764, "tw": 1000, "fw": 2560, "id": "d3-742", "cats": ["nature"]}, {"group": "", "note": "Palmyra palm against the blue sky", "details": "", "thumb": "img/d3-744.jpg", "full": "img/full/d3-744.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d3-744", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-821.jpg", "full": "img/full/p-821.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-821", "phone": true, "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-827.jpg", "full": "img/full/p-827.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-827", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Making clothes patterns with leaves, love it", "details": "", "thumb": "img/p-74380.jpg", "full": "img/full/p-74380.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74380", "phone": true, "cats": ["nature", "street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-74423.jpg", "full": "img/full/p-74423.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74423", "phone": true, "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-74427.jpg", "full": "img/full/p-74427.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74427", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Bewaring of the monkeys", "details": "", "thumb": "img/p-74443.jpg", "full": "img/full/p-74443.jpg", "w": 2268, "h": 4032, "tw": 1000, "fw": 1440, "id": "p-74443", "phone": true, "cats": ["nature"]}, {"group": "", "note": "🥲", "details": "", "thumb": "img/p-845.jpg", "full": "img/full/p-845.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-845", "phone": true, "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-750.jpg", "full": "img/full/d3-750.jpg", "w": 5472, "h": 3079, "tw": 1000, "fw": 2560, "id": "d3-750", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-753.jpg", "full": "img/full/d3-753.jpg", "w": 4200, "h": 2800, "tw": 1000, "fw": 2560, "id": "d3-753", "cats": ["nature"]}, {"group": "", "note": "Yellow trumpetbush in bloom, with a carpenter bee", "details": "", "thumb": "img/d3-754.jpg", "full": "img/full/d3-754.jpg", "w": 3200, "h": 2133, "tw": 1000, "fw": 2560, "id": "d3-754", "cats": ["nature"]}, {"group": "", "note": "Interesting read - History of timekeeping", "details": "", "thumb": "img/p-74585.jpg", "full": "img/full/p-74585.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74585", "phone": true, "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-856.jpg", "full": "img/full/p-856.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-856", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Monkey grooming action", "details": "", "thumb": "img/d3-758.jpg", "full": "img/full/d3-758.jpg", "w": 3600, "h": 2400, "tw": 1000, "fw": 2560, "id": "d3-758", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-763.jpg", "full": "img/full/d3-763.jpg", "w": 4000, "h": 2667, "tw": 1000, "fw": 2560, "id": "d3-763", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-771.jpg", "full": "img/full/d3-771.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d3-771", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-772.jpg", "full": "img/full/d3-772.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d3-772", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-779.jpg", "full": "img/full/d3-779.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d3-779", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-784.jpg", "full": "img/full/d3-784.jpg", "w": 3600, "h": 2400, "tw": 1000, "fw": 2560, "id": "d3-784", "cats": ["nature"]}, {"group": "", "note": "That moment where you find the perfect seat", "details": "", "thumb": "img/d3-793.jpg", "full": "img/full/d3-793.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d3-793", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d3-798.jpg", "full": "img/full/d3-798.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d3-798", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-870.jpg", "full": "img/full/p-870.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-870", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Cheeky monkey, was definitely considering trying to borrow something from me", "details": "", "thumb": "img/p-875.jpg", "full": "img/full/p-875.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-875", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Little dove friend", "details": "", "thumb": "img/d4-814.jpg", "full": "img/full/d4-814.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d4-814", "cats": ["nature"]}, {"group": "", "note": "Daily sundowner", "details": "", "thumb": "img/d4-872.jpg", "full": "img/full/d4-872.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d4-872", "cats": ["disco", "nature"]}, {"group": "", "note": "Some sh*t was going down here. Not sure what the frog had done, but apparently he shouldn't do it again.", "details": "", "thumb": "img/p-915.jpg", "full": "img/full/p-915.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-915", "phone": true, "cats": ["nature", "street"]}], "date": "Tue 24 Nov", "place": "Thailand"}, {"key": "m20261125", "label": "UPLOAD_014", "sub": "8 photos · 1 video", "items": [{"group": "", "note": "Koh Lanta morning swim. Happy place.", "details": "", "thumb": "img/p-937.jpg", "full": "img/full/p-937.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "p-937", "phone": true, "cats": ["disco", "nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-949.jpg", "full": "img/full/p-949.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "p-949", "phone": true, "cats": ["disco", "nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-1011.jpg", "full": "img/full/p-1011.jpg", "w": 1920, "h": 1080, "id": "p-1011", "phone": true, "video": "img/p-1011.mp4", "cats": ["nature"]}, {"group": "", "note": "A butterfly kiss, when cocktails are the same price as beer.", "details": "", "thumb": "img/p-983.jpg", "full": "img/full/p-983.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-983", "phone": true, "cats": ["disco"]}, {"group": "", "note": "", "details": "", "thumb": "img/d4-881.jpg", "full": "img/full/d4-881.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d4-881", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d4-883.jpg", "full": "img/full/d4-883.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d4-883", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d4-885.jpg", "full": "img/full/d4-885.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d4-885", "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/d4-887.jpg", "full": "img/full/d4-887.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d4-887", "cats": ["nature"]}, {"group": "", "note": "Two for one, but not allowed to mix and match our stagger them, hmmm", "details": "", "thumb": "img/p-999.jpg", "full": "img/full/p-999.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-999", "phone": true, "cats": ["disco"]}], "date": "Wed 25 Nov", "place": "Thailand"}, {"key": "m20261126", "label": "UPLOAD_015", "sub": "6 photos", "items": [{"group": "", "note": "Let's get healthy after a 48 dance with suspected Dengue, but no hard feelings.", "details": "", "thumb": "img/p-74857.jpg", "full": "img/full/p-74857.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74857", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Dora the Explorer is alive again.", "details": "", "thumb": "img/p-74860.jpg", "full": "img/full/p-74860.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74860", "phone": true, "cats": ["disco"]}, {"group": "", "note": "Heliconia in flower", "details": "", "thumb": "img/p-1033.jpg", "full": "img/full/p-1033.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-1033", "phone": true, "cats": ["nature"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-74926.jpg", "full": "img/full/p-74926.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74926", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Tom Yum Soup but as a cocktail, a spicy one it was indeed.", "details": "", "thumb": "img/p-74932.jpg", "full": "img/full/p-74932.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-74932", "phone": true, "cats": ["disco"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-1043.jpg", "full": "img/full/p-1043.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1043", "phone": true, "cats": ["nature"]}], "date": "Thu 26 Nov", "place": "Thailand"}, {"key": "m20261127", "label": "UPLOAD_016", "sub": "17 photos · 2 videos", "items": [{"group": "", "note": "It is a busy place, love it.", "details": "", "thumb": "img/p-1084.jpg", "full": "img/full/p-1084.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1084", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-1091.jpg", "full": "img/full/p-1091.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-1091", "phone": true, "cats": ["street"]}, {"group": "", "note": "Avacado overload", "details": "", "thumb": "img/d5-896.jpg", "full": "img/full/d5-896.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-896", "cats": ["street"]}, {"group": "", "note": "Saigon streets", "details": "", "thumb": "img/d5-898.jpg", "full": "img/full/d5-898.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d5-898", "cats": ["street"]}, {"group": "", "note": "Stolen moment", "details": "", "thumb": "img/p-1107.jpg", "full": "img/full/p-1107.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-1107", "phone": true, "cats": ["street"]}, {"group": "", "note": "My kind of shop", "details": "", "thumb": "img/p-1147.jpg", "full": "img/full/p-1147.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-1147", "phone": true, "cats": ["street"]}, {"group": "", "note": "Best logo for a bakery I've ever seen. Strong.", "details": "", "thumb": "img/p-1154.jpg", "full": "img/full/p-1154.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1154", "phone": true, "cats": ["street"]}, {"group": "", "note": "Ho Chi Min <3", "details": "", "thumb": "img/d5-909.jpg", "full": "img/full/d5-909.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 1707, "id": "d5-909", "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-1180.jpg", "full": "img/full/p-1180.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1180", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-1185.jpg", "full": "img/full/p-1185.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1185", "phone": true, "cats": ["street"]}, {"group": "", "note": "Not sure what that means but will eat there when I get back", "details": "", "thumb": "img/p-1187.jpg", "full": "img/full/p-1187.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1187", "phone": true, "cats": ["street"]}, {"group": "", "note": "Belgian craft beer place in a colonial style house(?)", "details": "", "thumb": "img/p-1195.jpg", "full": "img/full/p-1195.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1195", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-1199.jpg", "full": "img/full/p-1199.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-1199", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-1237.jpg", "full": "img/full/p-1237.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1237", "phone": true, "cats": ["street"]}, {"group": "", "note": "Flash flood luckily was closed enough to swim back to the hotel", "details": "", "thumb": "img/p-1328.jpg", "full": "img/full/p-1328.jpg", "w": 1080, "h": 1920, "id": "p-1328", "phone": true, "video": "img/p-1328.mp4", "cats": ["street"]}, {"group": "", "note": "The only way to get around Saigon", "details": "", "thumb": "img/p-1331.jpg", "full": "img/full/p-1331.jpg", "w": 1080, "h": 1920, "id": "p-1331", "phone": true, "video": "img/p-1331.mp4", "cats": ["street"]}, {"group": "", "note": "Hidden rooftop cocktail bar Mary Jane, lock in late night.", "details": "", "thumb": "img/p-1294.jpg", "full": "img/full/p-1294.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1294", "phone": true, "cats": ["disco", "street"]}, {"group": "", "note": "The coolest hosts - 3 way back to back DJ sessions until 3am", "details": "", "thumb": "img/p-1346.jpg", "full": "img/full/p-1346.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1346", "phone": true, "cats": ["disco"]}, {"group": "", "note": "Tasty healthy? cocktail", "details": "", "thumb": "img/p-1296.jpg", "full": "img/full/p-1296.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-1296", "phone": true, "cats": ["disco"]}], "date": "Fri 27 Nov", "place": "Vietnam"}, {"key": "u018", "label": "UPLOAD_018", "sub": "14 photos · 1 video", "items": [{"group": "", "note": "Coconut coffee nom nom nom nom nom", "details": "", "thumb": "img/p-75071.jpg", "full": "img/full/p-75071.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75071", "phone": true, "cats": ["street"]}, {"group": "", "note": "Feeling like a local", "details": "", "thumb": "img/p-1083.jpg", "full": "img/full/p-1083.jpg", "w": 1280, "h": 720, "tw": 1000, "fw": 1280, "id": "p-1083", "phone": true, "cats": ["street"], "video": "img/p-1083.mp4"}, {"group": "", "note": "The original home of the Banh Mi", "details": "", "thumb": "img/p-75048.jpg", "full": "img/full/p-75048.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75048", "phone": true, "cats": ["street"]}, {"group": "", "note": "Not sure what is happening here but feels like the mildly wild time spent in Phuket.", "details": "", "thumb": "img/p-75054.jpg", "full": "img/full/p-75054.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75054", "phone": true, "cats": ["street"]}, {"group": "", "note": "Church is long, Rob is long.", "details": "", "thumb": "img/p-75101.jpg", "full": "img/full/p-75101.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75101", "phone": true, "cats": ["street"]}, {"group": "", "note": "Looks tasty, I'll be back!", "details": "", "thumb": "img/p-75130.jpg", "full": "img/full/p-75130.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75130", "phone": true, "cats": ["street"]}, {"group": "", "note": "This was gooooood", "details": "", "thumb": "img/p-75188.jpg", "full": "img/full/p-75188.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75188", "phone": true, "cats": ["disco"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-75203.jpg", "full": "img/full/p-75203.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75203", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-75204.jpg", "full": "img/full/p-75204.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75204", "phone": true, "cats": ["street"]}, {"group": "", "note": "No weasel coffee for me today, thank you", "details": "", "thumb": "img/p-75219.jpg", "full": "img/full/p-75219.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75219", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-75220.jpg", "full": "img/full/p-75220.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75220", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/p-75332.jpg", "full": "img/full/p-75332.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75332", "phone": true, "cats": ["street"]}, {"group": "", "note": "This was the best meal so far, 😋 glass noodle soup comes with a side box of refrigerated fresh herbs 🥲", "details": "", "thumb": "img/p-1279.jpg", "full": "img/full/p-1279.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-1279", "phone": true, "cats": ["street"]}, {"group": "", "note": "Making soft planz", "details": "", "thumb": "img/p-75372.jpg", "full": "img/full/p-75372.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-75372", "phone": true, "cats": ["disco"]}, {"group": "", "note": "Morning view Ho Chi Min <3", "details": "", "thumb": "img/p-75453.jpg", "full": "img/full/p-75453.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 1440, "id": "p-75453", "phone": true, "cats": ["street"]}], "date": "28 Nov (phone picks)", "place": "Vietnam"}, {"key": "u019", "label": "UPLOAD_019", "sub": "4 photos", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-11.jpg", "full": "img/full/q-11.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-11", "phone": true, "cats": ["nature", "street"], "ll": [11.0769, 106.1748]}, {"group": "", "note": "", "details": "", "thumb": "img/q-28.jpg", "full": "img/full/q-28.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-28", "phone": true, "cats": ["nature", "street"], "ll": [11.2414, 105.3294]}, {"group": "", "note": "", "details": "", "thumb": "img/q-48.jpg", "full": "img/full/q-48.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-48", "phone": true, "cats": ["disco"], "ll": [11.557, 104.9399]}, {"group": "", "note": "Arrived in Cambodia, more to come", "details": "", "thumb": "img/p-75572.jpg", "full": "img/full/p-75572.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "p-75572", "phone": true, "cats": ["disco", "street"]}], "date": "Cambodia arrival", "place": "Cambodia"}, {"key": "m20261129", "label": "UPLOAD_020", "sub": "8 photos", "date": "Sun 29 Nov", "place": "Cambodia", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-79.jpg", "full": "img/full/q-79.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-79", "phone": true, "cats": ["street"], "ll": [11.5823, 104.9189]}, {"group": "", "note": "", "details": "", "thumb": "img/q-99.jpg", "full": "img/full/q-99.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-99", "phone": true, "cats": ["nature", "street"], "ll": [12.0792, 105.0749]}, {"group": "", "note": "Banyan by the Siem Reap river", "details": "", "thumb": "img/q-143.jpg", "full": "img/full/q-143.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-143", "phone": true, "cats": ["nature"], "ll": [13.3605, 103.8596]}, {"group": "", "note": "", "details": "", "thumb": "img/q-158.jpg", "full": "img/full/q-158.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-158", "phone": true, "cats": ["nature", "street"], "ll": [13.356, 103.8577]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-918.jpg", "full": "img/full/d5-918.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-918", "phone": true, "cats": ["nature", "street"], "ll": [13.3538, 103.8563]}, {"group": "", "note": "Banyan tree spreading over the road", "details": "", "thumb": "img/q-176.jpg", "full": "img/full/q-176.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-176", "phone": true, "cats": ["nature"], "ll": [13.3538, 103.8563]}, {"group": "", "note": "", "details": "", "thumb": "img/q-188.jpg", "full": "img/full/q-188.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-188", "phone": true, "cats": ["nature", "street"], "ll": [13.3555, 103.8529]}, {"group": "", "note": "", "details": "", "thumb": "img/q-191.jpg", "full": "img/full/q-191.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-191", "phone": true, "cats": ["nature", "disco", "street"], "ll": [13.3557, 103.8516]}]}, {"key": "m20261130", "label": "UPLOAD_021", "sub": "47 photos · 2 videos", "date": "Mon 30 Nov", "place": "Cambodia", "items": [{"group": "", "note": "The local - Shooting pool every night", "details": "", "thumb": "img/q-207.jpg", "full": "img/full/q-207.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-207", "phone": true, "cats": ["disco"], "ll": [13.3545, 103.8518]}, {"group": "", "note": "", "details": "", "thumb": "img/q-293.jpg", "full": "img/full/q-293.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-293", "phone": true, "cats": ["street"], "ll": [13.4125, 103.8432]}, {"group": "", "note": "", "details": "", "thumb": "img/q-303.jpg", "full": "img/full/q-303.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-303", "phone": true, "cats": ["street"], "ll": [13.4125, 103.8432]}, {"group": "", "note": "Rain tree, spreading over the lawn", "details": "", "thumb": "img/q-326.jpg", "full": "img/full/q-326.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-326", "phone": true, "cats": ["nature"], "ll": [13.4459, 103.86]}, {"group": "", "note": "", "details": "", "thumb": "img/q-328.jpg", "full": "img/full/q-328.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-328", "phone": true, "cats": ["nature"], "ll": [13.4547, 103.8591]}, {"group": "", "note": "", "details": "", "thumb": "img/q-343.jpg", "full": "img/full/q-343.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-343", "phone": true, "cats": ["street"], "ll": [13.455, 103.8591]}, {"group": "", "note": "", "details": "", "thumb": "img/q-358.jpg", "full": "img/full/q-358.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-358", "phone": true, "cats": ["street"], "ll": [13.4653, 103.8714]}, {"group": "", "note": "", "details": "", "thumb": "img/q-380.jpg", "full": "img/full/q-380.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-380", "phone": true, "cats": ["nature", "street"], "ll": [13.4649, 103.8715]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-924.jpg", "full": "img/full/d5-924.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-924", "phone": true, "cats": ["street"], "ll": [13.4649, 103.8715]}, {"group": "", "note": "", "details": "", "thumb": "img/q-396.jpg", "full": "img/full/q-396.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-396", "phone": true, "cats": ["street"], "ll": [13.4647, 103.8715]}, {"group": "", "note": "", "details": "", "thumb": "img/q-413.jpg", "full": "img/full/q-413.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-413", "phone": true, "cats": ["nature"], "ll": [13.4646, 103.8716]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-932.jpg", "full": "img/full/d5-932.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-932", "phone": true, "cats": ["street"], "ll": [13.462, 103.8734]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-943.jpg", "full": "img/full/d5-943.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-943", "phone": true, "cats": ["street"], "ll": [13.462, 103.8734]}, {"group": "", "note": "Unbelievable skills.", "details": "", "thumb": "img/d5-947.jpg", "full": "img/full/d5-947.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-947", "phone": true, "cats": ["street"], "ll": [13.462, 103.8734]}, {"group": "", "note": "", "details": "", "thumb": "img/q-443.jpg", "full": "img/full/q-443.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-443", "phone": true, "cats": ["street"], "ll": [13.462, 103.8734]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-952.jpg", "full": "img/full/d5-952.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-952", "phone": true, "cats": ["street"], "ll": [13.462, 103.8734]}, {"group": "", "note": "", "details": "", "thumb": "img/q-463.jpg", "full": "img/full/q-463.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-463", "phone": true, "cats": ["nature"], "ll": [13.4625, 103.8723]}, {"group": "", "note": "", "details": "", "thumb": "img/q-474.jpg", "full": "img/full/q-474.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-474", "phone": true, "cats": ["nature"], "ll": [13.4812, 103.8711]}, {"group": "", "note": "No personal photographers for me this time.", "details": "", "thumb": "img/q-491.jpg", "full": "img/full/q-491.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-491", "phone": true, "cats": ["street"], "ll": [13.4665, 103.8948]}, {"group": "", "note": "", "details": "", "thumb": "img/q-503.jpg", "full": "img/full/q-503.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-503", "phone": true, "cats": ["nature"], "ll": [13.4634, 103.8951]}, {"group": "", "note": "But can still selfie.", "details": "", "thumb": "img/q-513.jpg", "full": "img/full/q-513.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-513", "phone": true, "cats": ["street"], "ll": [13.4628, 103.8947]}, {"group": "", "note": "", "details": "", "thumb": "img/q-522.jpg", "full": "img/full/q-522.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-522", "phone": true, "cats": ["street"], "ll": [13.4635, 103.8944]}, {"group": "", "note": "peace", "details": "", "thumb": "img/q-523.jpg", "full": "img/full/q-523.jpg", "w": 1080, "h": 1920, "id": "q-523", "phone": true, "cats": ["street"], "video": "img/q-523.mp4", "ll": [13.4635, 103.8944]}, {"group": "", "note": "", "details": "", "thumb": "img/q-529.jpg", "full": "img/full/q-529.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-529", "phone": true, "cats": ["nature", "street"], "ll": [13.4635, 103.8946]}, {"group": "", "note": "", "details": "", "thumb": "img/q-532.jpg", "full": "img/full/q-532.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-532", "phone": true, "cats": ["street"], "ll": [13.4673, 103.8948]}, {"group": "", "note": "", "details": "", "thumb": "img/q-548.jpg", "full": "img/full/q-548.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-548", "phone": true, "cats": ["street"], "ll": [13.4646, 103.9128]}, {"group": "", "note": "", "details": "", "thumb": "img/q-554.jpg", "full": "img/full/q-554.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-554", "phone": true, "cats": ["street"], "ll": [13.4646, 103.9128]}, {"group": "", "note": "Strangler fig, wrapped around its host tree", "details": "", "thumb": "img/q-557.jpg", "full": "img/full/q-557.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-557", "phone": true, "cats": ["nature", "street"], "ll": [13.4646, 103.913]}, {"group": "", "note": "Pink water lily, just opening", "details": "", "thumb": "img/d5-970.jpg", "full": "img/full/d5-970.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-970", "phone": true, "cats": ["nature"], "ll": [13.4646, 103.913]}, {"group": "", "note": "Sacred lotus, a single flower above the pads", "details": "", "thumb": "img/d5-974.jpg", "full": "img/full/d5-974.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-974", "phone": true, "cats": ["nature"], "ll": [13.4462, 103.9205]}, {"group": "", "note": "", "details": "", "thumb": "img/q-569.jpg", "full": "img/full/q-569.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-569", "phone": true, "cats": ["nature"], "ll": [13.4462, 103.9205]}, {"group": "", "note": "", "details": "", "thumb": "img/q-587.jpg", "full": "img/full/q-587.jpg", "w": 1080, "h": 1920, "id": "q-587", "phone": true, "cats": ["street"], "video": "img/q-587.mp4", "ll": [13.4462, 103.9205]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-980.jpg", "full": "img/full/d5-980.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 2560, "id": "d5-980", "phone": true, "cats": ["nature"], "ll": [13.4463, 103.9202]}, {"group": "", "note": "Stone elephant selfie", "details": "", "thumb": "img/q-612.jpg", "full": "img/full/q-612.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-612", "phone": true, "cats": ["street"], "ll": [13.4463, 103.9202]}, {"group": "", "note": "", "details": "", "thumb": "img/q-628.jpg", "full": "img/full/q-628.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-628", "phone": true, "cats": ["nature"], "ll": [13.44, 103.9214]}, {"group": "", "note": "The king must have had impeccable calf muscles.", "details": "", "thumb": "img/q-635.jpg", "full": "img/full/q-635.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-635", "phone": true, "cats": ["street"], "ll": [13.435, 103.921]}, {"group": "", "note": "", "details": "", "thumb": "img/q-640.jpg", "full": "img/full/q-640.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-640", "phone": true, "cats": ["street"], "ll": [13.435, 103.9208]}, {"group": "", "note": "", "details": "", "thumb": "img/q-647.jpg", "full": "img/full/q-647.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-647", "phone": true, "cats": ["nature"], "ll": [13.4351, 103.9204]}, {"group": "", "note": "", "details": "", "thumb": "img/q-663.jpg", "full": "img/full/q-663.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-663", "phone": true, "cats": ["nature"], "ll": [13.4347, 103.9206]}, {"group": "", "note": "", "details": "", "thumb": "img/q-669.jpg", "full": "img/full/q-669.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-669", "phone": true, "cats": ["street"], "ll": [13.4329, 103.9095]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-987.jpg", "full": "img/full/d5-987.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 2560, "id": "d5-987", "phone": true, "cats": ["nature", "street"], "ll": [13.4329, 103.9095]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-990.jpg", "full": "img/full/d5-990.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-990", "phone": true, "cats": ["street"], "ll": [13.4329, 103.9095]}, {"group": "", "note": "", "details": "", "thumb": "img/q-683.jpg", "full": "img/full/q-683.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-683", "phone": true, "cats": ["street"], "ll": [13.43, 103.8996]}, {"group": "", "note": "", "details": "", "thumb": "img/q-704.jpg", "full": "img/full/q-704.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-704", "phone": true, "cats": ["nature"], "ll": [13.4299, 103.8991]}, {"group": "", "note": "", "details": "", "thumb": "img/q-733.jpg", "full": "img/full/q-733.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-733", "phone": true, "cats": ["street"], "ll": [13.4302, 103.9018]}, {"group": "", "note": "", "details": "", "thumb": "img/q-744.jpg", "full": "img/full/q-744.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-744", "phone": true, "cats": ["nature"], "ll": [13.4303, 103.9033]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-992.jpg", "full": "img/full/d5-992.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 2560, "id": "d5-992", "phone": true, "cats": ["nature"], "ll": [13.4303, 103.9033]}, {"group": "", "note": "Silk-cotton trees growing over the ruins", "details": "", "thumb": "img/d5-1007.jpg", "full": "img/full/d5-1007.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1007", "phone": true, "cats": ["nature", "street"], "ll": [13.4303, 103.9033]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1017.jpg", "full": "img/full/d5-1017.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1017", "phone": true, "cats": ["street"]}]}, {"key": "m20261201", "label": "UPLOAD_022", "sub": "26 photos · 2 videos", "date": "Tue 1 Dec", "place": "Cambodia", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-781.jpg", "full": "img/full/q-781.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-781", "phone": true, "cats": ["nature", "street"], "ll": [13.4118, 103.8642]}, {"group": "", "note": "", "details": "", "thumb": "img/q-785.jpg", "full": "img/full/q-785.jpg", "w": 1920, "h": 1080, "id": "q-785", "phone": true, "cats": ["nature", "street"], "video": "img/q-785.mp4", "ll": [13.4111, 103.8654]}, {"group": "", "note": "", "details": "", "thumb": "img/q-795.jpg", "full": "img/full/q-795.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-795", "phone": true, "cats": ["nature", "street"], "ll": [13.4112, 103.8655]}, {"group": "", "note": "", "details": "", "thumb": "img/q-813.jpg", "full": "img/full/q-813.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-813", "phone": true, "cats": ["nature", "street"], "ll": [13.4127, 103.8641]}, {"group": "", "note": "", "details": "", "thumb": "img/q-829.jpg", "full": "img/full/q-829.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-829", "phone": true, "cats": ["nature"], "ll": [13.4134, 103.8641]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1032.jpg", "full": "img/full/d5-1032.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1032", "phone": true, "cats": ["nature", "street"], "ll": [13.4134, 103.8641]}, {"group": "", "note": "", "details": "", "thumb": "img/f-9202.jpg", "full": "img/full/f-9202.jpg", "w": 480, "h": 848, "id": "f-9202", "phone": true, "video": "img/f-9202.mp4", "cats": ["nature"], "ll": [13.4127, 103.864]}, {"group": "", "note": "", "details": "", "thumb": "img/q-857.jpg", "full": "img/full/q-857.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-857", "phone": true, "cats": ["street"], "ll": [13.4121, 103.8635]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1035.jpg", "full": "img/full/d5-1035.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1035", "phone": true, "cats": ["nature", "street"], "ll": [13.4121, 103.8635]}, {"group": "", "note": "", "details": "", "thumb": "img/q-869.jpg", "full": "img/full/q-869.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-869", "phone": true, "cats": ["street"], "ll": [13.4121, 103.8669]}, {"group": "", "note": "", "details": "", "thumb": "img/q-875.jpg", "full": "img/full/q-875.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-875", "phone": true, "cats": ["street"], "ll": [13.4127, 103.867]}, {"group": "", "note": "", "details": "", "thumb": "img/q-888.jpg", "full": "img/full/q-888.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-888", "phone": true, "cats": ["street"], "ll": [13.4123, 103.8667]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1049.jpg", "full": "img/full/d5-1049.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1049", "phone": true, "cats": ["nature", "street"], "ll": [13.4123, 103.8667]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1057.jpg", "full": "img/full/d5-1057.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 2560, "id": "d5-1057", "phone": true, "cats": ["street"], "ll": [13.4409, 103.8595]}, {"group": "", "note": "", "details": "", "thumb": "img/q-933.jpg", "full": "img/full/q-933.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-933", "phone": true, "cats": ["nature", "street"], "ll": [13.4409, 103.8595]}, {"group": "", "note": "", "details": "", "thumb": "img/q-939.jpg", "full": "img/full/q-939.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-939", "phone": true, "cats": ["street"], "ll": [13.4413, 103.8595]}, {"group": "", "note": "", "details": "", "thumb": "img/q-947.jpg", "full": "img/full/q-947.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-947", "phone": true, "cats": ["street"], "ll": [13.4411, 103.8591]}, {"group": "", "note": "", "details": "", "thumb": "img/q-949.jpg", "full": "img/full/q-949.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-949", "phone": true, "cats": ["street"], "ll": [13.4411, 103.8591]}, {"group": "", "note": "", "details": "", "thumb": "img/q-958.jpg", "full": "img/full/q-958.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-958", "phone": true, "cats": ["street"], "ll": [13.4408, 103.8595]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1061.jpg", "full": "img/full/d5-1061.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1061", "phone": true, "cats": ["street"], "ll": [13.4408, 103.8595]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1063.jpg", "full": "img/full/d5-1063.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1063", "phone": true, "cats": ["street"], "ll": [13.4408, 103.8595]}, {"group": "", "note": "Spung tree roots swallowing Ta Prohm", "details": "", "thumb": "img/q-977.jpg", "full": "img/full/q-977.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-977", "phone": true, "cats": ["nature"], "ll": [13.435, 103.8903]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1002.jpg", "full": "img/full/q-1002.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1002", "phone": true, "cats": ["nature", "street"], "ll": [13.435, 103.89]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1025.jpg", "full": "img/full/q-1025.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1025", "phone": true, "cats": ["nature"], "ll": [13.4347, 103.8888]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1050.jpg", "full": "img/full/q-1050.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1050", "phone": true, "cats": ["street"], "ll": [13.4347, 103.8856]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1074.jpg", "full": "img/full/d5-1074.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1074", "phone": true, "cats": ["nature", "street"], "ll": [13.4347, 103.8856]}, {"group": "", "note": "", "details": "", "thumb": "img/f-9201.jpg", "full": "img/full/f-9201.jpg", "w": 899, "h": 1599, "tw": 899, "fw": 899, "id": "f-9201", "phone": true, "cats": ["nature", "street"], "ll": [13.435, 103.889]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1066.jpg", "full": "img/full/q-1066.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1066", "phone": true, "cats": ["street"], "ll": [13.4302, 103.9028]}]}, {"key": "m20261202", "label": "UPLOAD_023", "sub": "21 photos · 1 video", "date": "Wed 2 Dec", "place": "Cambodia", "items": [{"group": "", "note": "My birding guide, for the day Mott. We spotted 46 species! Without him I would have probably seen around 3.5. Hero.", "details": "", "thumb": "img/q-1126.jpg", "full": "img/full/q-1126.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1126", "phone": true, "cats": ["nature", "street"], "ll": [13.3496, 103.8648]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1141.jpg", "full": "img/full/q-1141.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1141", "phone": true, "cats": ["nature"], "ll": [13.2942, 103.8686]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1148.jpg", "full": "img/full/q-1148.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1148", "phone": true, "cats": ["nature", "street"], "ll": [13.2894, 103.87]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1157.jpg", "full": "img/full/q-1157.jpg", "w": 2268, "h": 4032, "tw": 1000, "fw": 2560, "id": "q-1157", "phone": true, "cats": ["street"], "ll": [13.2857, 103.8717]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1168.jpg", "full": "img/full/q-1168.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1168", "phone": true, "cats": ["nature"], "ll": [13.2884, 103.8699]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1199.jpg", "full": "img/full/q-1199.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1199", "phone": true, "cats": ["nature"], "ll": [13.3038, 103.8215]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1096.jpg", "full": "img/full/d5-1096.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1096", "phone": true, "cats": ["nature"], "ll": [13.328, 103.8084]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1110.jpg", "full": "img/full/d5-1110.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1110", "phone": true, "cats": ["nature"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "Olive-backed sunbird, hovering in the bare branches", "details": "", "thumb": "img/d5-1120.jpg", "full": "img/full/d5-1120.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1120", "phone": true, "cats": ["nature", "disco", "street"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1210.jpg", "full": "img/full/q-1210.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1210", "phone": true, "cats": ["nature", "street"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1201.jpg", "full": "img/full/d5-1201.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1201", "phone": true, "cats": ["nature"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "Black drongo, flying over the treeline", "details": "", "thumb": "img/d5-1249.jpg", "full": "img/full/d5-1249.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1249", "phone": true, "cats": ["nature"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "Sacred lotus, flowers scattered across the pads", "details": "", "thumb": "img/d5-1273.jpg", "full": "img/full/d5-1273.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1273", "phone": true, "cats": ["nature"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1338.jpg", "full": "img/full/d5-1338.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1338", "phone": true, "cats": ["nature", "street"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "A field of sacred lotus running to the hill", "details": "", "thumb": "img/d5-1474.jpg", "full": "img/full/d5-1474.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1474", "phone": true, "cats": ["nature"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "Morning glory, flowering in the dry scrub", "details": "", "thumb": "img/d5-1478.jpg", "full": "img/full/d5-1478.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1478", "phone": true, "cats": ["nature"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "Sacred lotus, a flower with a bud below", "details": "", "thumb": "img/d5-1497.jpg", "full": "img/full/d5-1497.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1497", "phone": true, "cats": ["nature"], "ll": [13.3048, 103.8183]}, {"group": "", "note": "Yellow-vented bulbul, perched in the bamboo", "details": "", "thumb": "img/d5-1548.jpg", "full": "img/full/d5-1548.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1548", "phone": true, "cats": ["nature"]}, {"group": "", "note": "Frangipani in bloom, with a spray of buds", "details": "", "thumb": "img/d5-1591.jpg", "full": "img/full/d5-1591.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1591", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1240.jpg", "full": "img/full/q-1240.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1240", "phone": true, "cats": ["disco", "street"], "ll": [13.3546, 103.8531]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1242.jpg", "full": "img/full/q-1242.jpg", "w": 3840, "h": 2160, "id": "q-1242", "phone": true, "cats": ["street"], "video": "img/q-1242.mp4", "ll": [13.3547, 103.8531]}, {"group": "", "note": "Welsh pub in Siem Reap - RANDOM!", "details": "", "thumb": "img/q-1264.jpg", "full": "img/full/q-1264.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1264", "phone": true, "cats": ["disco"], "ll": [13.3541, 103.8561]}]}, {"key": "m20261203", "label": "UPLOAD_024", "sub": "10 photos", "date": "Thu 3 Dec", "place": "Cambodia", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-1308.jpg", "full": "img/full/q-1308.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1308", "phone": true, "cats": ["disco", "street"], "ll": [13.3565, 103.8538]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1344.jpg", "full": "img/full/q-1344.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1344", "phone": true, "cats": ["street"], "ll": [13.4125, 103.8571]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1411.jpg", "full": "img/full/q-1411.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1411", "phone": true, "cats": ["street"], "ll": [13.4111, 103.8654]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1744.jpg", "full": "img/full/d5-1744.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1744", "phone": true, "cats": ["nature", "street"], "ll": [13.4112, 103.8655]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1767.jpg", "full": "img/full/d5-1767.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1767", "phone": true, "cats": ["street"], "ll": [13.4112, 103.8655]}, {"group": "", "note": "He was an angry monjey", "details": "", "thumb": "img/q-1426.jpg", "full": "img/full/q-1426.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1426", "phone": true, "cats": ["nature", "street"], "ll": [13.4111, 103.8655]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1773.jpg", "full": "img/full/d5-1773.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1773", "phone": true, "cats": ["nature", "street"], "ll": [13.4111, 103.8655]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1434.jpg", "full": "img/full/q-1434.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1434", "phone": true, "cats": ["nature", "street"], "ll": [13.4116, 103.8609]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1813.jpg", "full": "img/full/d5-1813.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1813", "phone": true, "cats": ["street"], "ll": [13.4116, 103.8609]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1974.jpg", "full": "img/full/d5-1974.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1974", "phone": true, "cats": ["nature", "street"]}]}, {"key": "m20261205", "label": "UPLOAD_026", "sub": "3 photos", "date": "Sat 5 Dec", "place": "Cambodia", "items": [{"group": "", "note": "Didn't manage to photograph the common Kinfisher on a lotus flower, but it basically looked like this. Amazing.", "details": "", "thumb": "img/q-1598.jpg", "full": "img/full/q-1598.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1598", "phone": true, "cats": ["nature"], "ll": [13.3708, 103.8357]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1600.jpg", "full": "img/full/q-1600.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1600", "phone": true, "cats": ["nature"], "ll": [13.3708, 103.8354]}, {"group": "", "note": "Taking the family for dinner.", "details": "", "thumb": "img/q-1604.jpg", "full": "img/full/q-1604.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-1604", "phone": true, "cats": ["nature", "disco", "street"], "ll": [13.3597, 103.8496]}]}, {"key": "m20261207", "label": "UPLOAD_028", "sub": "6 photos", "date": "Mon 7 Dec", "place": "Cambodia", "items": [{"group": "", "note": "Over and out Siem reap, only 4 days later than planned.", "details": "", "thumb": "img/q-1658.jpg", "full": "img/full/q-1658.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-1658", "phone": true, "cats": ["street"], "ll": [13.3658, 103.852]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1676.jpg", "full": "img/full/q-1676.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1676", "phone": true, "cats": ["nature"], "ll": [13.0976, 103.1988]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1686.jpg", "full": "img/full/q-1686.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1686", "phone": true, "cats": ["nature", "street"], "ll": [13.1, 103.1977]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1691.jpg", "full": "img/full/q-1691.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1691", "phone": true, "cats": ["nature", "street"], "ll": [13.1051, 103.2017]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1697.jpg", "full": "img/full/q-1697.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1697", "phone": true, "cats": ["nature"], "ll": [13.1059, 103.2007]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1975.jpg", "full": "img/full/d5-1975.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1975", "phone": true, "cats": ["nature"], "ll": [13.1059, 103.2007]}]}, {"key": "m20261208", "label": "UPLOAD_029", "sub": "1 photo", "date": "Tue 8 Dec", "place": "Cambodia", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-1716.jpg", "full": "img/full/q-1716.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1716", "phone": true, "cats": ["street"], "ll": [13.0915, 103.2056]}]}, {"key": "m20261209", "label": "UPLOAD_030", "sub": "8 photos", "date": "Wed 9 Dec", "place": "Cambodia", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-1778.jpg", "full": "img/full/q-1778.jpg", "w": 2268, "h": 4032, "tw": 1000, "fw": 2560, "id": "q-1778", "phone": true, "cats": ["street"], "ll": [11.5761, 104.9239]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1788.jpg", "full": "img/full/q-1788.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1788", "phone": true, "cats": ["street"], "ll": [11.5762, 104.9231]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1793.jpg", "full": "img/full/q-1793.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1793", "phone": true, "cats": ["street"], "ll": [11.5761, 104.9235]}, {"group": "", "note": "Desert rose in flower", "details": "", "thumb": "img/q-1820.jpg", "full": "img/full/q-1820.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-1820", "phone": true, "cats": ["nature"], "ll": [11.5761, 104.9235]}, {"group": "", "note": "Rangoon creeper, flowering in the hedge", "details": "", "thumb": "img/d5-1978.jpg", "full": "img/full/d5-1978.jpg", "w": 3648, "h": 5472, "tw": 1000, "fw": 2560, "id": "d5-1978", "phone": true, "cats": ["nature"], "ll": [11.5761, 104.9235]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-1980.jpg", "full": "img/full/d5-1980.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-1980", "phone": true, "cats": ["street"]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1852.jpg", "full": "img/full/q-1852.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1852", "phone": true, "cats": ["street"], "ll": [11.566, 104.9321]}, {"group": "", "note": "", "details": "", "thumb": "img/q-1877.jpg", "full": "img/full/q-1877.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-1877", "phone": true, "cats": ["street"], "ll": [11.5759, 104.925]}]}, {"key": "m20261210", "label": "UPLOAD_031", "sub": "11 photos · 1 video", "date": "Thu 10 Dec", "place": "Cambodia → Vietnam", "items": [{"group": "", "note": "Speedboat from Cambodia back into Vietnam with a Belgian couple, only 3 on the boat so we made it in 4 hours and 4 beers not 6!", "details": "", "thumb": "img/q-1937.jpg", "full": "img/full/q-1937.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-1937", "phone": true, "cats": ["street"], "ll": [11.5476, 104.9717]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2010.jpg", "full": "img/full/d5-2010.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2010", "phone": true, "cats": ["nature", "street"], "ll": [10.925, 105.1805]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2011.jpg", "full": "img/full/d5-2011.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2011", "phone": true, "cats": ["nature", "street"], "ll": [10.925, 105.1805]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2041.jpg", "full": "img/full/q-2041.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2041", "phone": true, "cats": ["street"], "ll": [10.925, 105.1805]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2064.jpg", "full": "img/full/q-2064.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2064", "phone": true, "cats": ["nature", "street"], "ll": [10.904, 105.1835]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2073.jpg", "full": "img/full/q-2073.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2073", "phone": true, "cats": ["nature"], "ll": [10.8858, 105.1831]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2076.jpg", "full": "img/full/q-2076.jpg", "w": 1920, "h": 1080, "id": "q-2076", "phone": true, "cats": ["nature", "street"], "video": "img/q-2076.mp4", "ll": [10.857, 105.1894]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2080.jpg", "full": "img/full/q-2080.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2080", "phone": true, "cats": ["nature"], "ll": [10.8033, 105.224]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2101.jpg", "full": "img/full/q-2101.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2101", "phone": true, "cats": ["nature"], "ll": [10.7991, 105.1949]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2017.jpg", "full": "img/full/d5-2017.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2017", "phone": true, "cats": ["nature"], "ll": [10.7991, 105.1949]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2021.jpg", "full": "img/full/d5-2021.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2021", "phone": true, "cats": ["nature"], "ll": [10.7991, 105.1949]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2023.jpg", "full": "img/full/d5-2023.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2023", "phone": true, "cats": ["nature"], "ll": [10.7991, 105.1949]}]}, {"key": "m20261211", "label": "UPLOAD_032", "sub": "37 photos · 1 video", "date": "Fri 11 Dec", "place": "Vietnam", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-2146.jpg", "full": "img/full/q-2146.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2146", "phone": true, "cats": ["nature"], "ll": [10.5699, 105.0481]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2152.jpg", "full": "img/full/q-2152.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2152", "phone": true, "cats": ["nature"], "ll": [10.5723, 105.0476]}, {"group": "", "note": "Magical rowing boat experience through the mangrove.", "details": "", "thumb": "img/q-2161.jpg", "full": "img/full/q-2161.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-2161", "phone": true, "cats": ["street"], "ll": [10.572, 105.0482]}, {"group": "", "note": "Sacred lotus in the Tra Su forest", "details": "", "thumb": "img/q-2165.jpg", "full": "img/full/q-2165.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2165", "phone": true, "cats": ["nature"], "ll": [10.5756, 105.049]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2174.jpg", "full": "img/full/q-2174.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2174", "phone": true, "cats": ["nature", "street"], "ll": [10.5734, 105.0472]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2178.jpg", "full": "img/full/q-2178.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2178", "phone": true, "cats": ["street"], "ll": [10.5736, 105.0471]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2188.jpg", "full": "img/full/q-2188.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2188", "phone": true, "cats": ["nature", "street"], "ll": [10.5745, 105.0469]}, {"group": "", "note": "Flycatchers at work, Tra Su", "details": "", "thumb": "img/d5-C0010.jpg", "full": "img/full/d5-C0010.jpg", "w": 1280, "h": 720, "id": "d5-C0010", "phone": true, "video": "img/d5-C0010.mp4", "cats": ["nature"], "ll": [10.5843, 105.059]}, {"group": "", "note": "Cajeput (paperbark) trees lining the path", "details": "", "thumb": "img/q-2201.jpg", "full": "img/full/q-2201.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2201", "phone": true, "cats": ["nature"], "ll": [10.5821, 105.0595]}, {"group": "", "note": "Felt like the Amazon.", "details": "", "thumb": "img/q-2213.jpg", "full": "img/full/q-2213.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2213", "phone": true, "cats": ["nature", "street"], "ll": [10.5843, 105.059]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2036.jpg", "full": "img/full/d5-2036.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2036", "phone": true, "cats": ["nature"], "ll": [10.5843, 105.059]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2218.jpg", "full": "img/full/q-2218.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-2218", "phone": true, "cats": ["street"], "ll": [10.5843, 105.059]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2060.jpg", "full": "img/full/d5-2060.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2060", "phone": true, "cats": ["nature", "street"], "ll": [10.5843, 105.059]}, {"group": "", "note": "Young black-crowned night heron, watching from a branch", "details": "", "thumb": "img/d5-2070.jpg", "full": "img/full/d5-2070.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2070", "phone": true, "cats": ["nature", "street"], "ll": [10.5843, 105.059]}, {"group": "", "note": "Young black-crowned night heron, walking the branch", "details": "", "thumb": "img/d5-2072.jpg", "full": "img/full/d5-2072.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2072", "phone": true, "cats": ["nature"], "ll": [10.5843, 105.059]}, {"group": "", "note": "Black-crowned night heron, perched at the top of a tree", "details": "", "thumb": "img/d5-2079.jpg", "full": "img/full/d5-2079.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2079", "phone": true, "cats": ["nature"], "ll": [10.5843, 105.059]}, {"group": "", "note": "Greater coucal, sitting on top of its nest", "details": "", "thumb": "img/d5-2088.jpg", "full": "img/full/d5-2088.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2088", "phone": true, "cats": ["nature"], "ll": [10.5843, 105.059]}, {"group": "", "note": "Greater coucal, peering out from its nest", "details": "", "thumb": "img/d5-2120.jpg", "full": "img/full/d5-2120.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2120", "phone": true, "cats": ["nature"], "ll": [10.5843, 105.059]}, {"group": "", "note": "Bush allamanda in flower", "details": "", "thumb": "img/q-2237.jpg", "full": "img/full/q-2237.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2237", "phone": true, "cats": ["nature"], "ll": [10.5743, 105.0468]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2239.jpg", "full": "img/full/q-2239.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2239", "phone": true, "cats": ["nature"], "ll": [10.5743, 105.0468]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2188.jpg", "full": "img/full/d5-2188.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2188", "phone": true, "cats": ["nature", "street"], "ll": [10.5743, 105.0468]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2250.jpg", "full": "img/full/q-2250.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2250", "phone": true, "cats": ["street"], "ll": [10.5736, 105.0471]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2254.jpg", "full": "img/full/q-2254.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2254", "phone": true, "cats": ["nature", "street"], "ll": [10.5735, 105.0471]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2201.jpg", "full": "img/full/d5-2201.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2201", "phone": true, "cats": ["nature", "street"], "ll": [10.5735, 105.0471]}, {"group": "", "note": "Pink water lily among the lily pads", "details": "", "thumb": "img/d5-2236.jpg", "full": "img/full/d5-2236.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2236", "phone": true, "cats": ["nature", "street"], "ll": [10.5732, 105.0469]}, {"group": "", "note": "Bougainvillea lining the path", "details": "", "thumb": "img/q-2274.jpg", "full": "img/full/q-2274.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2274", "phone": true, "cats": ["nature"], "ll": [10.5732, 105.0469]}, {"group": "", "note": "Dendrobium orchid in flower", "details": "", "thumb": "img/q-2287.jpg", "full": "img/full/q-2287.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2287", "phone": true, "cats": ["nature"], "ll": [10.573, 105.0461]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2290.jpg", "full": "img/full/q-2290.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2290", "phone": true, "cats": ["street"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "Black-crowned night heron in flight", "details": "", "thumb": "img/d5-2259.jpg", "full": "img/full/d5-2259.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2259", "phone": true, "cats": ["nature"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "Young night herons and an egret, feeding in the swamp", "details": "", "thumb": "img/d5-2299.jpg", "full": "img/full/d5-2299.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2299", "phone": true, "cats": ["nature"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "Egrets and a young night heron, by a fallen log", "details": "", "thumb": "img/d5-2329.jpg", "full": "img/full/d5-2329.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2329", "phone": true, "cats": ["nature"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "Black-crowned night heron, resting on a fallen branch", "details": "", "thumb": "img/d5-2347.jpg", "full": "img/full/d5-2347.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2347", "phone": true, "cats": ["nature"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "Black-crowned night heron, waiting in the reeds", "details": "", "thumb": "img/d5-2435.jpg", "full": "img/full/d5-2435.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2435", "phone": true, "cats": ["nature"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "Pigeon, sunning on the roof by the bird towers", "details": "", "thumb": "img/d5-2444.jpg", "full": "img/full/d5-2444.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2444", "phone": true, "cats": ["nature"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2446.jpg", "full": "img/full/d5-2446.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2446", "phone": true, "cats": ["nature", "street"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "Egrets, stepping across the logs", "details": "", "thumb": "img/d5-2463.jpg", "full": "img/full/d5-2463.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2463", "phone": true, "cats": ["nature"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2492.jpg", "full": "img/full/d5-2492.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2492", "phone": true, "cats": ["nature", "street"], "ll": [10.5728, 105.0473]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2342.jpg", "full": "img/full/q-2342.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2342", "phone": true, "cats": ["disco", "street"], "ll": [10.0331, 105.7866]}]}, {"key": "m20261212", "label": "UPLOAD_033", "sub": "8 photos", "date": "Sat 12 Dec", "place": "Vietnam", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-2378.jpg", "full": "img/full/q-2378.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2378", "phone": true, "cats": ["street"], "ll": [10.034, 105.7825]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2406.jpg", "full": "img/full/q-2406.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2406", "phone": true, "cats": ["street"], "ll": [10.0331, 105.7866]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2420.jpg", "full": "img/full/q-2420.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2420", "phone": true, "cats": ["street"], "ll": [10.0331, 105.7866]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2425.jpg", "full": "img/full/q-2425.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2425", "phone": true, "cats": ["nature"], "ll": [10.032, 105.7885]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2437.jpg", "full": "img/full/q-2437.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2437", "phone": true, "cats": ["street"], "ll": [10.0316, 105.7873]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2443.jpg", "full": "img/full/q-2443.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2443", "phone": true, "cats": ["street"], "ll": [10.0369, 105.7902]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2457.jpg", "full": "img/full/q-2457.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2457", "phone": true, "cats": ["nature"], "ll": [10.0368, 105.79]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2466.jpg", "full": "img/full/q-2466.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2466", "phone": true, "cats": ["street"], "ll": [10.0339, 105.7887]}]}, {"key": "m20261213", "label": "UPLOAD_034", "sub": "31 photos · 2 videos", "date": "Sun 13 Dec", "place": "Vietnam", "items": [{"group": "", "note": "", "details": "", "thumb": "img/q-2473.jpg", "full": "img/full/q-2473.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2473", "phone": true, "cats": ["nature", "street"], "ll": [10.0307, 105.7877]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2493.jpg", "full": "img/full/q-2493.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2493", "phone": true, "cats": ["nature"], "ll": [10.0169, 105.7728]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2527.jpg", "full": "img/full/q-2527.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2527", "phone": true, "cats": ["street"], "ll": [10.0024, 105.7441]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2529.jpg", "full": "img/full/q-2529.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2529", "phone": true, "cats": ["nature"], "ll": [10.0024, 105.7441]}, {"group": "", "note": "The local 'Starbucks' as our guide explained, delicious.", "details": "", "thumb": "img/q-2555.jpg", "full": "img/full/q-2555.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2555", "phone": true, "cats": ["street"], "ll": [10.0027, 105.745]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2577.jpg", "full": "img/full/q-2577.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2577", "phone": true, "cats": ["street"], "ll": [10.0009, 105.7444]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2579.jpg", "full": "img/full/q-2579.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2579", "phone": true, "cats": ["street"], "ll": [10.0014, 105.7431]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2580.jpg", "full": "img/full/q-2580.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2580", "phone": true, "cats": ["street"], "ll": [10.0014, 105.7431]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2598.jpg", "full": "img/full/q-2598.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2598", "phone": true, "cats": ["nature", "street"], "ll": [9.9998, 105.743]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2604.jpg", "full": "img/full/q-2604.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2604", "phone": true, "cats": ["nature", "street"], "ll": [9.9943, 105.7199]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2606.jpg", "full": "img/full/q-2606.jpg", "w": 4032, "h": 2268, "tw": 1000, "fw": 2560, "id": "q-2606", "phone": true, "cats": ["street"], "ll": [9.9945, 105.7173]}, {"group": "", "note": "", "details": "", "thumb": "img/f-9010.jpg", "full": "img/full/f-9010.jpg", "w": 899, "h": 1599, "tw": 899, "fw": 1599, "id": "f-9010", "phone": true, "cats": ["nature", "street"], "ll": [9.9945, 105.7173]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2498.jpg", "full": "img/full/d5-2498.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2498", "phone": true, "cats": ["nature", "street"], "ll": [9.9945, 105.7173]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2504.jpg", "full": "img/full/d5-2504.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2504", "phone": true, "cats": ["nature"], "ll": [9.9993, 105.7034]}, {"group": "", "note": "", "details": "", "thumb": "img/d5-2505.jpg", "full": "img/full/d5-2505.jpg", "w": 5472, "h": 3648, "tw": 1000, "fw": 2560, "id": "d5-2505", "phone": true, "cats": ["nature", "street"], "ll": [9.9993, 105.7034]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2626.jpg", "full": "img/full/q-2626.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2626", "phone": true, "cats": ["nature"], "ll": [9.9993, 105.7034]}, {"group": "", "note": "Jackfruit", "details": "", "thumb": "img/q-2635.jpg", "full": "img/full/q-2635.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2635", "phone": true, "cats": ["nature", "street"], "ll": [10.0099, 105.7022]}, {"group": "", "note": "Yellow allamanda, climbing through the trees", "details": "", "thumb": "img/q-2639.jpg", "full": "img/full/q-2639.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2639", "phone": true, "cats": ["nature"], "ll": [10.0099, 105.7022]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2655.jpg", "full": "img/full/q-2655.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2655", "phone": true, "cats": ["nature"], "ll": [10.0107, 105.7037]}, {"group": "", "note": "Yellow hibiscus in full bloom", "details": "", "thumb": "img/q-2656.jpg", "full": "img/full/q-2656.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2656", "phone": true, "cats": ["nature"], "ll": [10.0107, 105.7036]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2750.jpg", "full": "img/full/q-2750.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2750", "phone": true, "cats": ["street"], "ll": [10.01, 105.704]}, {"group": "", "note": "Daniel the firestarter", "details": "", "thumb": "img/q-2760.jpg", "full": "img/full/q-2760.jpg", "w": 1080, "h": 1920, "id": "q-2760", "phone": true, "cats": ["street"], "video": "img/q-2760.mp4", "ll": [10.01, 105.704]}, {"group": "", "note": "Making our own lunch", "details": "", "thumb": "img/q-2794.jpg", "full": "img/full/q-2794.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2794", "phone": true, "cats": ["street"], "ll": [10.01, 105.7041]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2807.jpg", "full": "img/full/q-2807.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2807", "phone": true, "cats": ["street"], "ll": [10.01, 105.7041]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2817.jpg", "full": "img/full/q-2817.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2817", "phone": true, "cats": ["street"], "ll": [10.01, 105.7042]}, {"group": "", "note": "Chef duty!", "details": "", "thumb": "img/f-9101.jpg", "full": "img/full/f-9101.jpg", "w": 576, "h": 1024, "id": "f-9101", "phone": true, "cats": ["street"], "video": "img/f-9101.mp4", "ll": [10.01, 105.7042]}, {"group": "", "note": "Chef in training", "details": "", "thumb": "img/f-9004.jpg", "full": "img/full/f-9004.jpg", "w": 1200, "h": 1600, "tw": 1000, "fw": 1600, "id": "f-9004", "phone": true, "cats": ["street"], "ll": [10.01, 105.7042]}, {"group": "", "note": "", "details": "", "thumb": "img/f-9008.jpg", "full": "img/full/f-9008.jpg", "w": 1200, "h": 1600, "tw": 1000, "fw": 1600, "id": "f-9008", "phone": true, "cats": ["nature"], "ll": [10.01, 105.7042]}, {"group": "", "note": "Water hyacinth drifting down the canal", "details": "", "thumb": "img/q-2820.jpg", "full": "img/full/q-2820.jpg", "w": 3840, "h": 2160, "tw": 1000, "fw": 2560, "id": "q-2820", "phone": true, "cats": ["nature", "street"], "ll": [10.0062, 105.7063]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2838.jpg", "full": "img/full/q-2838.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2838", "phone": true, "cats": ["nature"], "ll": [10.0008, 105.7443]}, {"group": "", "note": "", "details": "", "thumb": "img/q-2902.jpg", "full": "img/full/q-2902.jpg", "w": 2160, "h": 3840, "tw": 1000, "fw": 2560, "id": "q-2902", "phone": true, "cats": ["street"], "ll": [10.033, 105.7837]}, {"group": "", "note": "Paparazzi'd by a local photographer", "details": "", "thumb": "img/f-9001.jpg", "full": "img/full/f-9001.jpg", "w": 1179, "h": 663, "tw": 1000, "fw": 1179, "id": "f-9001", "phone": true, "cats": ["street"], "ll": [10.01, 105.7042]}, {"group": "", "note": "Finally chilling out!", "details": "", "thumb": "img/f-9009.jpg", "full": "img/full/f-9009.jpg", "w": 899, "h": 1599, "tw": 899, "fw": 1599, "id": "f-9009", "phone": true, "cats": ["nature", "disco", "street"], "ll": [10.033, 105.7867]}]}], "notes": [], "comments": {"topic": "robrob-c-IVykybfMd2tE", "key": {"x": "2yoj8JxTdz7JkRmXPX2XTadewLjMPudR703iIW6QAew", "y": "ejUQRhMbcHNmXM1qexc61R2rCYifn6R8UK5JGAT9TBQ"}}, "order": "oldest"};
+let editing = false; const removed = new Set();   // edit mode state (local only)
+const pickMode = ['edit', 'remove', 'notes'].some(k => new URLSearchParams(location.search).has(k)); let picking = false;
+let caps = {}; try { caps = JSON.parse(localStorage.getItem('rr-caps' + location.pathname) || '{}') || {}; } catch (e) {}
+let cate = {}; try { cate = JSON.parse(localStorage.getItem('rr-cate' + location.pathname) || '{}') || {}; } catch (e) {}   // category edits: id -> [cats]
+let notes = (D.notes || []).map(n => Object.assign({}, n));   // quote notes (see below)
+// flatten: every item knows its day + group; the viewer browses across days
+const ALL = []; D.days.forEach((d, di) => d.items.forEach(i => ALL.push(Object.assign({day: di}, i))));
+const all = [];   // what is showing: ALL filtered by the Nature Boy / Party Boy switch
+// categories: each photo has cats (nature / disco / street); the emojis at the top switch each one on or off
+const CATS = [['nature', '\uD83C\uDF3F', 'Nature'], ['disco', '\uD83E\uDEA9', 'Disco'], ['street', '\uD83C\uDF07', 'Street']];
+const mode = 'all';
+let catsOn = new Set(CATS.map(c => c[0]));
+try { const sv = JSON.parse(localStorage.getItem('rr-cats' + location.pathname) || 'null'); if (Array.isArray(sv)) catsOn = new Set(sv.filter(c => CATS.some(k => k[0] === c))); } catch (e) {}
+if (!D.switch) catsOn = new Set(CATS.map(c => c[0]));
+const shown = i => (i.cats && i.cats.length ? i.cats : ['nature']).some(c => catsOn.has(c));
+document.getElementById('t').textContent = D.title;
+document.getElementById('st').textContent = D.subtitle;
+const nav = document.getElementById('place');
+const grpOf = [];   // day index -> first day of its country run (only that one shows the country title)
+function filterAll() {
+  all.length = 0; ALL.forEach(i => { if (shown(i)) all.push(i); }); document.body.dataset.mode = mode;
+  nav.innerHTML = ''; grpOf.length = 0; let last = null, start = -1;
+  D.days.forEach((d, di) => { if (!all.some(i => i.day === di)) return; const pl = d.place || d.label;
+    if (pl !== last) { last = pl; start = di; const o = document.createElement('option'); o.value = di; o.textContent = '\uD83D\uDCCD ' + pl; nav.appendChild(o); }
+    grpOf[di] = start; });
+  nav.style.visibility = nav.options.length ? '' : 'hidden';
+}
+filterAll();
+const catsEl = document.getElementById('cats');
+if (!D.switch) catsEl.style.display = 'none';
+CATS.forEach(([c, em, name]) => { const b = document.createElement('button'); b.className = 'cat'; b.dataset.c = c; b.textContent = em;
+  b.title = name; b.setAttribute('aria-label', name); b.onclick = () => { let n = new Set(catsOn);
+    if (n.size === CATS.length) n = new Set([c]); else { n.has(c) ? n.delete(c) : n.add(c); if (!n.size) n = new Set(CATS.map(k => k[0])); }
+    setCats(n); }; catsEl.appendChild(b); });
+function paintCats() { catsEl.querySelectorAll('.cat').forEach(b => { const o = catsOn.has(b.dataset.c); b.classList.toggle('off', !o); b.setAttribute('aria-pressed', o); }); }
+function setCats(n) { catsOn = n; try { localStorage.setItem('rr-cats' + location.pathname, JSON.stringify([...n])); } catch (e) {}
+  paintCats(); filterAll(); const top = m.getBoundingClientRect().top + scrollY - 70, y = scrollY; rerender(); if (y > top) scrollTo(0, top); }
+paintCats();
+// welcome pop-up: pick which emojis you want (every time the page opens; not on the edit link)
+(() => { const pk = document.getElementById('pick'); if (!D.switch || !D.popup) { pk.hidden = true; return; }   // pop-up is off unless the data says "popup": true
+  const sel = new Set(), go = document.getElementById('pkGo'), box = document.getElementById('pkcats');
+  CATS.forEach(([c, em, name]) => { const b = document.createElement('button'); b.className = 'pkc'; b.innerHTML = `<span>${em}</span>${name}`;
+    b.onclick = () => { sel.has(c) ? sel.delete(c) : sel.add(c); b.classList.toggle('on', sel.has(c));
+      go.disabled = !sel.size; go.textContent = sel.size ? 'Show me' : 'Pick at least one'; }; box.appendChild(b); });
+  const done = n => { pk.hidden = true; setCats(n); };
+  go.onclick = () => done(new Set(sel));
+  document.getElementById('pkAll').onclick = () => done(new Set(CATS.map(c => c[0])));
+  pk.onclick = e => { if (e.target === pk) done(new Set(CATS.map(c => c[0]))); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pk.hidden) done(new Set(CATS.map(c => c[0]))); }); })();
+
+// ---- hearts: double-tap/double-click a photo. Counts are stored as described below;
+// each viewer can heart a photo once (remembered in their browser). Only a device that has opened the
+// page with ?hearts sees the numbers (it remembers that); everyone else just sees the heart pop.
+// Hearts: each double-tap posts {h: photo id} to an ntfy.sh topic (free, no account, works from phones; it keeps
+// messages ~12 hours). Rob's phone (with the GitHub key) folds them into hearts.json next to this page, which keeps the
+// totals for good. Abacus (abacus.jasoncameron.dev) was used before, but phones couldn't reach it ("Failed to fetch").
+const HEART_TOPIC = 'robrob-h-7NOh2I-LcyV1', HEART_FILE = 'p/8AqJ8hGBcxTP/hearts.json';
+let owner = false; try { if (new URLSearchParams(location.search).has('hearts')) localStorage.setItem('rr-owner', '1'); owner = localStorage.getItem('rr-owner') === '1'; } catch (e) {}
+let hearted = {}; try { hearted = JSON.parse(localStorage.getItem('rr-hearted2') || '{}') || {}; } catch (e) {}
+const heartCounts = {};
+let heartErr = '', heartLoad = null, heartArch = null, heartNew = [];
+function heartTally() {   // archive totals + hearts still waiting on ntfy
+  const c = Object.assign({}, heartArch.counts || {}); heartNew.forEach(m => c[m.h] = (c[m.h] || 0) + 1); return c; }
+async function heartPoll() {
+  const r = await fetch('https://ntfy.sh/' + HEART_TOPIC + '/json?poll=1&since=all', {cache: 'no-store'}); if (!r.ok) throw new Error('ntfy HTTP ' + r.status);
+  const t0 = heartArch.t || 0, seen = new Set(heartArch.ids || []);
+  return (await r.text()).split('\n').map(l => { try { const m = JSON.parse(l); if (m.event !== 'message' || m.time < t0 || (m.time === t0 && seen.has(m.id))) return null;
+    const o = JSON.parse(m.message); return typeof o.h === 'string' && o.h.length < 40 ? {id: m.id, t: m.time, h: o.h} : null; } catch (e) { return null; } }).filter(Boolean); }
+async function heartLoadAll() {
+  await null;   // runs after the whole script has loaded (ghTok etc. are defined further down)
+  let a = null;
+  if (ghTok()) { try { a = JSON.parse(b64dec((await gh('/contents/' + HEART_FILE + '?ref=main')).content)); } catch (e) { if (e.status === 404) a = {}; } }
+  if (!a) { const r = await fetch('https://raw.githubusercontent.com/' + GH_REPO + '/main/' + HEART_FILE + '?t=' + Date.now(), {cache: 'no-store'});
+    if (r.status === 404) a = {}; else if (!r.ok) throw new Error('hearts.json HTTP ' + r.status); else a = await r.json(); }
+  heartArch = a; heartNew = await heartPoll(); Object.assign(heartCounts, heartTally());
+  if (ghTok() && heartNew.length) heartSave().catch(() => {}); }
+// fold the waiting hearts into hearts.json (main, then staging follows), re-reading it first so nothing is counted twice
+async function heartSave() {
+  for (let tries = 0; tries < 3; tries++) {
+    let f = null; try { f = await gh('/contents/' + HEART_FILE + '?ref=main'); } catch (e) { if (e.status !== 404) throw e; }
+    heartArch = f ? JSON.parse(b64dec(f.content)) : {}; const add = await heartPoll(); if (!add.length) return;
+    const d = {counts: Object.assign({}, heartArch.counts || {})}; add.forEach(m => d.counts[m.h] = (d.counts[m.h] || 0) + 1);
+    d.t = Math.max(heartArch.t || 0, ...add.map(m => m.t)); d.ids = add.filter(m => m.t === d.t).map(m => m.id).concat(d.t === heartArch.t ? heartArch.ids || [] : []);
+    try { const r = await gh('/contents/' + HEART_FILE, {method: 'PUT', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(Object.assign({message: 'Trip page: save hearts', content: b64enc(JSON.stringify(d) + '\n'), branch: 'main'}, f ? {sha: f.sha} : {}))});
+      heartArch = d; heartNew = [];
+      try { await gh('/git/refs/heads/staging', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sha: r.commit.sha, force: false})}); } catch (e) {}
+      return; } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; } } }
+async function heartApi(id, up) {   // returns the count, 0 if never hearted, or null if hearts can't be reached
+  try {
+    if (up) { const r = await fetch('https://ntfy.sh/' + HEART_TOPIC, {method: 'POST', body: JSON.stringify({h: id})}); if (!r.ok) throw new Error('ntfy HTTP ' + r.status);
+      heartErr = ''; heartCounts[id] = (heartCounts[id] || 0) + 1; return heartCounts[id]; }
+    if (!heartLoad) heartLoad = heartLoadAll(); await heartLoad; heartErr = ''; return heartCounts[id] || 0;
+  } catch (e) { heartErr = String(e.message || e); heartLoad = null; return null; } }
+// owner only: a line under the header saying whether the counter works, so problems can be reported
+if (owner) addEventListener('load', async () => { const h = document.createElement('p'); h.id = 'hstat'; h.style.fontSize = '13px';
+  h.textContent = '\u2764\uFE0F Heart counter: checking\u2026'; document.querySelector('header').appendChild(h);
+  const n = await heartApi('p-75572', false);
+  h.textContent = n == null ? '\u2764\uFE0F Heart counter NOT working: ' + heartErr + ' (tell Claude this)' : '\u2764\uFE0F Heart counter working \u2713 (counts show on photos that have hearts)'; });
+function paintCount(el, n) { let b = el.querySelector('.hc'); if (!n) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('span'); b.className = 'hc'; el.appendChild(b); } b.textContent = '\u2764\uFE0F ' + n; }
+async function showCount(el, id) { if (!(id in heartCounts)) heartCounts[id] = await heartApi(id, false); paintCount(el, heartCounts[id]); }
+function burst(x, y, kinds) {   // the heart pops, then explodes into the photo's category emojis
+  const h = document.createElement('div'); h.className = 'burst'; h.textContent = '\u2764\uFE0F'; document.body.appendChild(h);
+  const at = (sc, dx = 0, dy = 0, r = 0) => `translate(${x + dx}px,${y + dy}px) translate(-50%,-50%) rotate(${r}deg) scale(${sc})`;
+  h.animate([{transform: at(.3), opacity: 0}, {transform: at(1.2), opacity: 1, offset: .35}, {transform: at(.95), opacity: 1, offset: .6},
+             {transform: at(1.6), opacity: 0}], {duration: 775, easing: 'ease-out', fill: 'forwards'}).onfinish = () => h.remove();
+  setTimeout(() => { for (let n = 0; n < 26; n++) {
+    const c = document.createElement('div'); c.className = 'chick'; c.textContent = kinds[n % kinds.length];
+    c.style.fontSize = (20 + Math.random() * 22) + 'px'; document.body.appendChild(c);
+    const ang = Math.random() * Math.PI * 2, dist = 110 + Math.random() * 190, ex = Math.cos(ang) * dist, ey = Math.sin(ang) * dist;
+    const spin = (Math.random() - .5) * 720, flip = Math.random() < .5 ? -1 : 1, dur = 1125 + Math.random() * 750;
+    c.animate([{transform: at(.2) + ` scaleX(${flip})`, opacity: 1},
+               {transform: at(1, ex * .75, ey * .75 - 40, spin * .6) + ` scaleX(${flip})`, opacity: 1, offset: .55},
+               {transform: at(.9, ex, ey + 120, spin) + ` scaleX(${flip})`, opacity: 0}],
+              {duration: dur, easing: 'cubic-bezier(.15,.7,.35,1)', fill: 'forwards'}).onfinish = () => c.remove(); } }, 325); }
+async function heart(id, x, y) {
+  const it = ALL.find(i => i.id === id), cs = (it && it.cats && it.cats.length ? it.cats : ['nature']);
+  const BURST = {nature: '\uD83E\uDD8B'};   // nature bursts into butterflies; the others use their own emoji
+  burst(x, y, cs.map(c => BURST[c] || (CATS.find(k => k[0] === c) || CATS[0])[1])); if (hearted[id]) return; hearted[id] = 1;
+  try { localStorage.setItem('rr-hearted2', JSON.stringify(hearted)); } catch (e) {}
+  const n = await heartApi(id, true); if (n == null) { delete hearted[id]; try { localStorage.setItem('rr-hearted2', JSON.stringify(hearted)); } catch (e) {} return; } heartCounts[id] = n;
+  if (owner) { const c = document.getElementById('c' + id); if (c) paintCount(c.querySelector('.ph'), n); if (cur >= 0 && all[cur].id === id) lbCount(id); } }
+function lbCount(id) { const s = document.getElementById('lbhc'); s.textContent = '';
+  if (owner) Promise.resolve(id in heartCounts ? heartCounts[id] : heartApi(id, false)).then(n => { heartCounts[id] = n; if (cur >= 0 && all[cur].id === id) s.textContent = n ? '\u2764\uFE0F ' + n : ''; }); }
+// one tap does the normal thing (after a short wait); two quick taps heart the photo instead
+let tapT = null, tapEl = null;
+function tapOrHeart(el, e, id, single) {
+  if (e.target.closest && e.target.closest('button,textarea,input')) return;
+  if (tapT && tapEl === el) { clearTimeout(tapT); tapT = null; heart(id, e.clientX, e.clientY); return; }
+  clearTimeout(tapT); tapEl = el; tapT = setTimeout(() => { tapT = null; single(); }, 280); }
+
+// country titles get a flag in front of each place name
+const FLAGS = {Thailand: '\uD83C\uDDF9\uD83C\uDDED', Phuket: '\uD83C\uDDF9\uD83C\uDDED', Vietnam: '\uD83C\uDDFB\uD83C\uDDF3', Cambodia: '\uD83C\uDDF0\uD83C\uDDED',
+  Amsterdam: '\uD83C\uDDF3\uD83C\uDDF1', Netherlands: '\uD83C\uDDF3\uD83C\uDDF1', Dubai: '\uD83C\uDDE6\uD83C\uDDEA'};
+const withFlags = t => t.split(/(\s*\u2192\s*)/).map(p => FLAGS[p.trim()] ? FLAGS[p.trim()] + ' ' + p : p).join('');
+// ---- infinite scroll: render cards in batches as the reader nears the bottom
+const BATCH = 12; let rendered = 0, curDay = -1, curGroup = null, grid = null;
+const m = document.getElementById('m');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const im = e.target;
+  if (im.dataset.srcset) { im.sizes = '(max-width: 600px) 100vw, 500px'; im.srcset = im.dataset.srcset; }
+  im.src = im.dataset.src; io.unobserve(im); } }), {rootMargin: '2500px 0px'});   // load photos well before they scroll into view
+function addBatch() {
+  const stop = Math.min(all.length, rendered + BATCH);
+  for (; rendered < stop; rendered++) {
+    const i = all[rendered], k = rendered;
+    if (i.day !== curDay) {
+      curDay = i.day; curGroup = null; const d = D.days[curDay];
+      const sec = document.createElement('section'); sec.className = 'day'; sec.id = 'day' + (curDay + 1);
+      if (grpOf[curDay] === curDay) { sec.innerHTML = '<h2></h2>'; sec.querySelector('h2').textContent = withFlags(d.place || d.label); }
+      m.appendChild(sec); daySecs[curDay] = sec;
+      sec.appendChild(addBtn(d.key)); notesAfter(d.key).forEach(n => sec.appendChild(quoteEl(n)));
+    }
+    if (i.group !== curGroup) {
+      curGroup = i.group;
+      if (i.group) { const h = document.createElement('h3'); h.className = 'grp'; h.textContent = i.group; daySecs[curDay].appendChild(h); }
+      grid = null;
+    }
+    if (!grid) { grid = makeGrid(); daySecs[curDay].appendChild(grid); }
+    const a = document.createElement('article');
+    const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
+    a.classList.add('phone');   // every card gets the same snapshot frame, so phone vs camera isn't shown
+    a.innerHTML = `<div class="ph"><img alt=""></div><div class="meta"><p></p><div class="det"></div></div>`;
+    const im = a.querySelector('img'); im.dataset.src = i.thumb; im.onload = () => im.classList.add('ld'); io.observe(im);
+    if (!i.video && i.fw) im.dataset.srcset = `${i.thumb} ${i.tw}w, ${i.full} ${i.fw}w`;
+    if (i.w && i.h) im.style.aspectRatio = i.w + '/' + i.h;   // reserve space so the page doesn't jump while loading
+    if (i.video) autoVid(a.querySelector('.ph'), i);
+    a.querySelector('p').textContent = i.note; a.querySelector('.det').textContent = i.details || '';
+    a.onclick = e => tapOrHeart(a, e, i.id, () => show(k)); a._k = k; a.id = 'c' + i.id;
+    if (owner) showCount(a.querySelector('.ph'), i.id);
+    const tg = document.createElement('button'); tg.className = 'tog'; a.appendChild(tg);
+    tg.onclick = ev => { ev.stopPropagation(); toggle(i.id); }; paintCard(a, i.id);
+    if (picking) { const c = document.createElement('textarea'); c.className = 'capin'; c.rows = 1; c.placeholder = 'Caption (optional)';
+      c.value = i.id in caps ? caps[i.id] : (i.note || ''); c.onclick = ev => ev.stopPropagation();
+      c.oninput = () => { caps[i.id] = c.value; try { localStorage.setItem('rr-caps' + location.pathname, JSON.stringify(caps)); } catch (e) {} autoSave(); };
+      a.querySelector('.meta').appendChild(c);
+      const ec = document.createElement('div'); ec.className = 'ecats';
+      const curCats = () => (cate[i.id] || i.cats || ['nature']);
+      CATS.forEach(([cat, em, name]) => { const eb = document.createElement('button'); eb.textContent = em; eb.title = name; eb.setAttribute('aria-label', name);
+        const paint = () => { const on = curCats().includes(cat); eb.classList.toggle('off', !on); eb.setAttribute('aria-pressed', on); }; paint(); eb._paint = paint;
+        eb.onclick = ev => { ev.stopPropagation(); const n = new Set(curCats()); n.has(cat) ? n.delete(cat) : n.add(cat);
+          if (!n.size) return;   // every photo keeps at least one
+          cate[i.id] = CATS.map(k => k[0]).filter(k => n.has(k)); try { localStorage.setItem('rr-cate' + location.pathname, JSON.stringify(cate)); } catch (x) {}
+          ec.querySelectorAll('button').forEach(x => x._paint()); autoSave(); };
+        ec.appendChild(eb); });
+      a.querySelector('.meta').appendChild(ec);
+      const dg = document.createElement('button'); dg.className = 'drag'; dg.textContent = '\u2195'; dg.title = 'Drag to move'; dg.setAttribute('aria-label', 'Drag to move');
+      dg.onclick = ev => ev.stopPropagation(); dg.onpointerdown = ev => startDrag(ev, a, i); a.appendChild(dg); }
+    a.querySelector('.meta').appendChild(cBtn(i.id)); a.querySelector('.meta').appendChild(addBtn(i.id));
+    place(grid, a, i);
+    const qs = notesAfter(i.id); if (qs.length) { qs.forEach(n => daySecs[curDay].appendChild(quoteEl(n))); grid = null; }
+  }
+  if (!all.length && !document.querySelector('.empty')) {
+    const e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Switch on an emoji at the top to see photos.'; m.appendChild(e);
+  }
+  if (rendered >= all.length && !document.querySelector('.end')) {
+    const e = document.createElement('p'); e.className = 'end'; e.textContent = D.end || ''; m.appendChild(e);
+  }
+}
+const daySecs = [];
+// ---- videos: each feed video plays muted and loops while it's on screen; the 🔇 button turns its sound on
+// (one at a time). Tapping the video still opens it full screen, where it plays with sound.
+let vidSound = null;
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting && e.intersectionRatio >= .5) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else { v.pause(); if (v === vidSound) setSound(null); } }), {threshold: [0, .5]});
+// start downloading videos a few screens before they arrive, so they're ready to play
+const vpre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; v.preload = 'auto'; if (!v.src) { v.src = v.dataset.src; v.load(); } vpre.unobserve(v); } }), {rootMargin: '2000px 0px'});
+function setSound(v) { if (vidSound && vidSound !== v) vidSound.muted = true; vidSound = v; if (v) { v.muted = false; v.play().catch(() => { v.muted = true; vidSound = null; paintSnd(); }); }
+  paintSnd(); }
+function paintSnd() { document.querySelectorAll('.snd').forEach(b => { const on = b._v === vidSound; b.firstChild.textContent = on ? '\uD83D\uDD0A' : '\uD83D\uDD07'; b.setAttribute('aria-label', on ? 'Sound off' : 'Sound on'); }); }
+function autoVid(ph, i) {
+  const v = document.createElement('video'); v.className = 'av'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = i.thumb; v.dataset.src = i.video; ph.appendChild(v); vio.observe(v); vpre.observe(v);
+  const b = document.createElement('button'); b.className = 'snd'; b._v = v; b.innerHTML = '<span></span>';
+  b.onclick = ev => { ev.stopPropagation(); setSound(vidSound === v ? null : v); }; ph.appendChild(b); paintSnd(); }
+const nCols = () => innerWidth <= 600 ? 1 : innerWidth < 1000 ? 2 : 3;
+function makeGrid() {
+  const g = document.createElement('div'); g.className = 'g'; g._h = [];
+  for (let c = 0; c < nCols(); c++) { const col = document.createElement('div'); col.className = 'col'; g.appendChild(col); g._h.push(0); }
+  return g;
+}
+function place(g, a, i) {   // append to the shortest column, tracked by aspect ratio (+ caption allowance)
+  let c = 0; g._h.forEach((h, k) => { if (h < g._h[c]) c = k; });
+  g.children[c].appendChild(a); g._h[c] += (i.h && i.w ? i.h / i.w : .66) + .16;
+  a._item = i;
+}
+// on a width change that alters the column count, re-flow existing cards in order (rare)
+let lastCols = nCols();
+addEventListener('resize', () => {
+  if (nCols() === lastCols) return; lastCols = nCols();
+  document.querySelectorAll('.g').forEach(g => {
+    const cards = [...g.querySelectorAll('article')].sort((x, y) => x._k - y._k);
+    const ng = makeGrid(); cards.forEach(a => place(ng, a, a._item)); g.replaceWith(ng);
+    if (grid === g) grid = ng;
+  });
+});
+const more = new IntersectionObserver(es => { if (es[0].isIntersecting && rendered < all.length) addBatch(); }, {rootMargin: '3500px 0px'});
+addBatch(); more.observe(document.getElementById('sentinel'));
+// country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
+let jumping = 0;
+nav.addEventListener('change', () => { const di = +nav.value;
+  while (!daySecs[di] && rendered < all.length) addBatch();
+  jumping = Date.now(); daySecs[di].scrollIntoView({behavior: 'smooth'}); });
+addEventListener('scroll', () => {
+  let on = 0; const lim = innerHeight * 0.4; daySecs.forEach((s, di) => { if (s && s.getBoundingClientRect().top < (grpOf[di] === di ? lim : 120)) on = di; });
+  if (rendered >= all.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 8) daySecs.forEach((s, di) => { if (s) on = di; });
+  on = grpOf[on] ?? on; if (Date.now() - jumping > 1500 && nav.value !== String(on) && [...nav.options].some(o => o.value === String(on))) nav.value = on;
+}, {passive: true});
+
+// ---- quote notes: shown as quotes between the photos; written in edit mode (local server, or ?remove on any device)
+function notesAfter(key) { return notes.filter(n => n.after === key && (editing || n.text.trim())); }
+function addBtn(after) { const w = document.createElement('span'); w.className = 'addw';
+  [['+ Note', null], ['+ Title', 'title']].forEach(([lbl, kind]) => { const b = document.createElement('button'); b.className = 'addq'; b.textContent = lbl;
+    b.onclick = ev => { ev.stopPropagation(); const n = {id: 'q' + Date.now().toString(36), after, text: ''}; if (kind) n.kind = kind; notes.push(n); saveNotes(); rerender(n.id); };
+    w.appendChild(b); }); return w; }
+function quoteEl(n) {
+  if (n.kind === 'title') {   // a heading such as a new country, written from the edit link
+    if (!editing) { const h = document.createElement('h2'); h.className = 'ctitle'; h.textContent = n.text; return h; }
+    const w = document.createElement('div'); w.className = 'ctwrap'; w.dataset.q = n.id; const t = document.createElement('input'); t.className = 'ctin'; t.value = n.text;
+    t.placeholder = 'Title, e.g. a country'; t.onclick = ev => ev.stopPropagation();
+    let tm; t.oninput = () => { n.text = t.value; clearTimeout(tm); tm = setTimeout(saveNotes, 500); }; t.onblur = () => { clearTimeout(tm); saveNotes(); };
+    const del = document.createElement('button'); del.className = 'qdel'; del.textContent = 'Delete title';
+    del.onclick = () => { notes = notes.filter(x => x !== n); saveNotes(); w.remove(); };
+    w.append(t, del); return w; }
+  const q = document.createElement('div'); q.className = 'quote'; q.dataset.q = n.id;
+  if (!editing) { q.textContent = n.text; return q; }
+  q.classList.add('ed'); const t = document.createElement('textarea'); t.value = n.text; t.placeholder = 'Write a note. It shows as a quote here, between the photos.';
+  let tm; t.oninput = () => { n.text = t.value; clearTimeout(tm); tm = setTimeout(saveNotes, 500); }; t.onblur = () => { clearTimeout(tm); saveNotes(); };
+  const del = document.createElement('button'); del.className = 'qdel'; del.textContent = 'Delete note';
+  del.onclick = () => { notes = notes.filter(x => x !== n); saveNotes(); q.remove(); };
+  q.append(t, del); return q;
+}
+async function saveNotes() {
+  if (picking) { try { localStorage.setItem('rr-notes' + location.pathname, JSON.stringify(notes)); } catch (e) {} autoSave(); return; }
+  let ok = false; try { ok = (await fetch('notes', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({notes})})).ok; } catch (e) {}
+  if (!ok) alert('That note was NOT saved. The local server is not running, so please tell Claude.');
+}
+function rerender(focusId) {   // rebuild what is on screen (after adding a note), keeping the scroll position
+  const y = scrollY, upto = rendered; m.innerHTML = ''; daySecs.length = 0; rendered = 0; curDay = -1; curGroup = null; grid = null;
+  do addBatch(); while (rendered < upto && rendered < all.length);
+  document.querySelectorAll('article').forEach(a => paintCard(a, a.id.slice(1))); scrollTo(0, y);
+  if (focusId) { const t = document.querySelector(`[data-q="${focusId}"] textarea, [data-q="${focusId}"] input`); if (t) { t.focus({preventScroll: true}); t.scrollIntoView({block: 'center'}); } }
+}
+function notesChanged() { return notes.filter(n => { const o = (D.notes || []).find(x => x.id === n.id); return n.text.trim() && (!o || o.text !== n.text); }); }
+// ---- edit mode: only when this page is served by the local save server (never on the public site)
+function paintCard(a, id) { if (!a) return; a.classList.toggle('removed', removed.has(id)); const t = a.querySelector('.tog'); if (t) t.textContent = removed.has(id) ? 'Restore' : 'Remove'; }
+function status() { const k = all.length - [...removed].filter(id => all.some(i => i.id === id)).length;
+  document.getElementById('status').innerHTML = `Editing: <b>${k}</b> of ${all.length} kept · removed photos are left out next time the shared page is published · saved automatically`; }
+// ?remove on the shared link: pick photos to take out from any device; kept in this browser, then copied to Claude
+const catKey = c => CATS.map(k => k[0]).filter(k => (c || ['nature']).includes(k)).join();
+function catsChanged() { return ALL.filter(i => i.id in cate && catKey(cate[i.id]) !== catKey(i.cats)); }
+function capsChanged() { return ALL.filter(i => i.id in caps && caps[i.id].trim() !== (i.note || '').trim()); }
+function pickStatus() {
+  const r = [...removed].filter(id => all.some(i => i.id === id)), b = document.getElementById('pickcopy');
+  const c = notesChanged().length, k = capsChanged().length + orderChanged().length + catsChanged().length, parts = [];
+  if (r.length) parts.push(`${r.length} photo${r.length > 1 ? 's' : ''} to remove: tap Publish`);
+  const txt = c || k || notesDeleted(), st = {typing: 'Typing… saves when you pause', saving: 'Saving to the site…',
+    saved: 'Saved to the site \u2713', local: 'Notes saved on this phone. Tap Publish once to connect, then they save to the site by themselves',
+    error: 'Couldn\u2019t reach GitHub, so notes are kept on this phone and will retry'}[autoState];
+  const line = txt || autoState === 'saved' ? st || '' : '';
+  document.getElementById('pickn').textContent = [line, ...parts].filter(Boolean).join(' · ') || 'Write a caption, drag \u2195 to move a photo, tap Remove, or + Note for a quote';
+  b.disabled = !(r.length || c || k); document.getElementById('pickpub').disabled = !(r.length || c || k || notesDeleted());
+}
+document.getElementById('pickcopy').onclick = async () => {
+  const r = [...removed].filter(id => all.some(i => i.id === id)), b = document.getElementById('pickcopy'); let t = '';
+  if (r.length) t += 'Remove these from Rob Rob and republish: ' + r.join(', ');
+  const c = notesChanged(); if (c.length) t += (t ? '\n\n' : '') + 'Add these quote notes to Rob Rob and republish:\n' + c.map(n => `after ${n.after}: "${n.text.trim()}"`).join('\n');
+  const k = capsChanged(); if (k.length) t += (t ? '\n\n' : '') + 'Set these captions on Rob Rob and republish:\n' + k.map(i => `${i.id}: "${caps[i.id].trim()}"`).join('\n');
+  const ce = catsChanged(); if (ce.length) t += (t ? '\n\n' : '') + 'Set these categories on Rob Rob and republish:\n' + ce.map(i => `${i.id}: ${cate[i.id].join(', ')}`).join('\n');
+  const o = orderChanged(); if (o.length) t += (t ? '\n\n' : '') + 'Set this photo order on Rob Rob and republish:\n' + o.map(k => `${k}: ${ord[k].join(', ')}`).join('\n');
+  let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+  if (ok) { b.textContent = 'Copied, now paste it to Claude'; setTimeout(() => b.textContent = 'Copy for Claude', 4000); } else prompt('Copy this and paste it to Claude:', t);
+};
+// ---- reorder (edit link): drag the \u2195 handle to move a photo up or down, even into another day.
+// ord = {day key: [item ids in the new order]} for the days that changed; saved with the captions.
+let ord = {}; const orderOf = d => d.items.map(i => i.id);
+const savedOrd = {}; D.days.forEach(d => savedOrd[d.key] = orderOf(d).join());
+function applyOrder(d, o) {   // ids that no longer exist are skipped; items added since stay at the end of their day
+  const byId = {}; d.days.forEach(day => day.items.forEach(it => byId[it.id] = it));
+  const used = new Set(), want = {};
+  d.days.forEach(day => { if (day.key in o) want[day.key] = o[day.key].filter(id => byId[id] && !used.has(id) && used.add(id)); });
+  d.days.forEach(day => { const rest = day.items.filter(it => !used.has(it.id));
+    day.items = day.key in want ? want[day.key].map(id => byId[id]).concat(rest) : rest; });
+}
+const orderChanged = () => Object.keys(ord).filter(k => k in savedOrd && ord[k].join() !== savedOrd[k]);
+function saveOrd() { try { localStorage.setItem('rr-order' + location.pathname, JSON.stringify(ord)); } catch (e) {} }
+function rebuildAll() { ALL.length = 0; D.days.forEach((d, di) => d.items.forEach(i => ALL.push(Object.assign({day: di}, i)))); filterAll(); }
+function moveItem(id, tid, after) {
+  if (id === tid) return;
+  const from = D.days.find(d => d.items.some(i => i.id === id)), to = D.days.find(d => d.items.some(i => i.id === tid)); if (!from || !to) return;
+  const it = from.items.splice(from.items.findIndex(i => i.id === id), 1)[0];
+  to.items.splice(to.items.findIndex(i => i.id === tid) + (after ? 1 : 0), 0, it);
+  ord[from.key] = orderOf(from); ord[to.key] = orderOf(to); saveOrd();
+  rebuildAll(); rerender(); while (!document.getElementById('c' + id) && rendered < all.length) addBatch();
+  const a = document.getElementById('c' + id);
+  if (a) { a.scrollIntoView({block: 'center'}); a.animate([{boxShadow: '0 0 0 4px var(--acc)'}, {boxShadow: '0 0 0 4px transparent'}], {duration: 1400}); }
+  autoSave();
+}
+let drag = null;
+function startDrag(e, a, i) {
+  if (drag) return; e.preventDefault(); e.stopPropagation();
+  const g = document.createElement('div'); g.id = 'ghost'; g.innerHTML = '<img alt="">'; g.querySelector('img').src = i.thumb; document.body.appendChild(g);
+  drag = {id: i.id, a, g, h: e.currentTarget, x: e.clientX, y: e.clientY, tgt: null, after: false, raf: 0};
+  a.classList.add('dragging'); document.body.classList.add('dragmode');
+  try { drag.h.setPointerCapture(e.pointerId); } catch (x) {}
+  drag.h.onpointermove = dragMove; drag.h.onpointerup = drag.h.onpointercancel = dragEnd;
+  dragMove(e); drag.raf = requestAnimationFrame(dragScroll);
+}
+function dragMove(e) { if (!drag) return; e.preventDefault(); drag.x = e.clientX; drag.y = e.clientY;
+  drag.g.style.left = drag.x + 'px'; drag.g.style.top = drag.y + 'px'; dragTarget(); }
+function dragTarget() {
+  const el = document.elementFromPoint(drag.x, drag.y), t = el && el.closest && el.closest('article');
+  const n = t && t !== drag.a ? t : null;
+  if (drag.tgt && drag.tgt !== n) drag.tgt.classList.remove('dropb', 'dropa');
+  drag.tgt = n;
+  if (n) { const r = n.getBoundingClientRect(); drag.after = drag.y > r.top + r.height / 2;
+    n.classList.toggle('dropa', drag.after); n.classList.toggle('dropb', !drag.after); } }
+function dragScroll() { if (!drag) return; const edge = 120, h = innerHeight;   // near the top/bottom edge the page scrolls by itself
+  const v = drag.y < edge ? -(edge - drag.y) / 4 : drag.y > h - edge ? (drag.y - (h - edge)) / 4 : 0;
+  if (v) { scrollBy(0, v); dragTarget(); } drag.raf = requestAnimationFrame(dragScroll); }
+function dragEnd(e) { if (!drag) return; const d = drag; drag = null; cancelAnimationFrame(d.raf);
+  d.h.onpointermove = d.h.onpointerup = d.h.onpointercancel = null;
+  d.g.remove(); d.a.classList.remove('dragging'); document.body.classList.remove('dragmode');
+  if (d.tgt) { d.tgt.classList.remove('dropb', 'dropa'); if (e.type === 'pointerup') moveItem(d.id, d.tgt.id.slice(1), d.after); } }
+function startPicking() {
+  picking = editing = true; document.body.classList.add('edit', 'pick'); document.getElementById('status').style.display = 'none'; document.getElementById('pick').hidden = true;
+  try { JSON.parse(localStorage.getItem('rr-remove' + location.pathname) || '[]').forEach(x => removed.add(x)); } catch (e) {}
+  try { const ln = JSON.parse(localStorage.getItem('rr-notes' + location.pathname) || 'null'); if (Array.isArray(ln)) notes = ln; } catch (e) {}
+  try { const lo = JSON.parse(localStorage.getItem('rr-order' + location.pathname) || 'null'); if (lo && typeof lo === 'object') { ord = lo; applyOrder(D, ord); rebuildAll(); } } catch (e) {}
+  rerender(); pickStatus();
+}
+async function save() {
+  if (picking) { try { localStorage.setItem('rr-remove' + location.pathname, JSON.stringify([...removed])); } catch (e) {} pickStatus(); return; }
+  let ok = false; try { ok = (await fetch('state', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({removed: [...removed]})})).ok; } catch (e) {}
+  status(); if (!ok) { const w = document.createElement('b'); w.style.color = '#ff6b6b'; w.textContent = ' NOT SAVED: the local server is not running, tell Claude'; document.getElementById('status').appendChild(w); alert('That change was NOT saved. The local server is not running, so please tell Claude.'); } }
+function toggle(id) { removed.has(id) ? removed.delete(id) : removed.add(id); save(); paintCard(document.getElementById('c' + id), id); if (cur >= 0) paintLb(); }
+function paintLb() { const b = document.getElementById('lbtog'), r = removed.has(all[cur].id); b.textContent = r ? 'Restore' : 'Remove'; b.classList.toggle('rs', r); }
+document.getElementById('lbtog').onclick = () => toggle(all[cur].id);
+// ---- Publish (edit link only): writes the changes straight into this page on GitHub (main + staging).
+// Needs a GitHub token that is kept ONLY in this browser (never in the page). Nothing is sent until you confirm.
+const GH_REPO = 'awsmgamesclub-pixie/awsm-games', GH_FILE = 'p/8AqJ8hGBcxTP/index.html'   /* draft.html is now a copy of the live page: its edits publish to the live page */, GH_BRANCHES = ['main', 'staging'];
+function notesDeleted() { return (D.notes || []).some(o => !notes.some(n => n.id === o.id && n.text.trim())); }
+const pub = document.getElementById('pub'), pubin = document.getElementById('pubin');
+const ghTok = () => { try { return localStorage.getItem('rr-gh') || ''; } catch (e) { return ''; } };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function pubShow(html) { pubin.innerHTML = html; pub.classList.add('on'); }
+function pubClose() { pub.classList.remove('on'); }
+function askToken() {
+  pubShow(`<h2>Connect GitHub (once)</h2>
+  <p>Publishing needs a GitHub key. It's saved only in this browser on this phone, never on the website.</p>
+  <ol><li>Signed in to GitHub as <b>awsmgamesclub-pixie</b>, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--acc)">this link</a>.</li>
+  <li>Name it "Rob Rob edit". Under <b>Repository access</b> pick <b>Only select repositories</b>, then <b>awsm-games</b>.</li>
+  <li>Under <b>Permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Generate it and copy it.</li></ol>
+  <input id="tokin" placeholder="Paste the token here (starts github_pat_)" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="row"><button id="pbx">Cancel</button><button class="go" id="pbok">Save key</button></div>`);
+  document.getElementById('pbx').onclick = pubClose;
+  document.getElementById('pbok').onclick = () => { const v = document.getElementById('tokin').value.trim(); if (!v) return;
+    try { localStorage.setItem('rr-gh', v); } catch (e) {} confirmPub(); setTimeout(runAuto, 50); };
+}
+function changeList() {
+  const r = [...removed].filter(id => ALL.some(i => i.id === id)), k = capsChanged(), c = notesChanged(), out = [];
+  r.forEach(id => out.push(`Remove photo <b>${esc(id)}</b>`));
+  k.forEach(i => out.push(caps[i.id].trim() ? `Caption on <b>${esc(i.id)}</b>: "${esc(caps[i.id].trim())}"` : `Clear the caption on <b>${esc(i.id)}</b>`));
+  c.forEach(n => out.push(`Quote note after <b>${esc(n.after)}</b>: "${esc(n.text.trim())}"`));
+  catsChanged().forEach(i => out.push(`Categories on <b>${esc(i.id)}</b>: ${cate[i.id].map(c => (CATS.find(k => k[0] === c) || ['', c])[1]).join(' ')}`));
+  orderChanged().forEach(k => out.push(`New photo order in <b>${esc((D.days.find(d => d.key === k) || {}).label || k)}</b>`));
+  if (notesDeleted()) out.push('Delete the quote notes you removed');
+  return out;
+}
+function confirmPub() {
+  if (!ghTok()) return askToken();
+  const list = changeList();
+  pubShow(`<h2>Publish these changes?</h2><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul>
+  <p class="small">The live page updates about a minute later. Every publish is saved in GitHub's history, so Claude can undo it.</p>
+  <div class="row"><button id="pbx">Not yet</button><button class="go" id="pbok">Publish</button></div>
+  <p class="small" style="margin-top:14px"><a href="#" id="pbforget" style="color:#999">Forget the GitHub key on this phone</a></p>`);
+  document.getElementById('pbx').onclick = pubClose;
+  document.getElementById('pbforget').onclick = e => { e.preventDefault(); try { localStorage.removeItem('rr-gh'); } catch (x) {} pubClose(); };
+  document.getElementById('pbok').onclick = doPublish;
+}
+const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+function b64enc(t) { const u = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+function applyChanges(src, cp = caps, ns = notes, gone = new Set(removed), o = ord, ce = cate) {
+  const i0 = src.indexOf('const D = '), e = src.indexOf('\n', i0); if (i0 < 0) throw new Error('page data line not found');
+  let raw = src.slice(i0 + 10, e).trim(); const semi = raw.endsWith(';'); if (semi) raw = raw.slice(0, -1);
+  const d = JSON.parse(raw); applyOrder(d, o);
+  d.days.forEach(day => {
+    day.items = day.items.filter(it => !gone.has(it.id));
+    day.items.forEach(it => { if (it.id in cp) it.note = cp[it.id].trim(); if (it.id in ce) it.cats = ce[it.id].slice(); });
+    const v = day.items.filter(it => it.video).length, ph = day.items.length - v;
+    day.sub = [ph ? `${ph} photo${ph > 1 ? 's' : ''}` : '', v ? `${v} video${v > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+  });
+  d.days = d.days.filter(day => day.items.length);
+  d.notes = ns.filter(n => n.text.trim()).map(n => Object.assign({id: n.id, after: n.after, text: n.text.trim()}, n.kind ? {kind: n.kind} : {}));
+  return src.slice(0, i0) + 'const D = ' + JSON.stringify(d) + (semi ? ';' : '') + src.slice(e);
+}
+async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com/repos/' + GH_REPO + path, Object.assign({cache: 'no-store'}, opt,
+    {headers: Object.assign({Authorization: 'Bearer ' + ghTok(), Accept: 'application/vnd.github+json'}, opt.headers || {})}));
+  if (!r.ok) { const t = await r.text(); const err = new Error(r.status + ' ' + t.slice(0, 200)); err.status = r.status; throw err; }
+  return r.json();
+}
+// write to main, then move staging to the same commit (so the two branches never drift apart);
+// if staging can't simply follow (someone changed it separately), write the file there as well
+async function writeSite(change, message) {
+  const put = async br => { for (let tries = 0; ; tries++) {
+    try { const f = await gh(`/contents/${GH_FILE}?ref=${br}`);
+      return await gh(`/contents/${GH_FILE}`, {method: 'PUT', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({message, content: b64enc(change(b64dec(f.content))), sha: f.sha, branch: br})});
+    } catch (e) { if (e.status === 409 && tries < 2) continue; throw e; } } };
+  const r = await put('main');
+  try { await gh('/git/refs/heads/staging', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sha: r.commit.sha, force: false})}); }
+  catch (e) { await put('staging'); }
+}
+async function doPublish() {
+  const btn = document.getElementById('pbok'); btn.disabled = true; btn.textContent = 'Publishing…';
+  const n = changeList().length;
+  try {
+    await writeSite(src => applyChanges(src), `Trip page: ${n} change${n > 1 ? 's' : ''} from the edit link`);
+    markSaved(Object.assign({}, caps), notes.map(n => Object.assign({}, n)), JSON.parse(JSON.stringify(ord)), JSON.parse(JSON.stringify(cate)));
+    try { ['rr-remove', 'rr-notes', 'rr-caps', 'rr-order', 'rr-cate'].forEach(k => localStorage.removeItem(k + location.pathname)); } catch (e) {}
+    pubShow(`<h2>Published ✅</h2><p>Your changes are saved to the site. The live page updates in about a minute.</p>
+      <div class="row"><button class="go" id="pbok">OK</button></div>`);
+    document.getElementById('pbok').onclick = () => { [...removed].forEach(id => { const a = document.getElementById('c' + id); if (a) a.remove(); }); removed.clear(); pubClose(); pickStatus(); };
+  } catch (e) {
+    const auth = e.status === 401 || e.status === 403 || e.status === 404;
+    pubShow(`<h2>Not published</h2><p>${auth ? 'GitHub didn\'t accept the key. It may have expired or be missing "Contents: Read and write" for awsm-games.' : 'Something went wrong talking to GitHub, so nothing changed. Your edits are still here, so you can try again.'}</p>
+      <p class="small">${esc(e.message)}</p>
+      <div class="row"><button id="pbx">Close</button>${auth ? '<button class="go" id="pbnew">Enter a new key</button>' : '<button class="go" id="pbagain">Try again</button>'}</div>`);
+    document.getElementById('pbx').onclick = pubClose;
+    const nk = document.getElementById('pbnew'); if (nk) nk.onclick = () => { try { localStorage.removeItem('rr-gh'); } catch (x) {} askToken(); };
+    const ag = document.getElementById('pbagain'); if (ag) ag.onclick = confirmPub;
+  }
+}
+document.getElementById('pickpub').onclick = confirmPub;
+// ---- autosave: captions and quote notes go to the site ~3s after you stop typing (removals still wait for Publish)
+let autoState = '', autoT = null, autoBusy = false, autoAgain = false;
+function autoSave() { clearTimeout(autoT); autoState = 'typing'; pickStatus(); autoT = setTimeout(runAuto, 3000); }
+function markSaved(cp, ns, os = {}, ce = {}) {   // what is now on the site becomes the new starting point
+  Object.keys(os).forEach(k => { savedOrd[k] = os[k].join(); if (ord[k] && ord[k].join() === savedOrd[k]) delete ord[k]; }); saveOrd();
+  ALL.forEach(i => { if (i.id in cp) i.note = cp[i.id].trim(); if (i.id in ce) i.cats = ce[i.id].slice(); });
+  D.days.forEach(d => d.items.forEach(i => { if (i.id in ce) i.cats = ce[i.id].slice(); }));
+  D.days.forEach(d => d.items.forEach(i => { if (i.id in cp) i.note = cp[i.id].trim(); }));
+  D.notes = ns.filter(n => n.text.trim()).map(n => Object.assign({id: n.id, after: n.after, text: n.text.trim()}, n.kind ? {kind: n.kind} : {}));
+}
+async function runAuto() {
+  autoT = null;
+  if (!(capsChanged().length || notesChanged().length || notesDeleted() || orderChanged().length || catsChanged().length)) { autoState = autoState === 'typing' ? '' : autoState; pickStatus(); return; }
+  if (!ghTok()) { autoState = 'local'; pickStatus(); return; }
+  if (autoBusy) { autoAgain = true; return; }
+  autoBusy = true; autoState = 'saving'; pickStatus();
+  const cp = Object.assign({}, caps), ns = notes.map(n => Object.assign({}, n)), os = JSON.parse(JSON.stringify(ord)), ce = JSON.parse(JSON.stringify(cate));
+  try {
+    await writeSite(src => applyChanges(src, cp, ns, new Set(), os, ce), 'Trip page: edits autosaved from the edit link');
+    markSaved(cp, ns, os, ce);
+    try { const lc = {}; Object.keys(cate).forEach(id => { if (catKey(cate[id]) !== catKey(ce[id])) lc[id] = cate[id]; }); cate = lc;
+      Object.keys(lc).length ? localStorage.setItem('rr-cate' + location.pathname, JSON.stringify(lc)) : localStorage.removeItem('rr-cate' + location.pathname); } catch (x) {}
+    const left = {}; Object.keys(caps).forEach(id => { if (caps[id] !== cp[id]) left[id] = caps[id]; });
+    try { Object.keys(left).length ? localStorage.setItem('rr-caps' + location.pathname, JSON.stringify(left)) : localStorage.removeItem('rr-caps' + location.pathname);
+      if (!notesChanged().length && !notesDeleted()) localStorage.removeItem('rr-notes' + location.pathname); } catch (e) {}
+    autoState = 'saved';
+  } catch (e) { autoState = e.status === 401 || e.status === 403 || e.status === 404 ? 'local' : 'error';
+    if (autoState === 'error') { clearTimeout(autoT); autoT = setTimeout(runAuto, 15000); } }
+  autoBusy = false; pickStatus();
+  if (autoAgain) { autoAgain = false; runAuto(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && autoT) { clearTimeout(autoT); runAuto(); } });
+pub.addEventListener('click', e => { if (e.target === pub) pubClose(); });
+
+(async () => { if (pickMode) { startPicking(); return; } try { const r = await fetch('state', {cache: 'no-store'}); if (r.ok && (r.headers.get('content-type') || '').includes('json')) {
+  editing = true; document.body.classList.add('edit'); ((await r.json()).removed || []).forEach(x => removed.add(String(x)));
+  try { const nr = await fetch('notes', {cache: 'no-store'}); if (nr.ok && (nr.headers.get('content-type') || '').includes('json')) notes = (await nr.json()).notes || []; } catch (e) {}
+  rerender(); status(); } } catch (e) {} })();
+
+// ---- full-screen viewer (photos fill the screen, the video plays)
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbvid = document.getElementById('lbvid');
+let cur = -1;
+function show(k, fromHistory) {
+  const opening = !lb.classList.contains('on');
+  cur = (k + all.length) % all.length; const i = all[cur];
+  if (!fromHistory) { const st = {rr: 'photo', k: cur}; opening ? history.pushState(st, '') : history.replaceState(st, ''); }
+  lbvid.pause();
+  if (i.video) { lb.classList.add('vid'); lbvid.poster = i.full; if (lbvid.getAttribute('src') !== i.video) lbvid.src = i.video; setSound(null); lbvid.muted = false; lbvid.play().catch(() => { lbvid.muted = true; lbvid.play().catch(() => {}); }); }
+  else { lb.classList.remove('vid'); lbimg.src = i.full; }
+  document.getElementById('lbn').textContent = `${D.days[i.day].place || D.days[i.day].label} · ${cur + 1}/${all.length}`;
+  document.getElementById('lbnote').textContent = i.note;
+  document.getElementById('lbdet').textContent = (i.details || '');
+  lbCount(i.id);
+  lb.classList.add('on'); document.body.style.overflow = 'hidden'; if (editing) paintLb();
+  [1, 2, -1].forEach(o => { const nx = all[(cur + o + all.length) % all.length]; if (!nx.video) { const p = new Image(); p.src = nx.full; } });   // full-size photos either side are ready before you swipe
+}
+function hideLb() { lb.classList.remove('on', 'vid'); lbimg.style.transform = ''; lbvid.pause(); document.body.style.overflow = ''; cur = -1; }
+function closeLb() { if (!lb.classList.contains('on')) return; (history.state && history.state.rr === 'photo') ? history.back() : hideLb(); }
+
+// Back button: photo -> album -> ask before leaving the page
+const leave = document.getElementById('leave');
+history.scrollRestoration = 'manual';   // otherwise Chrome jumps to the top when Back shows the warning
+if (!(history.state && history.state.rr)) { history.replaceState({rr: 'base'}, ''); history.pushState({rr: 'album'}, ''); }
+else if (history.state.rr === 'photo') history.replaceState({rr: 'album'}, '');
+addEventListener('popstate', e => {
+  if (leaving) return;
+  const st = e.state || {};
+  if (st.rr === 'photo') { while (rendered <= st.k && rendered < all.length) addBatch(); show(st.k, true); return; }
+  if (lb.classList.contains('on')) hideLb();
+  if (st.rr === 'base') { history.pushState({rr: 'album'}, ''); leave.classList.add('on'); document.getElementById('stay').focus(); }
+});
+function stayHere() {
+  leave.classList.remove('on');
+  if (leaving) { leaving = false; document.getElementById('lvh').textContent = 'Leave the album?'; document.getElementById('lvp').textContent = "You're about to leave this page."; document.getElementById('go').style.display = '';
+    if (!history.state || history.state.rr !== 'album') history.pushState({rr: 'album'}, ''); }
+}
+document.getElementById('stay').onclick = stayHere;
+leave.addEventListener('click', e => { if (e.target === leave) stayHere(); });
+let leaving = false;
+document.getElementById('go').onclick = () => {
+  leaving = true; history.go(-2);   // the page before the album
+  setTimeout(() => { history.back(); document.getElementById('lvh').textContent = 'Press Back once more'; document.getElementById('lvp').textContent = 'There is no earlier page in this tab, so Back will now close it.'; document.getElementById('go').style.display = 'none'; }, 900);   // opened in a fresh tab: step out of the guard so Back exits
+};
+lbimg.addEventListener('click', e => { if (moved) { moved = false; return; } if (pinched()) return; tapOrHeart(lbimg, e, all[cur].id, closeLb); });   // tapping the open photo goes back to the album
+document.getElementById('lbx').onclick = closeLb;
+document.getElementById('lbback').onclick = closeLb;
+lb.querySelector('.prev').onclick = () => show(cur - 1);
+lb.querySelector('.next').onclick = () => show(cur + 1);
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (editing && (e.key === 'x' || e.key === 'X')) { toggle(all[cur].id); return; }
+  if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'Escape') closeLb();
+});
+let sx = null, sy = null, moved = false;
+const pinched = () => window.visualViewport && visualViewport.scale > 1.02;
+lb.addEventListener('touchstart', e => {
+  moved = false;
+  if (e.touches.length > 1 || pinched() || e.target.closest('button,video')) { sx = null; return; }
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY; lbimg.style.transition = '';
+}, {passive: true});
+lb.addEventListener('touchmove', e => {
+  if (sx === null) return;
+  if (e.touches.length > 1) { sx = null; lbimg.style.transform = ''; return; }
+  const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+  if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+  if (e.cancelable) e.preventDefault();
+  lbimg.style.transform = Math.abs(dx) > Math.abs(dy) ? `translateX(${dx}px)` : `translateY(${dy}px)`;
+}, {passive: false});
+function endSwipe(e) {
+  if (sx === null) return;
+  const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null; lbimg.style.transform = '';
+  if (e.type === 'touchcancel') return;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+  else if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) closeLb();   // swipe down or up closes
+}
+lb.addEventListener('touchend', endSwipe); lb.addEventListener('touchcancel', endSwipe);
+// per-photo 💬 button (counts are filled in once comments have loaded; see below)
+function cBtn(id) { const b = document.createElement('button'); b.className = 'cbtn'; b.dataset.p = id; b.textContent = '\uD83D\uDCAC Comment';
+  b.onclick = ev => { ev.stopPropagation(); if (window.rrCOpen) window.rrCOpen(id); };
+  if (window.rrCCount) window.rrCCount(b); return b; }
+// ---- comments. New comments are posted to an ntfy.sh topic (free, no account, works from any browser; it keeps
+// messages ~12 hours). They're archived into comments.json next to this page by a GitHub Action every ~15 minutes
+// (and by Rob's ?edit phone), so they stay for good. The page shows archive + recent ntfy messages together.
+// "Only Rob" comments are encrypted in the visitor's browser with Rob's public key (ECDH P-256 + AES-GCM); only a
+// device holding the private key (localStorage rr-ckey, made by the ?edit link) can read them. Hide/Delete edit comments.json.
+const cmt = document.getElementById('cmt'), cjump = document.getElementById('cjump');
+const C_FILE = 'p/8AqJ8hGBcxTP/comments.json', C_RAW = 'https://raw.githubusercontent.com/' + GH_REPO + '/main/' + C_FILE;
+let cOwner = false; try { if (new URLSearchParams(location.search).has('comments')) localStorage.setItem('rr-cowner', '1'); cOwner = picking || localStorage.getItem('rr-cowner') === '1'; } catch (e) { cOwner = picking; }
+const cCfg = () => D.comments && D.comments.topic ? D.comments : null;
+const cNtfy = () => 'https://ntfy.sh/' + cCfg().topic;
+let cArch = {c: [], del: []}, cLive = [], cVis = 'pub', cErr = '', cPriv = null, cBusy = false;
+const ub64 = u => { let s = ''; new Uint8Array(u).forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+const b64u = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const EC = {name: 'ECDH', namedCurve: 'P-256'};
+const cStr = (v, n) => typeof v === 'string' && v.length <= n;
+function cClean(o, t) {   // keep only well-formed comments
+  if (!o || !cStr(o.id, 24) || !o.id) return null; const c = {id: o.id, t: +t || +o.t || 0}; if (cStr(o.p, 40) && o.p) c.p = o.p;
+  if (o.enc && ['x', 'y', 'iv', 'ct'].every(k => cStr(o.enc[k], 3000))) { c.enc = {x: o.enc.x, y: o.enc.y, iv: o.enc.iv, ct: o.enc.ct}; return c; }
+  if (o.pub && cStr(o.text, 1000) && o.text.trim() && (o.name == null || cStr(o.name, 40))) return Object.assign(c, {pub: true, name: o.name || '', text: o.text});
+  return null; }
+const cAll = () => { const del = new Set(cArch.del || []), seen = new Set(), out = [];
+  cArch.c.concat(cLive).forEach(c => { if (!seen.has(c.id) && !del.has(c.id)) { seen.add(c.id); out.push(c); } }); return out; };
+async function cGetArch() {
+  if (ghTok()) { try { const f = await gh(`/contents/${C_FILE}?ref=main`); return JSON.parse(b64dec(f.content)); } catch (e) { if (e.status === 404) return {c: [], del: []}; } }
+  const r = await fetch(C_RAW + '?t=' + Date.now(), {cache: 'no-store'}); if (r.status === 404) return {c: [], del: []};
+  if (!r.ok) throw new Error('archive HTTP ' + r.status); return r.json(); }
+async function cGetLive() {
+  const r = await fetch(cNtfy() + '/json?poll=1&since=all', {cache: 'no-store'}); if (!r.ok) throw new Error('ntfy HTTP ' + r.status);
+  return (await r.text()).split('\n').map(l => { try { const m = JSON.parse(l); return m.event === 'message' ? cClean(JSON.parse(m.message), m.time * 1000) : null; } catch (e) { return null; } }).filter(Boolean); }
+// write comments.json on main (then move staging along), merging what's waiting on ntfy; fn changes it before writing
+async function cWrite(fn, message) {
+  const live = await cGetLive().catch(() => []);
+  const put = async br => { for (let tries = 0; ; tries++) {
+    let f = null; try { f = await gh(`/contents/${C_FILE}?ref=${br}`); } catch (e) { if (e.status !== 404) throw e; }
+    const d = f ? JSON.parse(b64dec(f.content)) : {c: [], del: []}; d.del = d.del || [];
+    const have = new Set(d.c.map(c => c.id)), del = new Set(d.del); live.forEach(c => { if (!have.has(c.id) && !del.has(c.id)) d.c.push(c); });
+    fn(d); d.c.sort((a, b) => a.t - b.t); d.c = d.c.slice(-500); d.del = d.del.slice(-1000);
+    try { const r = await gh(`/contents/${C_FILE}`, {method: 'PUT', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(Object.assign({message, content: b64enc(JSON.stringify(d, null, 1) + '\n'), branch: br}, f ? {sha: f.sha} : {}))});
+      return [r, d]; } catch (e) { if ((e.status === 409 || e.status === 422) && tries < 2) continue; throw e; } } };
+  const [r, d] = await put('main'); cArch = d; cLive = live;
+  try { await gh('/git/refs/heads/staging', {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sha: r.commit.sha, force: false})}); } catch (e) { try { await put('staging'); } catch (x) {} }
+}
+async function cEncrypt(obj) {
+  const rob = await crypto.subtle.importKey('jwk', {kty: 'EC', crv: 'P-256', x: D.comments.key.x, y: D.comments.key.y, ext: true}, EC, false, []);
+  const eph = await crypto.subtle.generateKey(EC, true, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({name: 'ECDH', public: rob}, eph.privateKey, {name: 'AES-GCM', length: 256}, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, k, new TextEncoder().encode(JSON.stringify(obj)));
+  const pj = await crypto.subtle.exportKey('jwk', eph.publicKey); return {x: pj.x, y: pj.y, iv: ub64(iv), ct: ub64(ct)}; }
+async function cDecrypt(e) {
+  const pub = await crypto.subtle.importKey('jwk', {kty: 'EC', crv: 'P-256', x: e.x, y: e.y, ext: true}, EC, false, []);
+  const k = await crypto.subtle.deriveKey({name: 'ECDH', public: pub}, cPriv, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64u(e.iv)}, k, b64u(e.ct)))); }
+async function cLoadPriv() { try { const j = JSON.parse(localStorage.getItem('rr-ckey') || 'null');
+  if (j && D.comments.key && j.x === D.comments.key.x) cPriv = await crypto.subtle.importKey('jwk', j, EC, false, ['deriveKey']); } catch (e) {} }
+const cWhen = t => { const s = (Date.now() - t) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago'
+  : new Date(t).toLocaleDateString(undefined, {day: 'numeric', month: 'short'}); };
+function cCard(c, body, hid, inSheet) { const el = document.createElement('div'); el.className = 'cm' + (hid ? ' hid' : '');
+  el.innerHTML = '<span class="who"></span><span class="when"></span><p class="tx"></p>';
+  el.querySelector('.who').textContent = (hid ? '🔒 ' : '') + ((body.name || '').trim() || 'Anonymous');
+  el.querySelector('.when').textContent = cWhen(c.t); el.querySelector('.tx').textContent = body.text;
+  const ph = c.p && !inSheet && ALL.find(i => i.id === c.p);
+  if (ph) { const o = document.createElement('button'); o.className = 'on'; o.innerHTML = '<img alt=""><span>on this photo</span>'; o.querySelector('img').src = ph.thumb;
+    o.onclick = () => cOpen(c.p); el.appendChild(o); }
+  if (cOwner && ghTok()) { const m = document.createElement('div'); m.className = 'mod';
+    if (!hid && D.comments.key) { const h = document.createElement('button'); h.textContent = 'Hide'; h.title = 'Take it off the page; only you can still read it'; h.onclick = () => cMod(c, 'hide', h); m.appendChild(h); }
+    const d = document.createElement('button'); d.className = 'del'; d.textContent = 'Delete'; d.onclick = () => { if (d.dataset.sure) cMod(c, 'del', d); else { d.dataset.sure = 1; d.textContent = 'Tap again to delete'; } };
+    m.appendChild(d); el.appendChild(m); }
+  return el; }
+let cPhoto = null;   // photo whose comment sheet is open
+const csheet = document.getElementById('csheet'), cform = document.getElementById('cform');
+function cCount(b) { const n = cAll().filter(c => c.p === b.dataset.p && c.pub && !c.enc).length; b.textContent = '\uD83D\uDCAC ' + (n ? n : 'Comment'); }
+function cOpen(id) { const it = ALL.find(i => i.id === id); if (!it) return; cPhoto = id;
+  csheet.querySelector('#cshead img').src = it.thumb; document.getElementById('csform').appendChild(cform);
+  document.getElementById('cmsg').textContent = ''; csheet.classList.add('on'); cPaintSheet(); }
+function cClose() { csheet.classList.remove('on'); cPhoto = null; document.getElementById('clist').before(cform); document.getElementById('cmsg').textContent = ''; }
+document.getElementById('csx').onclick = cClose; csheet.addEventListener('click', e => { if (e.target === csheet) cClose(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && cPhoto) { e.stopImmediatePropagation(); cClose(); } }, true);
+document.getElementById('lbcm').onclick = () => { if (cur >= 0) cOpen(all[cur].id); };
+function cPaintSheet() { if (!cPhoto) return; const l = document.getElementById('cslist'), pub = cAll().filter(c => c.p === cPhoto && c.pub && !c.enc).sort((a, b) => b.t - a.t);
+  l.innerHTML = ''; pub.forEach(c => l.appendChild(cCard(c, c, false, true))); if (!pub.length) l.innerHTML = '<p class="cnone">No comments on this photo yet.</p>'; }
+async function cPaint() {
+  document.querySelectorAll('.cbtn').forEach(cCount); cPaintSheet();
+  const list = document.getElementById('clist'), cs = cAll(), pub = cs.filter(c => c.pub && !c.enc).sort((a, b) => b.t - a.t);
+  list.innerHTML = ''; pub.forEach(c => list.appendChild(cCard(c, c)));
+  if (!pub.length) list.innerHTML = '<p class="cnone">No public comments yet. Be the first!</p>';
+  cjump.querySelector('b') && cjump.querySelector('b').remove();
+  if (pub.length) { const b = document.createElement('b'); b.textContent = pub.length; cjump.appendChild(b); }
+  const own = document.getElementById('cown'); own.hidden = !cOwner; if (!cOwner) return;
+  const hl = document.getElementById('chid'), hids = cs.filter(c => c.enc).sort((a, b) => b.t - a.t); hl.innerHTML = '';
+  for (const c of hids) { let body; if (cPriv) { try { body = await cDecrypt(c.enc); } catch (e) { body = {name: '', text: '(could not unlock this one)'}; } }
+    else body = {name: '', text: 'Locked: this phone doesn’t have your comments key.'}; hl.appendChild(cCard(c, body, true)); }
+  if (!hids.length) hl.innerHTML = '<p class="cnone">None yet.</p>';
+}
+async function cMod(c0, act, btn) { btn.disabled = true;
+  try { const enc = act === 'hide' ? await cEncrypt({name: c0.name, text: c0.text}) : null;
+    await cWrite(d => { if (act === 'del') { d.c = d.c.filter(c => c.id !== c0.id); d.del.push(c0.id); }
+      else { d.c = d.c.filter(c => c.id !== c0.id); d.c.push(Object.assign({id: c0.id, t: c0.t, enc}, c0.p ? {p: c0.p} : {})); } },
+      act === 'del' ? 'Trip page: delete a comment' : 'Trip page: hide a comment');
+    cPaint(); } catch (e) { btn.disabled = false; btn.textContent = 'Failed: ' + (e.message || e); } }
+// one tickbox: ticked = only Rob can read it (encrypted, never shown on the page), unticked = public. No name = "Anonymous".
+const cPrivBox = document.getElementById('cpriv'), cName = document.getElementById('cname');
+function cSetVis() { cVis = cPrivBox.checked ? 'hid' : 'pub';
+  document.getElementById('cvhelp').textContent = cPrivBox.checked ? 'Locked so only Rob can read it. It won\u2019t show on the page.' : 'Everyone who opens the page can read it. Leave your name empty to post anonymously.'; }
+cPrivBox.onchange = cSetVis; cSetVis();
+try { cName.value = localStorage.getItem('rr-cname') || ''; } catch (e) {}
+document.getElementById('cform').onsubmit = async ev => { ev.preventDefault(); if (cBusy) return;
+  const nm = cName.value.trim().slice(0, 40), tx = document.getElementById('ctext').value.trim().slice(0, 1000), msg = document.getElementById('cmsg'), btn = document.getElementById('csend');
+  if (!tx) { msg.className = 'bad'; msg.textContent = 'Write something first.'; return; }
+  try { localStorage.setItem('rr-cname', nm); } catch (e) {}
+  cBusy = true; btn.disabled = true; btn.textContent = 'Posting…'; msg.className = ''; msg.textContent = '';
+  try { const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), hid = cVis !== 'pub';
+    const c = hid ? {v: 1, id, enc: await cEncrypt({name: nm, text: tx})} : {v: 1, id, pub: true, name: nm, text: tx}; if (cPhoto) c.p = cPhoto;
+    const r = await fetch(cNtfy(), {method: 'POST', body: JSON.stringify(c)}); if (!r.ok) throw new Error('HTTP ' + r.status);
+    let t = Date.now(); try { t = (await r.json()).time * 1000 || t; } catch (e) {}
+    cLive.push(cClean(c, t)); document.getElementById('ctext').value = ''; msg.className = 'ok';
+    msg.textContent = hid ? 'Sent privately to Rob ✓' : 'Posted ✓'; cPaint();
+  } catch (e) { msg.className = 'bad'; msg.textContent = 'Couldn’t post it (' + (e.message || e) + '). Please try again in a bit.'; }
+  cBusy = false; btn.disabled = false; btn.textContent = 'Post comment'; };
+cjump.onclick = () => { while (rendered < all.length) addBatch(); cmt.scrollIntoView({behavior: 'smooth'}); };
+function cStatus(t) { if (!cOwner) return; let h = document.getElementById('cstat');
+  if (!h) { h = document.createElement('p'); h.id = 'cstat'; document.querySelector('header').appendChild(h); } h.textContent = t; }
+// first time on the edit link (with the GitHub key): make this phone's key pair for "Only Rob" comments and put the public half in the page
+async function cMakeKey() {
+  if (!picking || D.comments.key || !ghTok()) return;
+  const kp = await crypto.subtle.generateKey(EC, true, ['deriveKey']), priv = await crypto.subtle.exportKey('jwk', kp.privateKey), pj = await crypto.subtle.exportKey('jwk', kp.publicKey);
+  const key = {x: pj.x, y: pj.y}; let kept = null;
+  await writeSite(src => { const i0 = src.indexOf('const D = '), e = src.indexOf('\n', i0); let raw = src.slice(i0 + 10, e).trim(); const semi = raw.endsWith(';'); if (semi) raw = raw.slice(0, -1);
+    const d = JSON.parse(raw); d.comments = d.comments || {topic: D.comments.topic}; if (d.comments.key) { kept = d.comments.key; return src; }
+    d.comments.key = key; return src.slice(0, i0) + 'const D = ' + JSON.stringify(d) + (semi ? ';' : '') + src.slice(e); }, 'Trip page: switch on private comments from the edit link');
+  if (kept) D.comments.key = kept; else { try { localStorage.setItem('rr-ckey', JSON.stringify(priv)); } catch (e) {} D.comments.key = key; }
+}
+async function cStart() {
+  if (!cCfg()) return;
+  cmt.classList.add('on'); cjump.classList.add('on'); document.body.classList.add('con'); window.rrCOpen = cOpen; window.rrCCount = cCount;
+  if (picking && !D.comments.key) { cStatus('💬 Comments: switching on private ones…');
+    try { await cMakeKey(); } catch (e) { cErr = 'key: ' + (e.message || e); } }
+  document.getElementById('canonw').style.display = document.getElementById('csnote').style.display = D.comments.key ? '' : 'none';
+  await cLoadPriv();
+  const [a, l] = await Promise.allSettled([cGetArch(), cGetLive()]);
+  if (a.status === 'fulfilled') cArch = {c: (a.value.c || []).map(c => cClean(c)).filter(Boolean), del: a.value.del || []}; else cErr = (cErr ? cErr + '; ' : '') + (a.reason.message || a.reason);
+  if (l.status === 'fulfilled') cLive = l.value; else cErr = (cErr ? cErr + '; ' : '') + 'ntfy: ' + (l.reason.message || l.reason);
+  cPaint();
+  // the edit phone also archives anything still waiting on ntfy, so nothing is lost if the Action is slow
+  if (picking && ghTok() && cLive.some(c => !cArch.c.some(x => x.id === c.id) && !(cArch.del || []).includes(c.id))) cWrite(() => {}, 'Trip page: save new comments').catch(() => {});
+  if (cOwner) { const h = cAll().filter(c => c.enc).length;
+    cStatus(cErr ? '💬 Comments NOT working: ' + cErr + ' (tell Claude this)'
+      : '💬 Comments working ✓ · ' + h + ' hidden' + (!D.comments.key ? ' · private ones not set up yet (open ?edit with your GitHub key)' : cPriv ? '' : ' · this phone has no key to read hidden ones')); }
+}
+cStart();
+</script>
+<script src="map.js?v=20261215" defer></script>
+</body>
+</html>
