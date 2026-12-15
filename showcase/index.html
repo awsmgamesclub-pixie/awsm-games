@@ -4,39 +4,215 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tools I've built (temporary)</title>
+<title>After Effects tools I've built (temporary)</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px}
-  .tile{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s}
-  .tile:hover{transform:translateY(-3px);border-color:var(--yellow)}
-  .tile .pic{aspect-ratio:16/10;background:#111 center/cover no-repeat;border-bottom:1px solid var(--line)}
-  .tile .txt{padding:16px 18px 20px}
-  .tile h3{font-size:20px;margin-bottom:6px}
-  .tile p{color:#d6d0c7;font-size:15px}
-  .tag{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
+  .demo{background:#000;border-radius:10px;border:1px solid var(--line);position:relative;overflow:hidden}
+  .demo svg{display:block;width:100%;height:auto}
+  .demo button{position:absolute;right:14px;bottom:14px;background:var(--yellow);color:#241f21;border:0;border-radius:99px;padding:9px 18px;font:600 13px inherit;cursor:pointer}
+  .demo .cap{position:absolute;left:16px;bottom:16px;font:12px var(--mono);color:#8a8580}
+
+
+  /* 3840x2160 page, drawn at 1/4 scale inside a 16:9 box */
+  .sheet{position:relative;aspect-ratio:16/9;background:#0b0b0b;border:1px solid var(--line);border-radius:8px;overflow:hidden;container-type:inline-size}
+  .tiles{position:absolute;inset:4cqw 3cqw 5cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2.2cqw 1.6cqw;align-content:center}
+  .t{display:flex;flex-direction:column;gap:.5cqw}
+  .fr{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:2px}
+  .fr .scene{position:absolute;inset:0}
+  .fr .word{position:absolute;left:7%;top:30%;font:900 2.1cqw/1 ui-monospace,Menlo,monospace;color:#eaeaea;white-space:pre;transform:translateX(0)}
+  .fr .tile{position:absolute;left:7%;top:12%;width:2.2cqw;height:2.2cqw;border-radius:.35cqw;background:#008cff;color:#fff;font:900 1.6cqw/2.2cqw Arial;text-align:center}
+  .fr .ec{position:absolute;inset:0;background:#f9cf31;display:grid;place-items:center;font:900 2.6cqw Arial;color:#241f21;opacity:0}
+  .lbl{font:600 1.05cqw/1.2 ui-monospace,Menlo,monospace;color:#e8e8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbl.flag{color:var(--orange)}
+  .miss .fr{background:#3a0f12;border:.25cqw solid var(--red);display:grid;place-items:center;font:900 2cqw Arial;color:var(--red)}
+  .miss .lbl{color:var(--red)}
+  .timer{position:absolute;right:2cqw;bottom:1.6cqw;font:700 1.5cqw ui-monospace,Menlo,monospace;color:#fff;background:rgba(0,0,0,.6);padding:.3cqw .8cqw;border-radius:.3cqw}
+  .ptitle{position:absolute;left:3cqw;top:1.3cqw;font:700 1.3cqw ui-monospace,Menlo,monospace;color:#777}
+
+  h2.sec{font-size:clamp(28px,4vw,44px);margin:90px 0 10px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+  h2.sec .tag{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+  h3.sub{font-size:22px;margin:44px 0 12px}
+  .ccsplit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:12px}
+  @media(max-width:900px){.ccsplit{grid-template-columns:1fr}}
+  .jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .jump a{text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-weight:600}
+  .jump a:hover{border-color:var(--yellow)}
+  .jump small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span class="temp">Temporary page</span><a href="index.html" aria-current="page">Overview</a><a href="type-generator.html">Type Generator</a><a href="captain-conform.html">Captain Conform</a><a href="qc-contact-sheets.html">QC Contact Sheets</a></div>
+  <div class="top"><span class="temp">Temporary page</span></div>
   <h1>After Effects tools I've built</h1>
-  <p class="lede">Three After Effects scripts from the ParkBee French campaign: 38 masters across DOOH, YouTube, Meta, CTV and app formats. One builds the animated type, one checks every delivery file against the delivery sheet, and one lays every render out on a 4K page for review.</p>
-
-  <div class="tiles">
-    <a class="tile" href="type-generator.html">
-      <div class="pic" style="background-image:url(img/type-generator-quick-guide.jpg)"></div>
-      <div class="txt"><div class="tag">Build</div><h3>ParkBee Type Generator</h3><p>Type in the copy and press Build Text. You get a finished comp: the brand type set correctly, each word animated in, and the blue P logo dropped in place.</p></div>
-    </a>
-    <a class="tile" href="captain-conform.html">
-      <div class="pic" style="background:#111;display:grid;place-items:center;font:600 15px/1.9 ui-monospace,Menlo,monospace;color:#cfc9c0"><div>PB-001 <span style="color:#3fb37f">✓ ready</span><br>PB-003 <span style="color:#ff9a3c">⚠ 1 frame long</span><br>PB-005 <span style="color:#e5484d">✕ VIDEO missing</span></div></div>
-      <div class="txt"><div class="tag">Check</div><h3>Captain Conform</h3><p>Reads the delivery sheet and finds each file it lists. It checks duration, resolution, ratio and audio, then builds the output comps.</p></div>
-    </a>
-    <a class="tile" href="qc-contact-sheets.html">
-      <div class="pic" style="background-image:url(img/qc-pages-settings.jpg)"></div>
-      <div class="txt"><div class="tag">Review</div><h3>QC Contact Sheets</h3><p>Puts every render of one format on a single 4K page, plays them all together and flags anything that doesn't match the sheet.</p></div>
-    </a>
+  <p class="lede">Three After Effects scripts from the ParkBee campaign: 81 deliveries across DOOH, YouTube, Meta, CTV and app formats. One builds the animated type, one checks every delivery against the client's sheet and queues the finished ones, and one lays every render out on a 4K page for review.</p>
+  <div class="jump">
+    <a href="#type-generator">1 · Type Generator<small>build the animated type</small></a>
+    <a href="#captain-conform">2 · Captain Conform<small>check deliveries against the sheet</small></a>
+    <a href="#qc">3 · QC Contact Sheets<small>review every render on one page</small></a>
   </div>
+
+  <h2 class="sec" id="type-generator"><span class="tag">1 · Build</span>ParkBee Type Generator</h2>
+  <p class="lede">A panel inside After Effects. Type in the copy and press <b>Build Text</b>. You get a finished comp: the brand type set correctly, each word animated in, and the blue P logo dropped in place. A job that took twenty minutes by hand now takes one click, and it comes out the same every time.</p>
+  <div class="facts">
+    <div><b>1 click</b><span>copy in, finished comp out</span></div>
+    <div><b>23</b><span>settings, all saved with the comp</span></div>
+    <div><b>Presets</b><span>one per format: DOOH, META, YT…</span></div>
+    <div><b>Grab</b><span>reads any built comp back into the panel</span></div>
+  </div>
+
+  <h3 class="sub">What it makes</h3>
+  <p>This is the animation the tool builds, replayed in the browser from the same numbers: 25 fps, each word slides 64 px and its letters turn from 12°, 6-frame stagger, and the P badge drops with its word.</p>
+  <div class="demo">
+    <svg id="type" viewBox="-92.46 -302.81 870 538" xmlns="http://www.w3.org/2000/svg"></svg>
+    <span class="cap">Browser replay. The real comp uses Covik Sans Mono Black.</span>
+    <button id="replay">Replay</button>
+  </div>
+
+  <h3 class="sub">Quick guide: the settings you'll use most</h3>
+  <p>You only need ten controls day to day. Everything else stays on the house defaults.</p>
+  <figure><img src="img/type-generator-quick-guide.jpg" alt="Quick guide: the panel with the ten most-used settings outlined in blue and explained in numbered cards"><figcaption>Click to open full size.</figcaption></figure>
+
+  <h3 class="sub">How the settings work: every control</h3>
+  <p>The panel in ANIMATED mode, so every setting is active. Left side: what to write and how it looks. Right side: the logo swap and the buttons.</p>
+  <figure><img src="img/type-generator-settings.jpg" alt="Full settings diagram: all 23 controls of the Type Generator numbered and explained"><figcaption>Click to open full size.</figcaption></figure>
+
+  <h3 class="sub">The system behind the settings</h3>
+  <div class="grid2">
+    <div class="card"><h3><span class="n">1</span>Copy and layout</h3><p><b>Mode</b> picks the animation: ANIMATED (words slide in one by one) or SUBTLE MOTION (all the type is on screen and only the P moves). <b>Name</b> files each build under <code>Animated_Text/&lt;Name&gt;</code>. <b>Text</b> is the copy: press Return for each new line. It is set in capitals automatically.</p></div>
+    <div class="card"><h3><span class="n">2</span>Type</h3><p>Font, Size and Leading default to the house spec: Covik Sans Mono Black at 90.1 / 77.1. <b>Colour</b> is one click for ParkBee Black or off-white. <b>Border</b> adds an equal margin round the comp. The top-left corner stays fixed, so every comp lines up with the others.</p></div>
+    <div class="card"><h3><span class="n">3</span>Animation</h3><p>Everything is counted in frames. <b>Slide X / Rotate</b> set where each word starts. <b>Travel</b> is how long a word takes to land, <b>Stagger</b> is the gap between words, and <b>Line gap</b> adds a pause before each new line. Tick <b>Fit to … seconds</b> and the tool works all three out for you.</p></div>
+    <div class="card"><h3><span class="n">4</span>Character swap</h3><p>One P in the copy is replaced by the animated <code>Character_P</code> comp, and the rest of the line closes up against it. <b>Nudge X / Y</b> were measured against the final renders, so leave them as they are.</p></div>
+    <div class="card"><h3><span class="n">5</span>Saving and reusing</h3><p>Any setting you change is added to the end of the comp name. The full settings are stored in the comp's Comment, so <b>Grab</b> can read any built comp back into the panel. <b>Save Preset / Load Preset</b> keeps a named file for each format.</p></div>
+    <div class="card"><h3><span class="n">6</span>Why it was worth building</h3><p>Covik Sans Mono isn't actually monospaced: I, i, l and full stops are half-width, and W and M are one and a half. Spacing it by hand drifted every time. The script measures each letter, so the layout matches the approved design to the pixel.</p></div>
+  </div>
+
+  <h3 class="sub">How to use it</h3>
+  <ol class="steps">
+    <li>In After Effects choose <b>File › Scripts › Run Script File…</b> and pick <code>Parkbee_Type_Generator_V3_DELIVERY.jsx</code>.</li>
+    <li>Load the preset for your format (for example <code>DOOH_16x9</code>), or set <b>Name</b> yourself.</li>
+    <li>Type or paste the copy into <b>Text</b>, pressing Return for each new line. Pick a <b>Colour</b>.</li>
+    <li>Need an exact length? Tick <b>Fit to</b> and enter the seconds, or build at the house timing and time-stretch the comp.</li>
+    <li>Press <b>Build Text</b>. The new comp appears in <code>Animated_Text/&lt;Name&gt;</code>, ready to drop into a master.</li>
+    <li>To change a comp you've already built, select it in the Project panel and press <b>Grab</b>. Its settings and copy come back into the panel, ready to change and build again.</li>
+  </ol>
+
+  <h2 class="sec" id="captain-conform"><span class="tag">2 · Check</span>Captain Conform</h2>
+  <p class="lede">An After Effects script that reads the client's delivery sheet and goes through every delivery on it. For each one it finds the VIDEO, AUDIO and MOTION files in the delivery folder and checks they're all there and named right. Once a delivery is complete, it builds the FINAL comp and sends it to the render queue. Gaps show up at a glance: green is ready, orange is partly in, red is missing.</p>
+  <div class="facts">
+    <div><b>81</b><span>deliveries read from one sheet</span></div>
+    <div><b>Green / orange / red</b><span>ready / partly in / missing</span></div>
+    <div><b>1 click</b><span>sends every complete delivery to the render queue</span></div>
+    <div><b>v##-aware</b><span>always picks the highest version</span></div>
+  </div>
+  <div class="ccsplit">
+    <figure><img src="img/captain-conform-panel.jpg" alt="Captain Conform v1.1 panel in After Effects: sources, and a colour-coded delivery status list"><figcaption>Captain Conform v1.1 running in After Effects. Click to open full size.</figcaption></figure>
+    <div>
+      <h3 class="sub" style="margin-top:0">How the settings work</h3>
+      <div class="card" style="margin-bottom:12px"><h3><span class="n">1</span>Sheet CSV…</h3><p>Load a CSV export of the delivery sheet. The panel shows how many deliveries it found. Columns are found by name, so small header edits don't break it.</p></div>
+      <div class="card" style="margin-bottom:12px"><h3><span class="n">2</span>Delivery folder…</h3><p>The folder of delivery files, including every folder inside it. Names are matched with or without a <code>_v##</code> suffix, and the highest version wins.</p></div>
+      <div class="card" style="margin-bottom:12px"><h3><span class="n">3</span>Delivery status</h3><p>One line per delivery ID (PB-001 · HEAD 15s…). Press <b>+</b> to open it and see each input file. <span style="color:#3fb37f">Green</span> means found, <span style="color:#e5484d">red MISSING</span> shows the exact name it expected, and <b>FINAL</b> shows the comp it will build and the folder it goes in.</p></div>
+      <div class="card"><h3><span class="n">4</span>Queue / Send All Complete</h3><p><b>Queue</b> builds and queues one delivery that's READY FOR OUTPUT. <b>Send All Complete to Render Queue</b> does every complete delivery at once and leaves the incomplete ones alone.</p></div>
+    </div>
+  </div>
+  <h3 class="sub">How to use it</h3>
+  <ol class="steps">
+    <li>Export the delivery sheet as a CSV (in Google Sheets: File › Download › CSV).</li>
+    <li>In After Effects choose <b>File › Scripts › Run Script File…</b> and pick <code>Captain_Conform.jsx</code>.</li>
+    <li>Click <b>Sheet CSV…</b> and choose the export, then <b>Delivery folder…</b> and choose the folder the files arrive in.</li>
+    <li>Read the <b>Delivery status</b> list. Press <b>+</b> on any orange or red line to see which files are missing, and chase those.</li>
+    <li>When lines turn green (READY FOR OUTPUT), press <b>Queue</b> on one, or <b>Send All Complete to Render Queue</b>.</li>
+  </ol>
+
+  <h2 class="sec" id="qc"><span class="tag">3 · Review</span>QC Contact Sheets</h2>
+  <p class="lede">Reviewing 73 renders one at a time takes hours, and you can't compare them side by side. This script puts every render of one format on a single 4K page (all DOOH 16x9, all META 4x5…). Each one is labelled with its file name, and they all play at once. Anything that doesn't match the delivery sheet stands out straight away.</p>
+  <div class="facts">
+    <div><b>3840×2160</b><span>one page per format</span></div>
+    <div><b>73 files → 7 pages</b><span>from one Scan</span></div>
+    <div><b>Orange / red</b><span>wrong vs the sheet / missing</span></div>
+    <div><b>Silent</b><span>with one corner timer, so the page stays readable</span></div>
+  </div>
+
+  <h3 class="sub">What a page looks like</h3>
+  <div class="illus">Illustration of a page, no client footage</div>
+  <div class="sheet" id="sheet"><div class="ptitle">DOOH 16x9 — page 1 of 1</div><div class="tiles" id="tiles"></div><div class="timer" id="timer">00:00:00:00</div></div>
+  <p class="note">Each clip holds its last frame, plus a 1-second tail, so the end cards can be compared side by side. A tile is never scaled past 100%. The page shows the picture and the file name and nothing else. Any other detail goes in the Flag report.</p>
+
+  <h3 class="sub">The panel, and what each setting does</h3>
+  <p>The panel as it looks after a Scan, so every button is active. The list rows are examples.</p>
+  <figure><img src="img/qc-pages-settings.jpg" alt="ParkBee QC Pages settings diagram: nine numbered groups of settings with explanations"><figcaption>Click to open full size.</figcaption></figure>
+
+  <h3 class="sub">The system</h3>
+  <div class="grid2">
+    <div class="card"><h3><span class="n">1</span>Find the files</h3><p><b>Export folder</b> is the folder of rendered files (tick <b>Include subfolders</b> to include folders inside it). The <b>Delivery sheet CSV</b> is optional. When you give it, each file is checked against its sheet row, and any row with no file gets a red <b>MISSING</b> tile.</p></div>
+    <div class="card"><h3><span class="n">2</span>Choose what's included</h3><p><b>FINAL rows only</b> leaves out VIDEO and AUDIO stems. Stills are left out unless you tick <b>Include stills</b>. A file is treated as a still if its name contains <code>_STILL_</code>, its sheet row says so, or it's an image file.</p></div>
+    <div class="card"><h3><span class="n">3</span>Group into pages</h3><p><b>Group by</b> platform + ratio (one page per format), + duration (6s, 10s and 15s get their own pages, so the tiles are bigger), or concept + ratio. A group bigger than <b>Max tiles / page</b> (12) continues on another page. The grid is chosen to make the tiles as big as possible.</p></div>
+    <div class="card"><h3><span class="n">4</span>Page extras</h3><p><b>Corner timer</b> is on. <b>Grid overlay</b> and <b>Progress bar</b> are off by default. <b>Freeze last frame</b> holds each clip on its end card. <b>Allow upscaling</b> is off, so a small file is never blown up past 100%.</p></div>
+    <div class="card"><h3><span class="n">5</span>Scan, then build</h3><p><b>Scan</b> imports the files and fills the list with one row per page, showing how many assets it has, how many have audio, and what's flagged or missing. <b>Build selected pages</b> creates the 4K comps in <code>PARKBEE QC / Pages</code>.</p></div>
+    <div class="card"><h3><span class="n">6</span>Flag report</h3><p>Lists every flagged or missing asset and why: wrong duration, wrong resolution, or not on the sheet. The page shows only the flag colour, and the reasons are in this report.</p></div>
+  </div>
+
+  <h3 class="sub">How to use it</h3>
+  <ol class="steps">
+    <li>In After Effects choose <b>File › Scripts › Run Script File…</b> and pick <code>PARKBEE_QC_PAGES.jsx</code>.</li>
+    <li><b>Browse…</b> to the export folder, for example <code>PARKBEE/EXPORTS/261015</code>.</li>
+    <li>Optional: <b>Browse…</b> to the delivery sheet CSV so files are checked against it.</li>
+    <li>Pick <b>Group by</b> and press <b>Scan</b>. Read the list: <code>[1 flagged]</code> and <code>[1 missing]</code> tell you where to look.</li>
+    <li><b>Select all</b> (or pick a few rows) and press <b>Build selected pages</b>.</li>
+    <li>Open a page from <code>PARKBEE QC / Pages</code>, press play and review the whole format in one go. Press <b>Flag report</b> for the details.</li>
+    <li><b>Close</b> saves your settings for next time.</li>
+  </ol>
+  <p class="note">QC Contact Sheets puts the files on screen so you can watch them. <a href="#captain-conform">Captain Conform</a> is the half that checks them.</p>
+
 </div>
+<script>(function(){
+var SPEC={"size":90.1,"colour":"#EAEAEA","slideX":64,"rotation":12,"travel":5,"fps":25,"total":60,"words":[{"t0":1,"chars":[["A",59.54,0,86.57],["R",113.6,0,140.63],["K",167.66,0,194.69],["E",221.72,0,248.75],["E",275.78,0,302.81],["R",329.84,0,356.87]]},{"t0":7,"chars":[["O",410.93,0,437.96],["P",464.99,0,492.02]]},{"t0":19,"chars":[["S",0,77.1,27.03],["T",54.06,77.1,81.09],["R",108.12,77.1,135.15],["A",162.18,77.1,189.21],["A",216.24,77.1,243.27],["T",270.3,77.1,297.33]]},{"t0":25,"chars":[["Z",351.39,77.1,378.42],["O",405.45,77.1,432.48],["N",459.51,77.1,486.54],["D",513.57,77.1,540.6],["E",567.63,77.1,594.66],["R",621.69,77.1,648.72]]},{"t0":37,"chars":[["S",0,154.2,27.03],["E",54.06,154.2,81.09],["R",108.12,154.2,135.15],["V",162.18,154.2,189.21],["I",216.24,154.2,229.75],["C",243.27,154.2,270.3],["E",297.33,154.2,324.36]]},{"t0":43,"chars":[["K",378.42,154.2,405.45],["O",432.48,154.2,459.51],["S",486.54,154.2,513.57],["T",540.6,154.2,567.63],["E",594.66,154.2,621.69],["N",648.72,154.2,675.75]]}],"badge":{"x":-12.46,"y":-222.81,"w":72,"h":229}};
+function bez(x1,y1,x2,y2){function A(a,b){return 1-3*b+3*a}function B(a,b){return 3*b-6*a}function C(a){return 3*a}function f(t,a,b){return((A(a,b)*t+B(a,b))*t+C(a))*t}function s(t,a,b){return 3*A(a,b)*t*t+2*B(a,b)*t+C(a)}return function(x){if(x<=0)return 0;if(x>=1)return 1;var t=x;for(var i=0;i<8;i++){var d=s(t,x1,x2);if(!d)break;t-=(f(t,x1,x2)-x)/d}return f(t,y1,y2)}}
+var EASE=bez(.2,0,.18,1),NS="http://www.w3.org/2000/svg",svg=document.getElementById("type");
+var groups=SPEC.words.map(function(w){var g=document.createElementNS(NS,"g");w.nodes=w.chars.map(function(c){var t=document.createElementNS(NS,"text");t.setAttribute("x",c[1]);t.setAttribute("y",c[2]);t.setAttribute("font-size",SPEC.size);t.setAttribute("font-weight",900);t.setAttribute("font-family",'"Covik Sans Mono",ui-monospace,Menlo,monospace');t.setAttribute("fill",SPEC.colour);t.textContent=c[0];g.appendChild(t);return t});svg.appendChild(g);return g});
+// P badge: blue rounded tile with a white P, sits on the first line's baseline
+var b=SPEC.badge,bg=document.createElementNS(NS,"g");
+bg.innerHTML='<rect x="0" y="0" width="65" height="65" rx="10" fill="#008CFF"/><path fill="#fff" d="M13.7 61l11.6-16.3h9.3c12 0 19.9-8 19.9-20S46.6 4.6 34.6 4.6H13.7zm11.6-25.6V15.4h7.6c5.2 0 8.8 4 8.8 9.6s-3.6 9.6-8.8 9.6z" transform="translate(0 -1)"/>';
+svg.appendChild(bg);
+function paintBadge(f){var sec=Math.max(0,(f-1)/SPEC.fps),fr=sec*30;if(f<1){bg.setAttribute("opacity",0);return}bg.setAttribute("opacity",1);
+  var drop=fr<5?(1-EASE(fr/5)):0,y=b.y+b.h-65-drop*40;
+  var sq=fr<5?1+.49*(1-fr/5):1+.12*Math.sin((fr-5)/30*2*Math.PI*2)*Math.exp(-2*(fr-5)/30);
+  var cx=b.x+3.5+32.5,by=b.y+b.h;
+  bg.setAttribute("transform","translate("+cx+","+by+") scale(1,"+sq.toFixed(3)+") translate("+(-32.5)+","+(y-by)+")");}
+function paint(f){for(var i=0;i<SPEC.words.length;i++){var w=SPEC.words[i],a;if(f<w.t0){a=100;groups[i].setAttribute("opacity",0)}else{groups[i].setAttribute("opacity",1);a=100*(1-EASE(Math.min(1,(f-w.t0)/SPEC.travel)))}
+  groups[i].setAttribute("transform","translate("+(SPEC.slideX*a/100).toFixed(2)+",0)");var r=SPEC.rotation*a/100;
+  for(var n=0;n<w.nodes.length;n++)w.nodes[n].setAttribute("transform",r<.001?"":"rotate("+r.toFixed(2)+","+w.chars[n][3]+","+w.chars[n][2]+")")}paintBadge(f)}
+var frame=0,last=0,on=false;
+function tick(now){if(!on)return;if(now-last>=40){last=now;frame++;if(frame>SPEC.total+20){on=false}paint(Math.min(frame,SPEC.total+20))}requestAnimationFrame(tick)}
+function play(){frame=0;on=true;last=performance.now();paint(0);requestAnimationFrame(tick)}
+document.getElementById("replay").onclick=play;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)paint(SPEC.total+20);else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}});io.observe(svg)}
+})();</script>
+<script>(function(){
+var assets=[
+ ["001_PB_HEAD_DOOH_FR_10S_16x9","#5a3b2a","PARKEER OP","ok"],
+ ["004_PB_HEAD_DOOH_FR_6S_16x9","#2c4a3a","TROP CHER ?","ok"],
+ ["007_PB_HOT_DOOH_FR_10S_16x9","#6a2e22","UN COUP\nDE CHAUD","ok"],
+ ["010_PB_HOT_DOOH_FR_6S_16x9","#3c3550","STRAAT","flag"],
+ ["013_PB_AIRPORT_DOOH_FR_10S_16x9","#24435a","ZONDER","ok"],
+ ["016_PB_AIRPORT_DOOH_FR_6S_16x9","#4a4a2a","SERVICE","ok"],
+ ["019_PB_YOGA_DOOH_FR_10S_16x9","#2a3a5a","KOSTEN","ok"],
+ ["022_PB_YOGA_DOOH_FR_6S_16x9","","","miss"]];
+var host=document.getElementById("tiles"),tiles=[];
+assets.forEach(function(a,i){var d=document.createElement("div");d.className="t"+(a[3]=="miss"?" miss":"");
+ if(a[3]=="miss"){d.innerHTML='<div class="fr">MISSING</div><div class="lbl">'+a[0]+'</div>'}
+ else{d.innerHTML='<div class="fr"><div class="scene" style="background:linear-gradient(135deg,'+a[1]+',#111)"></div><div class="tile">P</div><div class="word">'+a[2]+'</div><div class="ec">ParkBee</div></div><div class="lbl'+(a[3]=="flag"?" flag":"")+'">'+a[0]+'</div>';
+  tiles.push({el:d,len:a[0].indexOf("_6S_")>0?6:10,i:i})}
+ host.appendChild(d)});
+var t0=performance.now(),timer=document.getElementById("timer"),LOOP=12;
+function pad(n){return(n<10?"0":"")+n}
+function frame(now){var s=((now-t0)/1000)%LOOP,f=Math.floor(s*25);
+ timer.textContent="00:00:"+pad(Math.floor(s))+":"+pad(f%25);
+ tiles.forEach(function(t){var w=t.el.querySelector(".word"),ec=t.el.querySelector(".ec"),sc=t.el.querySelector(".scene");
+  var p=Math.min(s,t.len),slide=Math.max(0,1-p/0.4);w.style.transform="translateX("+(slide*40)+"%)";w.style.opacity=p<0.05?0:1;
+  sc.style.transform="scale("+(1.08-0.08*p/t.len)+")";ec.style.opacity=p>t.len-1.6?1:0});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();</script>
+<script src="lightbox.js"></script>
 </body>
 </html>
