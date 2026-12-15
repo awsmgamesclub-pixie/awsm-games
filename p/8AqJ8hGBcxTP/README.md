@@ -90,3 +90,11 @@ Pixel Rob is also the favicon (`img/favicon-32.png`, `img/favicon-64.png`), the 
 - **Places are approximate:** the photos carry no GPS, so `STOPS` at the top of `map.js` maps each day `key` to `[lat, lon, label]` stops (oldest first), guessed from captions and the photos. Edit them there. A new day with no entry stays at the last known place.
 - Land outlines are baked into `map.js` from Natural Earth (public domain; 10m detail around Thailand/Vietnam/Cambodia, 110m elsewhere), so nothing is fetched from other sites.
 - The small "🗺️ WIP" pill bottom left switches the map off or on for that browser (`localStorage` `rr-map`). It's hidden on the edit link.
+
+## Draft page: `draft.html` (oldest first)
+A separate copy of the page for the next big update; the live `index.html` is untouched until Rob says go live.
+- Open it at `.../p/8AqJ8hGBcxTP/draft.html` (edit link: `draft.html?edit`). Its Publish/autosave write to `draft.html` (GH_FILE follows the page's file name), and its phone-side edits are kept separately from the live page's.
+- Days run oldest first (`"order": "oldest"` in the data), starting from Amsterdam, and it has a red DRAFT badge.
+- New: 278 picks from 28 Nov to 14 Dec (camera set 5 as `d5-*`, phone as `q-*`, friend shots and tiny planets as `f-*`), one day each, in time order. Categories were guessed from the shortlist descriptions; captions are empty for Rob to write.
+- Items can carry `"ll": [lat, lon]` (from the phones' GPS; camera and friend shots take the nearest phone shot in time). The draft's map (`map-draft.js`) follows those photo by photo, zooming in around Angkor; older days still use `STOPS`.
+- Going live: copy `draft.html` to `index.html` and `map-draft.js` to `map.js` (fix the script tag), take out the DRAFT badge and the `<title>` prefix.
