@@ -542,6 +542,7 @@ function reflow() {
     const ng = makeGrid(); cards.forEach(a => place(ng, a, a._item)); g.replaceWith(ng);
     if (grid === g) grid = ng;
   });
+  fillMore();
 }
 addEventListener('resize', reflow);
 // phone: button that switches the photos to a compact 4-across grid and back
@@ -556,7 +557,10 @@ gridw.onclick = () => {
   compact = !compact;
   paintGridw(); reflow(); if (anchor) anchor.scrollIntoView({block: 'start'}); scrollBy(0, -70);
 };
-const more = new IntersectionObserver(es => { if (es[0].isIntersecting && rendered < all.length) addBatch(); }, {rootMargin: '3500px 0px'});
+const sentinel = document.getElementById('sentinel');
+function fillMore() {   // keep adding until the end marker is well below the screen (the small grid needs many batches)
+  while (rendered < all.length && sentinel.getBoundingClientRect().top < innerHeight + 3500) addBatch(); }
+const more = new IntersectionObserver(es => { if (es[0].isIntersecting) fillMore(); }, {rootMargin: '3500px 0px'});
 addBatch(); more.observe(document.getElementById('sentinel'));
 // country dropdown: pick one to jump there (renders up to it first); it follows along as you scroll
 let jumping = 0;
