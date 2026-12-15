@@ -63,7 +63,7 @@
   <h3 class="sub">What it makes</h3>
   <p>This is the animation the tool builds, replayed in the browser from the same numbers: 25 fps, each word slides 64 px and its letters turn from 12°, 6-frame stagger, and the P badge drops with its word.</p>
   <div class="demo">
-    <svg id="type" viewBox="-92.46 -302.81 870 538" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="type" viewBox="-50 -112 860 318" xmlns="http://www.w3.org/2000/svg"></svg>
     <span class="cap">Browser replay. The real comp uses Covik Sans Mono Black.</span>
     <button id="replay">Replay</button>
   </div>
@@ -174,8 +174,8 @@ var b=SPEC.badge,bg=document.createElementNS(NS,"g");
 bg.innerHTML='<rect x="0" y="0" width="65" height="65" rx="10" fill="#008CFF"/><path fill="#fff" d="M13.7 61l11.6-16.3h9.3c12 0 19.9-8 19.9-20S46.6 4.6 34.6 4.6H13.7zm11.6-25.6V15.4h7.6c5.2 0 8.8 4 8.8 9.6s-3.6 9.6-8.8 9.6z" transform="translate(0 -1)"/>';
 svg.appendChild(bg);
 function paintBadge(f){var sec=Math.max(0,(f-1)/SPEC.fps),fr=sec*30;if(f<1){bg.setAttribute("opacity",0);return}bg.setAttribute("opacity",1);
-  var drop=fr<5?(1-EASE(fr/5)):0,y=b.y+b.h-65-drop*40;
-  var sq=fr<5?1+.49*(1-fr/5):1+.12*Math.sin((fr-5)/30*2*Math.PI*2)*Math.exp(-2*(fr-5)/30);
+  var drop=fr<5?(1-EASE(fr/5)):0,y=b.y+b.h-65-drop*20;
+  var sq=fr<5?1+.3*(1-fr/5):1+.12*Math.sin((fr-5)/30*2*Math.PI*2)*Math.exp(-2*(fr-5)/30);
   var cx=b.x+3.5+32.5,by=b.y+b.h;
   bg.setAttribute("transform","translate("+cx+","+by+") scale(1,"+sq.toFixed(3)+") translate("+(-32.5)+","+(y-by)+")");}
 function paint(f){for(var i=0;i<SPEC.words.length;i++){var w=SPEC.words[i],a;if(f<w.t0){a=100;groups[i].setAttribute("opacity",0)}else{groups[i].setAttribute("opacity",1);a=100*(1-EASE(Math.min(1,(f-w.t0)/SPEC.travel)))}
