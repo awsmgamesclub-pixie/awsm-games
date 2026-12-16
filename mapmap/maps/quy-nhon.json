@@ -6,6 +6,10 @@
   "noteLabel": "Why go",
   "layers": [
     {
+      "slug": "quy-nhon-vuc-ong",
+      "name": "🌿 Vực Ông day"
+    },
+    {
       "slug": "quy-nhon-beaches",
       "name": "🏖️ Beaches & views"
     },

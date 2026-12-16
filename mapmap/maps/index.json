@@ -247,5 +247,12 @@
     "sub": "Where to rent a scooter, Dec 2026",
     "group": "quy-nhon",
     "tab": "🛵 Scooters"
+  },
+  {
+    "slug": "quy-nhon-vuc-ong",
+    "title": "Vực Ông scooter day",
+    "sub": "Forest stream, seafood lunch, sunset, Dec 2026",
+    "group": "quy-nhon",
+    "tab": "🌿 Vực Ông day"
   }
 ]
