@@ -32,7 +32,7 @@ Chat attachments come at most 20 per message, named after the phone file number 
    | (Pixel PXL_ files) | 29 Nov–14 Dec | one section per date, keys `m2026MMDD` |
    Anything newer goes in the newest (last) section if it's the same country. Phone photos with GPS can carry `"ll": [lat, lon]` so the background map follows them (see the page README). If the country changed, make a new section with `new:PLACE[:DATE]`. The route is Thailand > Vietnam > Cambodia > Vietnam. If the photos themselves don't show where they were taken, ask Rob for the country rather than guessing.
 3. **Categories (`cats`):** each photo has one or more of these:
-   - `nature`: beaches, sea, birds, monkeys, crabs, flowers, jungle, sunsets, hikes.
+   - `nature`: animals, birds, insects, plants, flowers, trees, jungle, and natural scenery (sea, sunsets, lakes). Not selfies, people, drinks, food, temples or statues, crafts, signs, boats full of people. Rob checks the 🌿-only view (Dec 2026 audit).
    - `disco`: bars, cocktails, beer, parties, DJs, live music, fire shows, nights out, most selfies with drinks or friends.
    - `street`: city streets, alleys, shops, markets, street food, coffee spots, traffic, skylines, signs, architecture.
 
