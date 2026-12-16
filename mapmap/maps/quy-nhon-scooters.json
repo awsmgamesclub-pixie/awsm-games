@@ -6,6 +6,24 @@
   "noteLabel": "Why go",
   "places": [
     {
+      "name": "TinMotor",
+      "area": "09 Nguyễn Thị Định",
+      "ll": [
+        13.7540468,
+        109.2121732
+      ],
+      "notes": [
+        "Closest to Luviaf, a few minutes' walk",
+        "Bike in ~5 min, free hotel delivery too",
+        "+84 933 770 790"
+      ],
+      "tags": [
+        "closest",
+        "delivery"
+      ],
+      "url": "https://www.facebook.com/thuexemayquynhontinmotor"
+    },
+    {
       "name": "Xuân Tính Motorbike Rental",
       "area": "162 Tây Sơn",
       "ll": [
@@ -89,5 +107,14 @@
       ],
       "url": "https://chothuexemaynhonlyflc.com/"
     }
-  ]
+  ],
+  "home": {
+    "name": "Luviaf Quy Nhon Hotel",
+    "short": "Luviaf",
+    "ll": [
+      13.7545568,
+      109.2165655
+    ],
+    "addr": "11 An Dương Vương"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "title": "Quy Nhon: what to do",
-  "sub": "Beaches, sights and seafood on one map. Tap the labels to switch them on and off.",
+  "sub": "Beaches, sights, seafood and scooters from Luviaf. Tap the labels to switch them on and off.",
   "tip": "Ky Co + the dunes + Ngoc Hoa make one scooter day up the peninsula (Ky Co shuts 5pm). Vung Chua is best at sunrise. Cham sites close at lunch. Tap a pin with ⏱ on for walk and tuk-tuk times.",
   "area": "Quy Nhon, Gia Lai, Vietnam",
   "noteLabel": "Why go",
@@ -21,5 +21,14 @@
       "slug": "quy-nhon-scooters",
       "name": "🛵 Scooters"
     }
-  ]
+  ],
+  "home": {
+    "name": "Luviaf Quy Nhon Hotel",
+    "short": "Luviaf",
+    "ll": [
+      13.7545568,
+      109.2165655
+    ],
+    "addr": "11 An Dương Vương"
+  }
 }

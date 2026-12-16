@@ -84,5 +84,14 @@
         "quick"
       ]
     }
-  ]
+  ],
+  "home": {
+    "name": "Luviaf Quy Nhon Hotel",
+    "short": "Luviaf",
+    "ll": [
+      13.7545568,
+      109.2165655
+    ],
+    "addr": "11 An Dương Vương"
+  }
 }
