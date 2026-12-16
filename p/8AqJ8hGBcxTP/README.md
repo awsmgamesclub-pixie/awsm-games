@@ -31,6 +31,7 @@ Each item has:
 |---|---|
 | `id` | file name stem, e.g. `p-1346` (`p-` = phone, `dN-` = camera) |
 | `thumb` / `full` | `img/<id>.jpg` / `img/full/<id>.jpg` |
+| `fp` | optional crop point for the phone grid squares (CSS object-position, e.g. `"30% 50%"`); `robrob.py` sets it on save from faces or a saliency map (needs `pip install opencv-contrib-python-headless`). Edit by hand to fix a bad crop. |
 | `video` | `img/<id>.mp4` (only on videos) |
 | `w`, `h`, `tw`, `fw` | original size, thumb width, full width |
 | `phone` | `true` for phone shots (lighter card style) |
