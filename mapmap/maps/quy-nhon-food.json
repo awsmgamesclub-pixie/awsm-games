@@ -1,0 +1,88 @@
+{
+  "title": "Quy Nhon food & drinks",
+  "sub": "Seafood spots and a sunset bar",
+  "area": "Quy Nhon, Gia Lai, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Ca Go - Bai Xep fishing village",
+      "area": "Bai Xep",
+      "ll": [
+        13.6860058,
+        109.2309515
+      ],
+      "notes": [
+        "Seafood 50 m from the sea in a rustic village",
+        "Grilled pomfret, oysters, house rice wine"
+      ],
+      "tags": [
+        "seafood",
+        "village"
+      ]
+    },
+    {
+      "name": "Nha Hang Ca Khoi",
+      "area": "in town",
+      "ll": [
+        13.7554896,
+        109.2145532
+      ],
+      "notes": [
+        "Multi-level seafood place with rooftop",
+        "Grilled oysters with fried onions, tiger prawns"
+      ],
+      "tags": [
+        "seafood",
+        "rooftop"
+      ]
+    },
+    {
+      "name": "Bon Mua",
+      "area": "Xuan Dieu seafront",
+      "ll": [
+        13.7611707,
+        109.22261
+      ],
+      "notes": [
+        "Cafe and bar out over the water",
+        "Sunset drink; acoustic nights"
+      ],
+      "tags": [
+        "drinks",
+        "sunset"
+      ]
+    },
+    {
+      "name": "Hai San Mr Moc",
+      "area": "in town",
+      "ll": [
+        13.7613441,
+        109.2159943
+      ],
+      "notes": [
+        "Live seafood from the tanks, good value",
+        "Salt and chilli prawns, steamed crab"
+      ],
+      "tags": [
+        "seafood",
+        "value"
+      ]
+    },
+    {
+      "name": "Coco Jambo",
+      "area": "Nhon Ly",
+      "ll": [
+        13.8860971,
+        109.2855088
+      ],
+      "notes": [
+        "Seafood with a balcony, near Ky Co",
+        "Also runs Ky Co and coral trips"
+      ],
+      "tags": [
+        "seafood",
+        "lunch"
+      ]
+    }
+  ]
+}

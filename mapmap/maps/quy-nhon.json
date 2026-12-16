@@ -1,0 +1,21 @@
+{
+  "title": "Quy Nhon: what to do",
+  "sub": "Beaches, sights and seafood on one map. Tap the labels to switch them on and off.",
+  "tip": "Ky Co + the dunes + Ngoc Hoa make one scooter day up the peninsula (Ky Co shuts 5pm). Vung Chua is best at sunrise. Cham sites close at lunch. Tap a pin with ⏱ on for walk and tuk-tuk times.",
+  "area": "Quy Nhon, Gia Lai, Vietnam",
+  "noteLabel": "Why go",
+  "layers": [
+    {
+      "slug": "quy-nhon-beaches",
+      "name": "🏖️ Beaches & views"
+    },
+    {
+      "slug": "quy-nhon-sights",
+      "name": "🏛️ Sights"
+    },
+    {
+      "slug": "quy-nhon-food",
+      "name": "🦐 Food"
+    }
+  ]
+}

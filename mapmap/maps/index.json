@@ -1,5 +1,10 @@
 [
   {
+    "slug": "quy-nhon",
+    "title": "Quy Nhon: what to do",
+    "sub": "Beaches, sights and seafood, Dec 2026"
+  },
+  {
     "slug": "can-tho-day-1",
     "title": "Can Tho in 2 days (day 1)",
     "sub": "Sunrise floating market, old town riverside, night market",
@@ -214,5 +219,26 @@
     "sub": "7 markets: electronics, fabric, tailors, clothes",
     "group": "saigon",
     "tab": "🛍️ Markets"
+  },
+  {
+    "slug": "quy-nhon-beaches",
+    "title": "Quy Nhon beaches & views",
+    "sub": "Coves, dunes, islands and viewpoints, Dec 2026",
+    "group": "quy-nhon",
+    "tab": "🏖️ Beaches & views"
+  },
+  {
+    "slug": "quy-nhon-sights",
+    "title": "Quy Nhon sights",
+    "sub": "Cham towers, temples and history, Dec 2026",
+    "group": "quy-nhon",
+    "tab": "🏛️ Sights"
+  },
+  {
+    "slug": "quy-nhon-food",
+    "title": "Quy Nhon food & drinks",
+    "sub": "Seafood spots and a sunset bar, Dec 2026",
+    "group": "quy-nhon",
+    "tab": "🦐 Food"
   }
 ]
