@@ -238,6 +238,8 @@
     .compact article{grid-column:span 3}
     .compact article.big,.compact article.phone.big{grid-column:1/-1;padding:8px 8px 0;border-radius:14px;margin:6px 0}
     .compact article.big .ph{aspect-ratio:auto;border-radius:8px;overflow:hidden}
+    .compact article.big .ph{background:none;display:flex;justify-content:center}
+    .compact article.big img{width:auto;max-width:100%;height:min(calc(100svh - 150px),calc((100vw - 40px) * var(--r,.66)));border-radius:8px}   /* whole photo on screen: full width, or full height for tall ones */
     .compact article,.compact article.phone{padding:0;border-radius:3px}
     .compact article .ph{aspect-ratio:1;border-radius:0}
     .compact article:not(.big) img{aspect-ratio:auto!important;height:100%;object-fit:cover}
@@ -474,7 +476,7 @@ function addBatch() {
     a.classList.add('phone'); if (i.video || ((i.note || '').trim() && !AI_CAP.has(i.id))) a.classList.add('big');   /* videos always full width too */   // photos with Rob's own comment show big in the phone grid (not Claude's bird/plant captions)   // every card gets the same snapshot frame, so phone vs camera isn't shown
     a.innerHTML = `<div class="ph"><img alt=""></div><div class="meta"><p></p><div class="det"></div></div>`;
     const im = a.querySelector('img'); im.dataset.src = i.thumb; im.onload = () => im.classList.add('ld'); io.observe(im);
-    if (i.w && i.h) im.style.aspectRatio = i.w + '/' + i.h; if (i.fp) im.style.objectPosition = i.fp;   /* grid squares crop around the subject */   // reserve space so the page doesn't jump while loading
+    if (i.w && i.h) { im.style.aspectRatio = i.w + '/' + i.h; im.style.setProperty('--r', i.h / i.w); } if (i.fp) im.style.objectPosition = i.fp;   /* grid squares crop around the subject */   // reserve space so the page doesn't jump while loading
     if (i.video) autoVid(a.querySelector('.ph'), i);
     a.querySelector('p').textContent = i.note; a.querySelector('.det').textContent = i.details || '';
     a.onclick = e => tapOrHeart(a, e, i.id, () => compact && isPhone() && !a.classList.contains('big') ? expand(a) : show(k)); a._k = k;   /* grid tap: the square grows to full width in place; tap again for full screen */ a.id = 'c' + i.id;
@@ -576,7 +578,7 @@ function fitRuns() {   // in the phone grid, a short last row of small photos st
       if (!document.body.classList.contains('compact')) { run = []; return; }
       last.forEach(a => { a.style.gridColumn = 'span ' + 12 / r; a.querySelector('.ph').style.aspectRatio = (4 / r) + ''; });
       run = []; };
-    [...col.children].forEach(a => { if (a.classList.contains('big')) fit(); else run.push(a); }); fit(); }); }
+    [...col.children].forEach(a => { if (a.classList.contains('big')) { fit(); a.style.gridColumn = ''; a.querySelector('.ph').style.aspectRatio = ''; } else run.push(a); }); fit(); }); }
 function fillMore() {   // keep adding until the end marker is well below the screen (the small grid needs many batches)
   while (rendered < all.length && (document.body.classList.contains('compact') || sentinel.getBoundingClientRect().top < innerHeight + 3500)) addBatch(); fitRuns(); }   // the small grid lays out the whole trip at once (pictures still load as you reach them)
 const more = new IntersectionObserver(es => { if (es[0].isIntersecting) fillMore(); }, {rootMargin: '3500px 0px'});
