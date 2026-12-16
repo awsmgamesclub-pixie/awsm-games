@@ -5,7 +5,9 @@ These published files are the only source of truth (there is no laptop rebuild a
 ## Files
 - `index.html`: the whole page (CSS, the data and the script).
 - `img/<id>.jpg`: thumbnail (~1000px) shown in the feed.
-- `img/full/<id>.jpg`: full-size image for the lightbox.
+- `img/full/<id>.jpg`: large image, loaded only when a photo is opened full screen (never preloaded).
+- `img/<id>.jpg`: medium (1000px wide) for the list view and big grid cards.
+- `img/s/<id>.jpg`: small (short side 300px) for the phone grid squares; `robrob.py` makes any missing ones on every save.
 - `img/<id>.mp4`: the video, for items that are videos (the `.jpg` is its poster).
 
 ## The data: one line in index.html

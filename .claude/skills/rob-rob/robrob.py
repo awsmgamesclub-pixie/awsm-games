@@ -24,7 +24,19 @@ def save(s, i, e, D, semi):
         v = sum(1 for x in d['items'] if x.get('video')); ph = len(d['items']) - v
         d['sub'] = ' · '.join(t for t in [f"{ph} photo{'s' * (ph != 1)}" if ph else '', f"{v} video{'s' * (v != 1)}" if v else ''] if t)
     D['days'] = [d for d in D['days'] if d['items']]
+    make_smalls(D)
     open(HTML, 'w', encoding='utf-8').write(s[:i] + json.dumps(D) + (';' if semi else '') + s[e:])
+
+def make_smalls(D):
+    """grid squares use img/s/<same name>: short side 300px, q70 (the page swaps img/ -> img/s/ in the phone grid)"""
+    from PIL import Image, ImageOps
+    os.makedirs(f'{PAGE}/img/s', exist_ok=True)
+    for d in D['days']:
+        for it in d['items']:
+            out = f"{PAGE}/img/s/{os.path.basename(it['thumb'])}"
+            if os.path.exists(out): continue
+            im = ImageOps.exif_transpose(Image.open(f"{PAGE}/{it['thumb']}")).convert('RGB'); w, h = im.size; k = 300 / min(w, h)
+            im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS).save(out, quality=70, optimize=True, progressive=True)
 
 def sig(path):
     from PIL import Image, ImageOps

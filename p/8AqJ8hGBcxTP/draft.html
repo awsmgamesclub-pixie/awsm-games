@@ -448,10 +448,10 @@ const withFlags = t => t.split(/(\s*\u2192\s*)/).map(p => FLAGS[p.trim()] ? FLAG
 const BATCH = 12; let rendered = 0, curDay = -1, curGroup = null, grid = null;
 const m = document.getElementById('m');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const im = e.target;
-  if (im.dataset.srcset) { im.sizes = imgSizes(im); im.srcset = im.dataset.srcset; }
-  im.src = im.dataset.src; io.unobserve(im); } }), {rootMargin: '2500px 0px'});   // load photos well before they scroll into view
+  im.src = imgSrc(im); io.unobserve(im); } }), {rootMargin: '2500px 0px'});   // load photos well before they scroll into view
 // small grid squares only need the small file; the stream gets the sharp one
-const imgSizes = im => document.body.classList.contains('compact') && !im.closest('article.big') ? '25vw' : '(max-width: 600px) 100vw, 500px';
+// three sizes: small (img/s/) for grid squares, medium (img/) in the list, large (img/full/) only when a photo is opened full screen
+const imgSrc = im => document.body.classList.contains('compact') && !im.closest('article.big') ? im.dataset.src.replace(/^img\//, 'img/s/') : im.dataset.src;
 function addBatch() {
   const stop = Math.min(all.length, rendered + BATCH);
   for (; rendered < stop; rendered++) {
@@ -474,7 +474,6 @@ function addBatch() {
     a.classList.add('phone'); if (i.video || ((i.note || '').trim() && !AI_CAP.has(i.id))) a.classList.add('big');   /* videos always full width too */   // photos with Rob's own comment show big in the phone grid (not Claude's bird/plant captions)   // every card gets the same snapshot frame, so phone vs camera isn't shown
     a.innerHTML = `<div class="ph"><img alt=""></div><div class="meta"><p></p><div class="det"></div></div>`;
     const im = a.querySelector('img'); im.dataset.src = i.thumb; im.onload = () => im.classList.add('ld'); io.observe(im);
-    if (!i.video && i.fw) im.dataset.srcset = `${i.thumb} ${i.tw}w, ${i.full} ${i.fw}w`;
     if (i.w && i.h) im.style.aspectRatio = i.w + '/' + i.h;   // reserve space so the page doesn't jump while loading
     if (i.video) autoVid(a.querySelector('.ph'), i);
     a.querySelector('p').textContent = i.note; a.querySelector('.det').textContent = i.details || '';
@@ -550,7 +549,7 @@ function reflow() {
     const ng = makeGrid(); cards.forEach(a => place(ng, a, a._item)); g.replaceWith(ng);
     if (grid === g) grid = ng;
   });
-  document.querySelectorAll('article img[srcset]').forEach(im => im.sizes = imgSizes(im));
+  document.querySelectorAll('article img[src]').forEach(im => { const u = imgSrc(im); if (im.getAttribute('src') !== u) im.src = u; });
   fillMore(); fitRuns();
 }
 addEventListener('resize', reflow);
@@ -900,13 +899,13 @@ function show(k, fromHistory) {
   if (!fromHistory) { const st = {rr: 'photo', k: cur}; opening ? history.pushState(st, '') : history.replaceState(st, ''); }
   lbvid.pause();
   if (i.video) { lb.classList.add('vid'); lbvid.poster = i.full; if (lbvid.getAttribute('src') !== i.video) lbvid.src = i.video; setSound(null); lbvid.muted = false; lbvid.play().catch(() => { lbvid.muted = true; lbvid.play().catch(() => {}); }); }
-  else { lb.classList.remove('vid'); lbimg.src = i.full; }
+  else { lb.classList.remove('vid'); lbimg.src = i.thumb; const big = new Image(); big.onload = () => { if (cur >= 0 && all[cur] === i) lbimg.src = i.full; }; big.src = i.full; }   // medium shows at once, the large one swaps in when it arrives
   document.getElementById('lbn').textContent = `${D.days[i.day].place || D.days[i.day].label} · ${cur + 1}/${all.length}`;
   document.getElementById('lbnote').textContent = i.note;
   document.getElementById('lbdet').textContent = (i.details || '');
   lbCount(i.id);
   lb.classList.add('on'); document.body.style.overflow = 'hidden'; if (editing) paintLb();
-  [1, 2, -1].forEach(o => { const nx = all[(cur + o + all.length) % all.length]; if (!nx.video) { const p = new Image(); p.src = nx.full; } });   // full-size photos either side are ready before you swipe
+  [1, 2, -1].forEach(o => { const nx = all[(cur + o + all.length) % all.length]; if (!nx.video) { const p = new Image(); p.src = nx.thumb; } });   // medium photos either side are ready before you swipe (large ones load only when shown)
 }
 function hideLb() { lb.classList.remove('on', 'vid'); lbimg.style.transform = ''; lbvid.pause(); document.body.style.overflow = ''; cur = -1; }
 function closeLb() { if (!lb.classList.contains('on')) return; (history.state && history.state.rr === 'photo') ? history.back() : hideLb(); }
