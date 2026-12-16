@@ -240,5 +240,12 @@
     "sub": "Seafood spots and a sunset bar, Dec 2026",
     "group": "quy-nhon",
     "tab": "🦐 Food"
+  },
+  {
+    "slug": "quy-nhon-scooters",
+    "title": "Quy Nhon scooter rental",
+    "sub": "Where to rent a scooter, Dec 2026",
+    "group": "quy-nhon",
+    "tab": "🛵 Scooters"
   }
 ]
