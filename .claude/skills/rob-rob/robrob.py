@@ -25,7 +25,43 @@ def save(s, i, e, D, semi):
         d['sub'] = ' · '.join(t for t in [f"{ph} photo{'s' * (ph != 1)}" if ph else '', f"{v} video{'s' * (v != 1)}" if v else ''] if t)
     D['days'] = [d for d in D['days'] if d['items']]
     make_smalls(D)
+    add_focus(D)
     open(HTML, 'w', encoding='utf-8').write(s[:i] + json.dumps(D) + (';' if semi else '') + s[e:])
+
+def add_focus(D):
+    """grid squares are cropped from the middle unless the item has "fp" (CSS object-position, e.g. "30% 50%").
+    Pick it from faces (OpenCV Haar), else from a saliency map. Needs opencv-contrib-python-headless; skipped if missing."""
+    try:
+        import cv2, numpy as np
+    except ImportError:
+        print('(no OpenCV: grid crops stay centred; pip install opencv-contrib-python-headless)'); return
+    fc = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+    sal = cv2.saliency.StaticSaliencySpectralResidual_create()
+    for d in D['days']:
+        for it in d['items']:
+            if 'fp' in it: continue
+            im = cv2.imread(f"{PAGE}/{it['thumb']}")
+            if im is None: continue
+            H, W = im.shape[:2]; side = min(W, H)
+            if W == H: it['fp'] = '50% 50%'; continue
+            g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+            faces = fc.detectMultiScale(g, 1.1, 6, minSize=(max(24, side // 14),) * 2)
+            if len(faces):
+                a = sum(w * h for x, y, w, h in faces)
+                cx = sum((x + w / 2) * w * h for x, y, w, h in faces) / a; cy = sum((y + h / 2) * w * h for x, y, w, h in faces) / a
+                prof = None
+            else:
+                ok, m = sal.computeSaliency(im); m = cv2.GaussianBlur((m * 255).astype('float32'), (0, 0), side / 20)
+                prof = m.sum(axis=0) if W > H else m.sum(axis=1)
+            L = max(W, H); span = L - side
+            if prof is None:
+                c = cx if W > H else cy; off = min(max(c - side / 2, 0), span)
+            else:
+                cs = np.concatenate([[0], np.cumsum(prof)]); win = cs[side:] - cs[:-side]
+                bias = 1 - 0.4 * np.abs(np.arange(len(win)) - span / 2) / max(span / 2, 1)   # mild pull to the middle
+                off = int(np.argmax(win * bias))
+            p = round(100 * off / span) if span else 50
+            it['fp'] = f'{p}% 50%' if W > H else f'50% {p}%'
 
 def make_smalls(D):
     """grid squares use img/s/<same name>: short side 300px, q70 (the page swaps img/ -> img/s/ in the phone grid)"""
