@@ -1,0 +1,131 @@
+{
+  "title": "Quy Nhon beaches & views",
+  "sub": "Coves, dunes, islands and viewpoints",
+  "area": "Quy Nhon, Gia Lai, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Ky Co Beach",
+      "area": "Phuong Mai peninsula",
+      "ll": [
+        13.8499207,
+        109.291844
+      ],
+      "notes": [
+        "Turquoise cove under cliffs, the big one",
+        "Open 7:30am-5pm, entry includes shuttle; quietest weekday afternoons"
+      ],
+      "tags": [
+        "must-see",
+        "swim",
+        "fee"
+      ]
+    },
+    {
+      "name": "Hon Kho island",
+      "area": "off Nhon Hai village",
+      "ll": [
+        13.7692033,
+        109.2909364
+      ],
+      "notes": [
+        "5-10 min boat from Nhon Hai fishing village",
+        "Snorkel boat ~170k (€5.67), SUP ~200k (€6.67); swim round the sides for coral"
+      ],
+      "tags": [
+        "snorkel",
+        "boat"
+      ]
+    },
+    {
+      "name": "Vung Chua Mountain",
+      "area": "above the city",
+      "ll": [
+        13.7829673,
+        109.2196634
+      ],
+      "notes": [
+        "~20 min climb, go for sunrise",
+        "Walk past the broadcast station to the boulders between the radar domes; bring water"
+      ],
+      "tags": [
+        "sunrise",
+        "hike",
+        "views"
+      ]
+    },
+    {
+      "name": "Phuong Mai sand dunes",
+      "area": "Phuong Mai peninsula",
+      "ll": [
+        13.8478191,
+        109.2675687
+      ],
+      "notes": [
+        "Big dunes, free, no facilities",
+        "Do it on the way to Ky Co"
+      ],
+      "tags": [
+        "free",
+        "photos"
+      ]
+    },
+    {
+      "name": "Ghenh Rang egg beach",
+      "area": "Quy Nhon Nam",
+      "ll": [
+        13.7423125,
+        109.2158125
+      ],
+      "notes": [
+        "Egg-shaped rocks and a sea-view cafe, not for swimming",
+        "Walk on to Han Mac Tu's grave and the mountain church"
+      ],
+      "tags": [
+        "views",
+        "cafe"
+      ]
+    },
+    {
+      "name": "Quy Hoa beach",
+      "area": "south of town",
+      "ll": [
+        13.7259488,
+        109.2179223
+      ],
+      "notes": [
+        "Calm, clean, shady, nicer than the city beach",
+        "Small entry (~5k (€0.17)), reached through the hospital grounds"
+      ],
+      "tags": [
+        "swim",
+        "quiet"
+      ]
+    },
+    {
+      "name": "Tran Hung Dao statue",
+      "area": "Hai Minh peninsula",
+      "ll": [
+        13.7617971,
+        109.2518322
+      ],
+      "notes": [
+        "Short boat across, then ~10 min walk up through a fishing village",
+        "Big views back over the city; boat ~300k (€10) for two"
+      ],
+      "tags": [
+        "views",
+        "boat"
+      ]
+    }
+  ],
+  "home": {
+    "name": "Luviaf Quy Nhon Hotel",
+    "short": "Luviaf",
+    "ll": [
+      13.7545568,
+      109.2165655
+    ],
+    "addr": "11 An Dương Vương"
+  }
+}

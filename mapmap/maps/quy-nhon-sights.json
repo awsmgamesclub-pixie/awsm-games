@@ -1,0 +1,97 @@
+{
+  "title": "Quy Nhon sights",
+  "sub": "Cham towers, temples and history",
+  "area": "Quy Nhon, Gia Lai, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Banh It Cham towers",
+      "area": "Tuy Phuoc, 20 km NW",
+      "ll": [
+        13.8684236,
+        109.1352191
+      ],
+      "notes": [
+        "Cham towers on a hilltop with countryside views",
+        "15k (€0.5) entry, cash only, 7am-6pm"
+      ],
+      "tags": [
+        "must-see",
+        "history"
+      ],
+      "wiki": "Bánh Ít towers"
+    },
+    {
+      "name": "Twin Towers (Thap Doi)",
+      "area": "in town",
+      "ll": [
+        13.785957,
+        109.2110267
+      ],
+      "notes": [
+        "13th-century Cham towers, 30 min stop",
+        "Closed 11:30-2:30; 20-30k (€0.67-€1)"
+      ],
+      "tags": [
+        "history",
+        "quick"
+      ],
+      "wiki": "Twin Towers (Quy Nhơn)"
+    },
+    {
+      "name": "Lang Song seminary",
+      "area": "Tuy Phuoc",
+      "ll": [
+        13.8205498,
+        109.1990916
+      ],
+      "notes": [
+        "Old Gothic seminary in leafy grounds",
+        "Open 7-11:30, 2-5:30"
+      ],
+      "tags": [
+        "photos",
+        "quiet"
+      ]
+    },
+    {
+      "name": "Ngoc Hoa pagoda",
+      "area": "Nhon Ly",
+      "ll": [
+        13.8857565,
+        109.2913058
+      ],
+      "notes": [
+        "Peaceful Buddhist temple by the sea",
+        "Combine with Ky Co and Eo Gio"
+      ],
+      "tags": [
+        "temple"
+      ]
+    },
+    {
+      "name": "Quang Trung statue",
+      "area": "in town",
+      "ll": [
+        13.7771374,
+        109.2261929
+      ],
+      "notes": [
+        "Big monument to the Tay Son emperor, free, open all hours"
+      ],
+      "tags": [
+        "free",
+        "quick"
+      ]
+    }
+  ],
+  "home": {
+    "name": "Luviaf Quy Nhon Hotel",
+    "short": "Luviaf",
+    "ll": [
+      13.7545568,
+      109.2165655
+    ],
+    "addr": "11 An Dương Vương"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "title": "Quy Nhon scooter rental",
+  "sub": "Where to rent a scooter, Dec 2026",
+  "tip": "Scooters ~120-130k (€4-€4.33)/day; most deliver free to your hotel. Bring your licence and wear the helmet.",
+  "area": "Quy Nhon, Gia Lai, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "TinMotor",
+      "area": "09 Nguyễn Thị Định",
+      "ll": [
+        13.7540468,
+        109.2121732
+      ],
+      "notes": [
+        "Closest to Luviaf, a few minutes' walk",
+        "Bike in ~5 min, free hotel delivery too",
+        "+84 933 770 790"
+      ],
+      "tags": [
+        "closest",
+        "delivery"
+      ],
+      "url": "https://www.facebook.com/thuexemayquynhontinmotor"
+    },
+    {
+      "name": "Xuân Tính Motorbike Rental",
+      "area": "162 Tây Sơn",
+      "ll": [
+        13.7512032,
+        109.2110793
+      ],
+      "notes": [
+        "Top rated (2,800+ reviews), scooters and e-bikes",
+        "Half day ~130k (€4.33); delivers to your hotel",
+        "+84 914 289 354"
+      ],
+      "tags": [
+        "best",
+        "delivery"
+      ],
+      "url": "http://thuexequynhonbinhdinh.com/"
+    },
+    {
+      "name": "An Sinh Motorbike",
+      "area": "238 Tăng Bạt Hổ",
+      "ll": [
+        13.7725705,
+        109.2257028
+      ],
+      "notes": [
+        "Scooter 130k (€4.33)/day, no deposit, no passport left",
+        "Helmets + raincoats, free hotel delivery",
+        "+84 904 868 579"
+      ],
+      "tags": [
+        "no deposit",
+        "delivery"
+      ],
+      "url": "https://ansinhmotorbike.com/"
+    },
+    {
+      "name": "Rỗng Motorbike",
+      "area": "Nguyễn Thái Học",
+      "ll": [
+        13.7689966,
+        109.2168723
+      ],
+      "notes": [
+        "Cheap, clean scooters, owner speaks good English",
+        "Good for advice on routes"
+      ],
+      "tags": [
+        "english",
+        "cheap"
+      ],
+      "url": "https://thuexequynhon.net/"
+    },
+    {
+      "name": "Vybike",
+      "area": "14 Nguyễn Tri Phương",
+      "ll": [
+        13.7743302,
+        109.2415388
+      ],
+      "notes": [
+        "Scooters from 120k (€4) per 24h",
+        "+84 935 689 105"
+      ],
+      "tags": [
+        "cheap"
+      ]
+    },
+    {
+      "name": "Thanh Hường (Nhơn Lý)",
+      "area": "Nhơn Lý, near Kỳ Co",
+      "ll": [
+        13.88212,
+        109.2918793
+      ],
+      "notes": [
+        "Scooters 130k (€4.33)/24h, no deposit",
+        "Only if you're staying up the peninsula; arrange times ahead"
+      ],
+      "tags": [
+        "peninsula"
+      ],
+      "url": "https://chothuexemaynhonlyflc.com/"
+    }
+  ],
+  "home": {
+    "name": "Luviaf Quy Nhon Hotel",
+    "short": "Luviaf",
+    "ll": [
+      13.7545568,
+      109.2165655
+    ],
+    "addr": "11 An Dương Vương"
+  }
+}

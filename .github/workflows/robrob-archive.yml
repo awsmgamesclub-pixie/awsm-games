@@ -1,0 +1,28 @@
+# Saves Rob Rob trip page comments and hearts from ntfy.sh (kept there only ~12 h) into the repo every 15 minutes.
+name: Rob Rob archive comments and hearts
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: robrob-archive
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 .github/scripts/robrob_archive.py
+      - name: Commit to main and move staging along
+        run: |
+          git add p/8AqJ8hGBcxTP/comments.json p/8AqJ8hGBcxTP/hearts.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Trip page: save new comments and hearts'
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            git pull --rebase origin main
+          done
+          git push origin HEAD:staging || true
