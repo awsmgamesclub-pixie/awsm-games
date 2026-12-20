@@ -1,0 +1,59 @@
+{
+  "title": "Nha Trang food",
+  "sub": "Fish noodles, pork rolls and DIY grilled beef",
+  "area": "Nha Trang, Khanh Hoa, Vietnam",
+  "noteLabel": "What to get",
+  "places": [
+    {
+      "name": "Lac Canh grilled beef",
+      "area": "Nguyen Binh Khiem",
+      "ll": [
+        12.256937,
+        109.194563
+      ],
+      "notes": [
+        "Grill-it-yourself honey beef on clay charcoal pots",
+        "Smoky and busy, go before 7pm; about 225k (€7.50) each"
+      ],
+      "tags": [
+        "local",
+        "bbq"
+      ],
+      "addr": "77 Nguyễn Bỉnh Khiêm"
+    },
+    {
+      "name": "Bun Ca Nguyen Loan",
+      "area": "Ngo Gia Tu",
+      "ll": [
+        12.241062,
+        109.188312
+      ],
+      "notes": [
+        "Fish cake and jellyfish noodle soup, the local breakfast",
+        "Packed in the morning; bowl about 25–50k (€0.80–1.70)"
+      ],
+      "tags": [
+        "breakfast",
+        "noodles"
+      ],
+      "addr": "123 Ngô Gia Tự"
+    },
+    {
+      "name": "Nem Nuong Dang Van Quyen",
+      "area": "Lan Ong, by Dam Market",
+      "ll": [
+        12.2537197,
+        109.1938289
+      ],
+      "notes": [
+        "Ninh Hoa grilled pork rolls, wrap them by hand",
+        "About 25–55k (€0.80–1.80) a serving"
+      ],
+      "tags": [
+        "local",
+        "rolls"
+      ],
+      "addr": "16A Lãn Ông"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Nha Trang nights",
+  "sub": "Beach club and a 43rd-floor rooftop",
+  "area": "Nha Trang, Khanh Hoa, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Skylight rooftop",
+      "area": "Havana Hotel, Tran Phu",
+      "ll": [
+        12.243437,
+        109.195813
+      ],
+      "notes": [
+        "43rd-floor rooftop with glass floor and city views",
+        "Tue–Sun from 5pm; around 300k (€10) deposit per person"
+      ],
+      "tags": [
+        "rooftop",
+        "views"
+      ],
+      "url": "https://skylightnhatrang.com/"
+    },
+    {
+      "name": "Sailing Club",
+      "area": "Tran Phu beach",
+      "ll": [
+        12.234063,
+        109.198062
+      ],
+      "notes": [
+        "Beach club since 1994, sunbeds by day, fire shows at night",
+        "Open till 2am; reviews mention about 200k (€6.70) entry at night"
+      ],
+      "tags": [
+        "beach",
+        "party"
+      ],
+      "url": "http://www.sailingclubnhatrang.com/"
+    }
+  ]
+}

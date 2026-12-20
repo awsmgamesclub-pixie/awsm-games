@@ -1,0 +1,25 @@
+{
+  "title": "Nha Trang: what to do",
+  "sub": "Sights, local food, nights out and day trips. Tap the labels to switch them on and off.",
+  "tip": "Rough conversion: 30k dong ≈ €1, so 100k ≈ €3.30. Night market runs along Tran Phu by the Lotus Tower square, about 6–10pm. Boat trips to Hon Mun for snorkelling leave from Cau Da port in the south. Tap a pin with ⏱ on for walk and tuk-tuk times.",
+  "area": "Nha Trang, Khanh Hoa, Vietnam",
+  "noteLabel": "Why go",
+  "layers": [
+    {
+      "slug": "nha-trang-sights",
+      "name": "🏛️ Sights"
+    },
+    {
+      "slug": "nha-trang-food",
+      "name": "🍜 Food"
+    },
+    {
+      "slug": "nha-trang-nights",
+      "name": "🍸 Nights"
+    },
+    {
+      "slug": "nha-trang-out",
+      "name": "🌿 Out of town"
+    }
+  ]
+}

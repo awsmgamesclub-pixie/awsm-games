@@ -1,0 +1,41 @@
+{
+  "title": "Nha Trang out of town",
+  "sub": "Mud baths and jungle waterfalls",
+  "area": "Nha Trang, Khanh Hoa, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Thap Ba mud baths",
+      "area": "behind Po Nagar",
+      "ll": [
+        12.270188,
+        109.177813
+      ],
+      "notes": [
+        "Warm mineral mud, hot pools and a waterfall",
+        "Swimwear needed; shuts 5pm, go early or late afternoon"
+      ],
+      "tags": [
+        "mud bath",
+        "relax"
+      ],
+      "url": "https://tambunthapba.vn/"
+    },
+    {
+      "name": "Ba Ho waterfalls",
+      "area": "Ninh Hoa, ~25 km north",
+      "ll": [
+        12.3898876,
+        109.1378721
+      ],
+      "notes": [
+        "Three jungle pools up a rocky stream, cliff jumps",
+        "Half-day by scooter or Grab; wear grippy shoes"
+      ],
+      "tags": [
+        "nature",
+        "swim"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,38 @@
 [
   {
+    "slug": "nha-trang",
+    "title": "Nha Trang: what to do",
+    "sub": "Sights, food, nights and day trips, Dec 2026"
+  },
+  {
+    "slug": "nha-trang-sights",
+    "title": "Nha Trang sights",
+    "sub": "Cham towers, pagoda, cathedral, rocks and the bay, Dec 2026",
+    "group": "nha-trang",
+    "tab": "🏛️ Sights"
+  },
+  {
+    "slug": "nha-trang-food",
+    "title": "Nha Trang food",
+    "sub": "Fish noodles, pork rolls and DIY grilled beef, Dec 2026",
+    "group": "nha-trang",
+    "tab": "🍜 Food"
+  },
+  {
+    "slug": "nha-trang-nights",
+    "title": "Nha Trang nights",
+    "sub": "Beach club and a 43rd-floor rooftop, Dec 2026",
+    "group": "nha-trang",
+    "tab": "🍸 Nights"
+  },
+  {
+    "slug": "nha-trang-out",
+    "title": "Nha Trang out of town",
+    "sub": "Mud baths and jungle waterfalls, Dec 2026",
+    "group": "nha-trang",
+    "tab": "🌿 Out of town"
+  },
+  {
     "slug": "quy-nhon",
     "title": "Quy Nhon: what to do",
     "sub": "Beaches, sights and seafood, Dec 2026"

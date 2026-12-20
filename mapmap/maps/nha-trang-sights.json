@@ -1,0 +1,142 @@
+{
+  "title": "Nha Trang sights",
+  "sub": "Cham towers, pagoda, cathedral, rocks and the bay",
+  "area": "Nha Trang, Khanh Hoa, Vietnam",
+  "noteLabel": "Why go",
+  "places": [
+    {
+      "name": "Po Nagar Cham Towers",
+      "area": "north bank",
+      "ll": [
+        12.26528,
+        109.19556
+      ],
+      "notes": [
+        "Working Cham temple towers above the river",
+        "30k (€1), 6am–5:30pm; cover knees and shoulders"
+      ],
+      "tags": [
+        "temple",
+        "history"
+      ],
+      "wiki": "Po Nagar"
+    },
+    {
+      "name": "Hon Chong rocks",
+      "area": "north coast",
+      "ll": [
+        12.272938,
+        109.206437
+      ],
+      "notes": [
+        "Granite boulder pile out into the bay, big views",
+        "Go early (6:30am) before tour groups; shuts 6pm"
+      ],
+      "tags": [
+        "views",
+        "sunrise"
+      ]
+    },
+    {
+      "name": "Long Son Pagoda & White Buddha",
+      "area": "west hill",
+      "ll": [
+        12.251601,
+        109.180765
+      ],
+      "notes": [
+        "193 steps up to the big white Buddha",
+        "Free, 6am–6pm; city and bay views"
+      ],
+      "tags": [
+        "temple",
+        "views",
+        "free"
+      ],
+      "wiki": "Long Sơn Pagoda"
+    },
+    {
+      "name": "Nha Trang Cathedral",
+      "area": "centre-west",
+      "ll": [
+        12.246789,
+        109.188124
+      ],
+      "notes": [
+        "French Gothic stone church on a little hill",
+        "Free; short opening slots morning and afternoon"
+      ],
+      "tags": [
+        "church",
+        "free"
+      ],
+      "wiki": "Christ the King Cathedral, Nha Trang"
+    },
+    {
+      "name": "Dam Market",
+      "area": "Phan Boi Chau",
+      "ll": [
+        12.254736,
+        109.191815
+      ],
+      "notes": [
+        "The big round market, dried seafood and snacks",
+        "Free, about 5am–6:30pm; haggle"
+      ],
+      "tags": [
+        "market",
+        "food"
+      ]
+    },
+    {
+      "name": "Yersin Museum",
+      "area": "Tran Phu",
+      "ll": [
+        12.2515,
+        109.196
+      ],
+      "notes": [
+        "Small museum in the plague-hunter's old lab",
+        "26k (€0.90); weekdays, Sat mornings, closed Sun"
+      ],
+      "tags": [
+        "museum",
+        "history"
+      ],
+      "wiki": "Yersin Museum"
+    },
+    {
+      "name": "Lotus Tower & night market",
+      "area": "April 2nd Square",
+      "ll": [
+        12.2406,
+        109.1969
+      ],
+      "notes": [
+        "Seafront square, the night market starts by here",
+        "Free; best 7–9pm"
+      ],
+      "tags": [
+        "night",
+        "free"
+      ]
+    },
+    {
+      "name": "Vinpearl cable car",
+      "area": "south, to Hon Tre",
+      "ll": [
+        12.2019056,
+        109.214861
+      ],
+      "notes": [
+        "Long cable car over the bay to VinWonders island",
+        "VinWonders ticket about 1,050k (€35)"
+      ],
+      "tags": [
+        "views",
+        "theme park"
+      ],
+      "wiki": "Vinpearl Cable Car"
+    }
+  ]
+}
