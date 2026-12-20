@@ -1,0 +1,76 @@
+{
+  "title": "Nha Trang markets",
+  "sub": "Main market, night market, fruit and fresh seafood",
+  "area": "Nha Trang, Khanh Hoa, Vietnam",
+  "noteLabel": "What to get",
+  "places": [
+    {
+      "name": "Dam Market",
+      "area": "Phan Boi Chau",
+      "ll": [
+        12.254736,
+        109.191815
+      ],
+      "notes": [
+        "The big round market: souvenirs, coffee, spices, fabric for tailoring",
+        "5am–6:30pm daily. After haggling: T-shirt 80–100k (€2.70–3.30), 500 g coffee 70–100k (€2.30–3.30), tailored dress 400–700k (€13–23)"
+      ],
+      "tags": [
+        "souvenirs",
+        "coffee",
+        "tailoring"
+      ]
+    },
+    {
+      "name": "Night Market",
+      "area": "Tran Phu seafront",
+      "ll": [
+        12.2397172,
+        109.1964422
+      ],
+      "notes": [
+        "Evening stalls and snacks by the beach",
+        "About 6–11pm. Squid skewers 30–50k (€1–1.70), T-shirt 100–150k (€3.30–5), haggle"
+      ],
+      "tags": [
+        "night",
+        "snacks",
+        "souvenirs"
+      ]
+    },
+    {
+      "name": "Xom Moi Market",
+      "area": "Ngo Gia Tu",
+      "ll": [
+        12.2427623,
+        109.1904303
+      ],
+      "notes": [
+        "Messy, local, cheap: fruit and street food",
+        "About 6am–6pm. Mango 30–42k/kg (€1–1.40), fish-cake soup 15–25k (€0.50–0.80), coconut 10–15k (€0.30–0.50)"
+      ],
+      "tags": [
+        "fruit",
+        "street food",
+        "local"
+      ]
+    },
+    {
+      "name": "Vinh Hai Market",
+      "area": "north, Hai Thang Tu",
+      "ll": [
+        12.279063,
+        109.194563
+      ],
+      "notes": [
+        "Locals' seafood market, go 6–9am",
+        "Squid 130–200k/kg (€4.30–6.70), tiger prawns 250–350k/kg (€8.30–11.70), oysters 25–40k (€0.80–1.30) each"
+      ],
+      "tags": [
+        "seafood",
+        "morning",
+        "local"
+      ]
+    }
+  ]
+}

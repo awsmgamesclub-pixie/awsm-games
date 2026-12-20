@@ -73,22 +73,6 @@
       "wiki": "Christ the King Cathedral, Nha Trang"
     },
     {
-      "name": "Dam Market",
-      "area": "Phan Boi Chau",
-      "ll": [
-        12.254736,
-        109.191815
-      ],
-      "notes": [
-        "The big round market, dried seafood and snacks",
-        "Free, about 5am–6:30pm; haggle"
-      ],
-      "tags": [
-        "market",
-        "food"
-      ]
-    },
-    {
       "name": "Yersin Museum",
       "area": "Tran Phu",
       "ll": [
@@ -106,15 +90,15 @@
       "wiki": "Yersin Museum"
     },
     {
-      "name": "Lotus Tower & night market",
+      "name": "Lotus Tower",
       "area": "April 2nd Square",
       "ll": [
         12.2406,
         109.1969
       ],
       "notes": [
-        "Seafront square, the night market starts by here",
-        "Free; best 7–9pm"
+        "Seafront square and lotus-shaped tower",
+        "Free, always open; night market is just next to it"
       ],
       "tags": [
         "night",
