@@ -25,5 +25,14 @@
       "slug": "nha-trang-out",
       "name": "🌿 Out of town"
     }
-  ]
+  ],
+  "home": {
+    "name": "Gonsala Hotel Nha Trang",
+    "short": "Gonsala",
+    "ll": [
+      12.2410041,
+      109.1944542
+    ],
+    "addr": "24 Hùng Vương"
+  }
 }

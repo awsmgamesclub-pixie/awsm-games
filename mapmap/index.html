@@ -163,9 +163,15 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const $ = id => document.getElementById(id);
 const slug = (new URLSearchParams(location.search).get('m') || '').replace(/[^a-z0-9-]/gi, '');
 // leaflet-rotate adds two-finger (and Shift-drag) rotation. If it didn't load, the map just stays north-up.
-const map = L.map('map', { rotate:true, touchRotate:true, shiftKeyRotate:true, rotateControl:false, bearing:0 });
+// Rings are drawn on one SVG layer. By default it only reaches 10% past the screen and redraws when you let go,
+// so rings got cut off mid-drag. Give it a full screen spare each side and top it up while the map is moving.
+const ringLayer = L.svg({ padding:1 });
+const map = L.map('map', { renderer:ringLayer, rotate:true, touchRotate:true, shiftKeyRotate:true, rotateControl:false, bearing:0 });
 const canRotate = typeof map.setBearing === 'function' && !!map._rotate;
 window._map = map; // handy for debugging/tests
+map.on('move', L.Util.throttle(() => {
+  if (ringLayer._map && ringLayer._zoom === map.getZoom()) ringLayer._update(); // panning only: zooming scales the layer itself
+}, 120));
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'&copy; OpenStreetMap contributors' }).addTo(map);
 
 // Phones (portrait or landscape) get a compact header and a strip of in-view places along the bottom.

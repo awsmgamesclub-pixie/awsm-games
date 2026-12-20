@@ -55,5 +55,14 @@
       ],
       "addr": "16A Lãn Ông"
     }
-  ]
+  ],
+  "home": {
+    "name": "Gonsala Hotel Nha Trang",
+    "short": "Gonsala",
+    "ll": [
+      12.2410041,
+      109.1944542
+    ],
+    "addr": "24 Hùng Vương"
+  }
 }
