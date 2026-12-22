@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a1040">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Birthday Beatbox (WIP)</title>
+<link rel="stylesheet" href="base.css"><script src="lib/qrcode.js"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2a1040;color:#fff7fb;font-family:Fredoka,system-ui,sans-serif}
+#stage{container-type:size;overflow:hidden;background:radial-gradient(circle at 25% 60%,#5b1f7a 0,transparent 55%),radial-gradient(circle at 90% 10%,#1d5b6e 0,transparent 45%),#2a1040}
+.floor{position:absolute;left:-30%;right:-30%;top:46%;height:120%;transform-origin:50% 0;transform:perspective(60cqh) rotateX(60deg);background:repeating-linear-gradient(90deg,#3ee0b566 0 2px,transparent 2px 7cqw),repeating-linear-gradient(0deg,#ff4fa366 0 2px,transparent 2px 7cqw),#3b1658}
+h1{position:absolute;left:0;right:0;top:2.5cqh;margin:0;text-align:center;font:400 min(4.4cqw,9cqh)/1 Bungee,sans-serif;color:var(--yel);text-shadow:.06em .06em 0 #ff4fa3;padding:0 110px;white-space:nowrap}
+#cap{position:absolute;left:12%;right:12%;top:14cqh;text-align:center;font:600 min(2.6cqw,6cqh)/1.2 Fredoka,sans-serif;min-height:2.4em;z-index:60;text-shadow:0 2px 6px #000;overflow-wrap:anywhere}
+.bx{position:absolute;padding:0;border:0;background:none;color:inherit;cursor:pointer;transform:translate(-50%,-100%);transition:filter .3s}
+.bx svg{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:hop .667s ease-in-out infinite;filter:drop-shadow(0 .8cqh .6cqh #0008)}
+.bx:nth-of-type(3n) svg{animation-delay:-.2s}.bx:nth-of-type(3n+1) svg{animation-delay:-.45s}
+@keyframes hop{0%,100%{transform:none}45%{transform:translateY(-7%) rotate(2deg)}}
+.bx b{display:block;font:400 min(1.7cqw,3.6cqh)/1.1 Bungee,sans-serif;color:var(--yel);text-shadow:0 2px 0 #000;margin-bottom:.2em;white-space:nowrap}
+.bx .nm{font:400 20px Bungee,sans-serif;fill:#5effc2}.bx .hat{display:none}.bx.star .hat{display:block}.bx.star b{margin-bottom:.1em;position:relative;top:-.9em}
+.bx.on{z-index:59!important;filter:drop-shadow(0 0 2cqh #ffd23f)}.bx.on .mouth{transform-box:fill-box;transform-origin:center;animation:yap .18s infinite alternate}@keyframes yap{from{transform:scaleY(.35)}to{transform:scaleY(1.2)}}
+.spk{transform-box:fill-box;transform-origin:center;transition:transform .09s}.thump .spk{transform:scale(1.1)}
+#play{position:absolute;left:14px;bottom:14px;z-index:70}#join{position:absolute;right:14px;bottom:14px;z-index:70;background:#fff;color:#2a1040;border-radius:14px;padding:8px;text-align:center;text-decoration:none;font-weight:600;font-size:14px;width:clamp(84px,11cqw,150px)}
+#join canvas{width:100%;display:block;image-rendering:pixelated}
+</style></head><body><div id="stage"><div class="floor"></div><h1 id="h"></h1><div id="cap" aria-live="polite"></div><div id="boxes"></div><button class="btn" id="play" type="button">▶ Play the party</button><a id="join" target="_blank" rel="noopener" hidden><canvas id="qr"></canvas>Join the party</a></div>
+<script src="config.js"></script><script src="stage.js"></script>
+<script type="module">
+import { openParty } from './party.js';
+import { BANK, ALIAS, boxSVG } from './beatbox-data.js';
+const $ = id => document.getElementById(id), party = await openParty('beatbox'), C = party.child, wait = ms => new Promise(r => setTimeout(r, ms));
+const ord = n => { const t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
+$('h').textContent = C + "'s " + (party.age ? ord(party.age) + ' ' : '') + 'Birthday Beatbox';
+const fitTitle = () => { const h = $('h'); h.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(h).fontSize); h.scrollWidth > h.clientWidth && f > 12; f -= 1) h.style.fontSize = f + 'px'; };
+fitTitle(); document.fonts.ready.then(fitTitle); addEventListener('resize', fitTitle);
+if (party.signURL) { const q = qrcode(0, 'M'); q.addData(party.signURL); q.make(); const n = q.getModuleCount(), cv = $('qr'), g = (cv.width = cv.height = n * 6, cv.getContext('2d')); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect(x * 6, y * 6, 6, 6); $('join').href = party.signURL; $('join').hidden = false; }
+/* [x%, y%, width%] back rows get smaller */
+const SPOTS = [[27, 90, 17], [73, 90, 17], [12, 76, 14], [88, 72, 13], [34, 70, 12], [66, 70, 12], [20, 62, 10], [80, 60, 9], [50, 60, 9], [36, 55, 8], [64, 55, 8], [8, 58, 8], [92, 56, 7]];
+let entries = [], run = 0;
+const box = (i, name, [x, y, w]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bx'; b.style.cssText = `left:${x}%;top:${y}%;width:min(${w}cqw,${w * 2}cqh);z-index:${Math.round(y / 2)}`; const t = document.createElement('b'); t.textContent = name; b.append(t); b.insertAdjacentHTML('beforeend', boxSVG(i, true));
+  const s = b.querySelector('.nm'); s.textContent = '♪ ♪ ♪'; const star = b.querySelector('.eleven text'); star.textContent = party.age || '★'; b.setAttribute('aria-label', 'Play ' + name); return b; };
+function draw() { const f = $('boxes'); f.replaceChildren(); const me = box(0, C + ' 🎂', [50, 99, 23]); me.classList.add('star'); me.onclick = () => playAll(); f.append(me);
+  entries.forEach((e, i) => { const n = i - SPOTS.length, s = SPOTS[i] || [6 + (n * 37) % 88, 50, 5], b = box(i + 1, e.name, s); b.dataset.id = e.id; b.onclick = () => { const r = ++run; stopVoice(); play(e, r).then(() => r === run && $('cap').replaceChildren()); }; f.append(b); }); }
+/* beat */
+let ac, out, next = 0, step = 0, on = false;
+function music() { if (on) return; on = true; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); out = ac.createGain(); out.gain.value = .45; out.connect(ac.destination); next = ac.currentTime + .05; tick(); } catch (e) { on = false; } }
+function env(node, t, v, d) { const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); node.connect(g).connect(out); node.start(t); node.stop(t + d); }
+let nb; function noise(t, f, v, d) { if (!nb) { nb = ac.createBuffer(1, ac.sampleRate / 2, ac.sampleRate); const a = nb.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; } const s = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; h.type = 'highpass'; h.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(h).connect(g).connect(out); s.start(t); s.stop(t + d); }
+function tick() { if (!on) return; while (next < ac.currentTime + .15) { const s = step++ % 16; if ([0, 7, 10].includes(s)) { const o = ac.createOscillator(); o.frequency.setValueAtTime(150, next); o.frequency.exponentialRampToValueAtTime(45, next + .3); env(o, next, 1, .4); $('boxes').classList.add('thump'); setTimeout(() => $('boxes').classList.remove('thump'), 110); } if (s === 4 || s === 12) noise(next, 1200, .5, .2); if (s % 2 === 0) noise(next, 8000, .2, .05); next += 60 / 90 / 4; } setTimeout(tick, 30); }
+/* Only voices that live on the device: online voices would send the children's words to another company. */
+const synth = window.speechSynthesis; const voice = () => (synth ? synth.getVoices().filter(v => v.localService && /^en/i.test(v.lang)) : [])[0];
+const stopVoice = () => { try { synth && synth.cancel(); } catch (e) {} };
+const say = (t, k) => new Promise(r => { $('cap').textContent = t; const v = voice(), ms = 900 + t.length * 65; let d = 0; const end = () => { if (!d) { d = 1; r(); } }; if (!v) return setTimeout(end, ms); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.pitch = [1.05, 1.3, .88, 1.2, .96, 1.4][k % 6]; u.rate = 1.1; u.onend = u.onerror = end; setTimeout(end, ms + 3000); synth.speak(u); });
+const rhyme = v => { const k = String(v || '').toLowerCase().trim(), b = BANK[k] || BANK[ALIAS[k]]; return b ? b.slice(0, 2) : null; };
+async function play(e, r) { music(); const el = document.querySelector(`[data-id="${CSS.escape(e.id)}"]`), k = entries.indexOf(e) + 1; const mark = v => document.querySelectorAll('.bx').forEach(b => b.classList.toggle('on', v && b === el)); mark(true);
+  const lines = [e.name + "'s in the house, let's go!"]; if (e.message) lines.push(e.message); for (const q of ['animal', 'colour', 'fun']) { const x = e.faves && rhyme(e.faves[q]); if (x) lines.push(...x); }
+  for (const l of lines) { if (r !== run) break; await say(l.replaceAll('{name}', e.name), k); } if (r === run) mark(false); }
+async function playAll() { const r = ++run; stopVoice(); music(); $('play').textContent = '⏹ Stop'; const star = document.querySelector('.star'); star.classList.add('on');
+  for (const l of [`Yo ${C}, it's your birthday!`, "Let's make a rap like it's your birthday!"]) if (r === run) await say(l, 0); star.classList.remove('on');
+  for (const e of entries.slice()) { if (r !== run) return; await play(e, r); } if (r === run) { await say(`Happy birthday, ${C}! Hip hip hooray!`, 0); if (r === run) stop(); } }
+function stop() { run++; on = false; stopVoice(); document.querySelectorAll('.on').forEach(b => b.classList.remove('on')); $('cap').textContent = ''; $('play').textContent = '▶ Play the party'; }
+$('play').onclick = () => on ? stop() : playAll();
+party.follow(es => { entries = es; draw(); if (!es.length) $('cap').textContent = 'The first boombox is on its way…'; else if (!on) $('cap').textContent = ''; });
+</script></body></html>

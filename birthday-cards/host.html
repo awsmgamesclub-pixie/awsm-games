@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0820">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Your party (WIP)</title><link rel="stylesheet" href="base.css">
+<style>main{max-width:900px;margin:0 auto;padding:20px 16px 60px}h1{font-size:clamp(26px,6vw,42px);color:var(--yel);margin:10px 0 18px!important}h2{font-size:22px;margin:30px 0 12px!important}
+.lk{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.lk input{flex:1 1 240px;width:auto;font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.en canvas{width:100%;height:190px;display:block;background:#08201d;border-radius:12px}.en h3{font-size:18px;margin:10px 0 6px;overflow-wrap:anywhere}.en p{margin:6px 0;overflow-wrap:anywhere}.en .row{display:flex;gap:8px;margin-top:12px}.en .btn{flex:1;padding:10px;font-size:16px}.look{color:var(--yel);font-weight:600}</style></head>
+<body class="page"><div class="demo" id="demo" hidden>Demo: links only work in this browser. Nothing is sent anywhere and no payment is taken.</div>
+<main><span class="wip">WIP</span><h1 id="h">Opening your party…</h1><p class="err" id="err" role="alert"></p><div id="all" hidden>
+<div class="panel"><label for="guest">1. Send this link to family and friends</label><div class="lk"><input id="guest" readonly><button class="btn" data-copy="guest" type="button">Copy</button></div>
+<label for="show">2. Open this link on the birthday</label><div class="lk"><input id="show" readonly><button class="btn alt" data-copy="show" type="button">Copy</button><a class="btn go" id="open" target="_blank" rel="noopener">Open the party</a></div>
+<label for="mine">Your private link. Keep this one to yourself, it lets you approve guests</label><div class="lk"><input id="mine" readonly><button class="btn alt" data-copy="mine" type="button">Copy</button></div></div>
+<h2 id="hn">Waiting for you</h2><div class="grid" id="new"></div><h2>At the party</h2><div class="grid" id="ok"></div>
+<h2>Delete everything</h2><p class="hint" id="keep"></p><button class="btn bad" type="button" id="kill">Delete this party</button></div></main>
+<script src="config.js"></script><script src="draw.js"></script><script type="module">
+import { Store, params, link, watch, isDemo, hostKeyFor, keepHostKey } from './store.js';
+const $ = i => document.getElementById(i), id = params().get('p'), key = params().get('k') || hostKeyFor(id) || ''; $('demo').hidden = !isDemo; if (key) keepHostKey(id, key);
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const i = $(b.dataset.copy); i.select(); try { await navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); });
+const fail = e => { $('err').textContent = e.message; if ($('all').hidden) $('h').textContent = 'Party not found'; };
+const pts = d => d.s.map(s => ({ ...s, p: s.p.split(',').map(Number) }));
+function card(e) { const c = document.createElement('div'); c.className = 'panel en'; const add = (t, x, k) => { const n = document.createElement(t); n.textContent = x; if (k) n.className = k; c.append(n); return n; };
+  if (e.drawing) { const cv = add('canvas', ''), s = pts(e.drawing), d = e.drawing; cv.width = 460; cv.height = 380; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Drawing by ' + e.name); const k = Math.min(400 / Math.max(d.w, 1), 320 / Math.max(d.h, 1)), g = cv.getContext('2d'); for (const q of s) Terra.drawStroke(g, q, q.p, k, (460 - d.w * k) / 2, (380 - d.h * k) / 2); if (Terra.looksRude(s, d.w, d.h)) add('p', 'Take a closer look at this one.', 'look'); }
+  add('h3', e.name); if (e.message) add('p', '“' + e.message + '”'); const f = Object.values(e.faves || {}).filter(Boolean); if (f.length) add('p', 'Loves ' + f.join(', '), 'hint');
+  const r = document.createElement('div'); r.className = 'row'; c.append(r); const btn = (t, k, st) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + k; b.textContent = t; b.setAttribute('aria-label', t + ' ' + e.name); b.onclick = async () => { b.disabled = true; try { await Store.set(id, key, e.id, st); await again(); } catch (x) { fail(x); b.disabled = false; } }; r.append(b); };
+  if (e.status === 'new') btn('Approve', 'go', 'ok'); btn(e.status === 'new' ? 'Bin it' : 'Remove', 'alt', 'gone'); return c; }
+function show(P) { $('all').hidden = false; $('err').textContent = ''; $('h').textContent = `${P.child}'s party`; if (!P.paid) $('err').textContent = 'Waiting for your payment to come through. This page updates by itself.';
+  $('guest').value = link('sign.html', { p: id }); $('show').value = $('open').href = link(P.theme + '.html', { p: id }); $('mine').value = link('host.html', { p: id, k: key });
+  const n = P.entries.filter(e => e.status === 'new'), o = P.entries.filter(e => e.status === 'ok'); $('hn').textContent = n.length ? `Waiting for you (${n.length})` : 'Waiting for you';
+  const fill = (el, l, t) => { el.replaceChildren(...l.map(card)); if (!l.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = t; el.append(p); } }; fill($('new'), n, 'Nothing to check right now.'); fill($('ok'), o, 'Nobody yet. Approved guests show up here.');
+  $('keep').textContent = isDemo ? 'Removes the demo party from this browser.' : 'Removes every name, drawing and message now. We also do this automatically 30 days after the birthday.'; }
+const again = watch(() => Store.host(id, key), show, fail);
+let sure = false; $('kill').onclick = async () => { if (!sure) { sure = true; $('kill').textContent = 'Tap again to delete for good'; setTimeout(() => { sure = false; $('kill').textContent = 'Delete this party'; }, 4000); return; } try { await Store.destroy(id, key); location.href = 'index.html'; } catch (e) { fail(e); } };
+</script></body></html>
