@@ -7,14 +7,14 @@ main{max-width:620px;margin:0 auto;padding:20px 16px 40px}h1{font-size:clamp(24p
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;background-clip:padding-box}.sw[aria-pressed=true]{border-color:#fff;transform:scale(1.1)}
 .tools .btn{padding:8px 14px;min-height:44px;font-size:16px}.tools .btn[aria-pressed=true]{background:var(--yel);color:#221a00}
 fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:600 16px Fredoka,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{background:var(--mint);color:#04261d;border-color:var(--mint)}
-.wide{width:100%}
+.wide{width:100%}.own{margin:34px 0 0;text-align:center;font-size:16px}.own a{display:inline-block;padding:12px}
 </style></head><body class="page"><div class="demo" id="demo" hidden>Demo: this only works in the browser where the party was made.</div>
 <main><span class="wip">WIP</span><h1 id="h">Opening the party…</h1><p class="err" id="err" role="alert"></p>
 <form id="f" hidden><div class="field"><label for="name">Your first name</label><input id="name" maxlength="20" autocomplete="off" placeholder="First name only"></div>
 <div id="forest" hidden><label>Draw yourself, an animal or a dancing monster</label><canvas id="pad" aria-label="Drawing area"></canvas><div class="tools" id="cols"></div><div class="tools" id="szs"><button class="btn alt" type="button" id="undo">Undo</button><button class="btn alt" type="button" id="wipe">Start again</button></div></div>
 <div id="beatbox" hidden><div id="qs"></div><div class="field"><label for="msg">Birthday message (you can skip this)</label><textarea id="msg" rows="3" maxlength="160"></textarea></div></div>
 <p class="err" id="e2" role="alert"></p><button class="btn go wide" id="send">Send it to the party</button><p class="hint">A grown-up checks everything before it shows up.</p></form>
-<section id="done" hidden><p>Sent! Once the grown-up says yes, it joins the party.</p><button class="btn" type="button" id="again">Make another one</button></section></main>
+<section id="done" hidden><p>Sent! Once the grown-up says yes, it joins the party.</p><button class="btn" type="button" id="again">Make another one</button></section><p class="own"><a href="index.html#card">For grown-ups: create your own</a><br><a href="privacy.html">Privacy</a></p></main>
 <script src="config.js"></script><script src="draw.js"></script>
 <script type="module">
 import { Store, params, isDemo } from './store.js'; import { checkEntry } from './filter.js';

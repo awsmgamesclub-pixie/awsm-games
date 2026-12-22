@@ -34,7 +34,7 @@ const SPOTS = [[27, 90, 17], [73, 90, 17], [12, 76, 14], [88, 72, 13], [34, 70, 
 let entries = [], run = 0;
 const box = (i, name, [x, y, w]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bx'; b.style.cssText = `left:${x}%;top:${y}%;width:min(${w}cqw,${w * 2}cqh);z-index:${Math.round(y / 2)}`; const t = document.createElement('b'); t.textContent = name; b.append(t); b.insertAdjacentHTML('beforeend', boxSVG(i, true));
   const s = b.querySelector('.nm'); s.textContent = '♪ ♪ ♪'; const star = b.querySelector('.eleven text'); star.textContent = party.age || '★'; b.setAttribute('aria-label', 'Play ' + name); return b; };
-function draw() { const f = $('boxes'); f.replaceChildren(); const me = box(0, C + ' 🎂', [50, 99, 23]); me.classList.add('star'); me.onclick = () => playAll(); f.append(me);
+function draw() { const f = $('boxes'); f.replaceChildren(); const me = box(0, C + ' 🎂', [50, 94, 21]); me.classList.add('star'); me.onclick = () => playAll(); f.append(me);
   entries.forEach((e, i) => { const n = i - SPOTS.length, s = SPOTS[i] || [6 + (n * 37) % 88, 50, 5], b = box(i + 1, e.name, s); b.dataset.id = e.id; b.onclick = () => { const r = ++run; stopVoice(); play(e, r).then(() => r === run && $('cap').replaceChildren()); }; f.append(b); }); }
 /* beat */
 let ac, out, next = 0, step = 0, on = false;
