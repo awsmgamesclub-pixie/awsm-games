@@ -75,16 +75,16 @@ const catFor = m => { let b=0; SCALE.forEach((s,i) => { if(Math.abs(s-m) < Math.
 const ROUNDS = [1,2,3,4,5,6,7,8]; /* follow me: one more note every round */
 const note = k => SONGS[song].n[(SONGS[song].off||0)+k]; /* off: start the pattern part-way in when the opening is all one note */
 
-/* ============ CATS ============ low notes at the bottom of the tree, high notes at the top */
+/* ============ CATS ============ in note order (C to C), but hung in scattered spots so tunes hop around the tree instead of running along a row */
 const CATS = [
-  {n:'Ginger', a:'#ffb35c', b:'#d9651a', mark:'tabby',  mc:'#b84a0c', eye:'#2d6b3a', glow:'#ff9a3d', x:-.345,y:.95},
-  {n:'Soot',   a:'#5d5570', b:'#1d1828', mark:'none',   mc:'',        eye:'#f7d23e', glow:'#b9a4ff', x:0,    y:.95},
-  {n:'Snowy',  a:'#ffffff', b:'#c9d3e8', mark:'none',   mc:'',        eye:'#2f8fd0', glow:'#ffffff', x:.345, y:.95},
-  {n:'Misty',  a:'#a9c4e8', b:'#4b6796', mark:'tabby',  mc:'#38507c', eye:'#ffe27a', glow:'#6db4ff', x:-.265,y:.69},
-  {n:'Patch',  a:'#fff4e2', b:'#dcc3a2', mark:'calico', mc:'#e07b2a', eye:'#3f7a43', glow:'#ffe08a', x:0,    y:.69},
-  {n:'Mocha',  a:'#f7e3c4', b:'#cfa777', mark:'siam',   mc:'#5b3a29', eye:'#4aa8e8', glow:'#ffc9a0', x:.265, y:.69},
-  {n:'Lilac',  a:'#efb6ff', b:'#a24bc9', mark:'tabby',  mc:'#8535ab', eye:'#fff0a8', glow:'#f08cff', x:-.125,y:.435},
-  {n:'Ruby',   a:'#ff7d7d', b:'#bf1836', mark:'bib',    mc:'#ffe9e0', eye:'#ffe27a', glow:'#ff5a6e', x:.125, y:.435}
+  {n:'Ginger', a:'#ffb35c', b:'#d9651a', mark:'tabby',  mc:'#b84a0c', eye:'#2d6b3a', glow:'#ff9a3d', x:-0.265, y:0.69},
+  {n:'Soot',   a:'#5d5570', b:'#1d1828', mark:'none',   mc:'',        eye:'#f7d23e', glow:'#b9a4ff', x:0.265, y:0.69},
+  {n:'Snowy',  a:'#ffffff', b:'#c9d3e8', mark:'none',   mc:'',        eye:'#2f8fd0', glow:'#ffffff', x:-0.345, y:0.95},
+  {n:'Misty',  a:'#a9c4e8', b:'#4b6796', mark:'tabby',  mc:'#38507c', eye:'#ffe27a', glow:'#6db4ff', x:0.125, y:0.435},
+  {n:'Patch',  a:'#fff4e2', b:'#dcc3a2', mark:'calico', mc:'#e07b2a', eye:'#3f7a43', glow:'#ffe08a', x:0.345, y:0.95},
+  {n:'Mocha',  a:'#f7e3c4', b:'#cfa777', mark:'siam',   mc:'#5b3a29', eye:'#4aa8e8', glow:'#ffc9a0', x:-0.125, y:0.435},
+  {n:'Lilac',  a:'#efb6ff', b:'#a24bc9', mark:'tabby',  mc:'#8535ab', eye:'#fff0a8', glow:'#f08cff', x:0, y:0.95},
+  {n:'Ruby',   a:'#ff7d7d', b:'#bf1836', mark:'bib',    mc:'#ffe9e0', eye:'#ffe27a', glow:'#ff5a6e', x:0, y:0.69}
 ];
 CATS.forEach(c => Object.assign(c, {sing:0, bump:0, sad:0, swing:0, sv:0, blink:rnd(1,5), hat:false, hatPop:0}));
 const R = .092;
