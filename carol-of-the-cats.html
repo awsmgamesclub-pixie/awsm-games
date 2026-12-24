@@ -59,7 +59,7 @@ const FN = '64:.5 62:.5 60:1.5 62:.5 64:.5 65:.5 67:2 69:.5 71:.5 72:1 71:1 69:1
 const SONGS = [
   {name:'O Christmas Tree', key:5, m:3, pick:1, bpm:112, n:OT+'72:1 72:.5 69:.5 74:1.5 72:.5 72:.5 70:.5 70:1.5 70:.5 70:.5 67:.5 72:1.5 70:.5 70:.5 69:.5 69:1 '+OT},
   {name:'We Wish You a Merry Christmas', key:5, m:3, pick:1, bpm:168, n:'60:1 65:1 65:.5 67:.5 65:.5 64:.5 62:1 62:1 62:1 67:1 67:.5 69:.5 67:.5 65:.5 64:1 60:1 60:1 69:1 69:.5 70:.5 69:.5 67:.5 65:1 62:1 60:.5 60:.5 62:1 67:1 64:1 65:2 60:1 65:1 65:1 65:1 64:2 64:1 65:1 64:1 62:1 60:2 67:1 69:1 67:1 65:1 72:1 60:1 60:.5 60:.5 62:1 67:1 64:1 65:2'},
-  {name:'Jingle Bells', key:0, m:4, pick:0, bpm:190, n:JB+'64:1 62:1 62:1 64:1 62:2 67:2 '+JB+'67:1 67:1 65:1 62:1 60:4'},
+  {name:'Jingle Bells', off:6, key:0, m:4, pick:0, bpm:190, n:JB+'64:1 62:1 62:1 64:1 62:2 67:2 '+JB+'67:1 67:1 65:1 62:1 60:4'},
   {name:'Good King Wenceslas', key:5, m:4, pick:0, bpm:168, n:GK+GK+'72:1 70:1 69:1 67:1 69:1 67:1 65:2 62:1 60:1 62:1 64:1 65:2 65:2 60:1 60:1 62:1 64:1 65:1 65:1 67:2 72:1 70:1 69:1 67:1 65:2 70:2 65:4'},
   {name:'Silent Night', key:0, m:3, pick:0, bpm:126, n:'67:1.5 69:.5 67:1 64:3 67:1.5 69:.5 67:1 64:3 74:2 74:1 71:3 72:2 72:1 67:3 69:2 69:1 72:1.5 71:.5 69:1 67:1.5 69:.5 67:1 64:3 69:2 69:1 72:1.5 71:.5 69:1 67:1.5 69:.5 67:1 64:3 74:2 74:1 77:1.5 74:.5 71:1 72:3 76:3 72:1.5 67:.5 64:1 67:1.5 65:.5 62:1 60:6'},
   {name:'Deck the Halls', key:0, m:4, pick:0, bpm:172, n:DH+DH+'62:1.5 64:.5 65:1 62:1 64:1.5 65:.5 67:1 62:1 64:.5 66:.5 67:1 69:.5 71:.5 72:1 71:1 69:1 67:2 67:1.5 65:.5 64:1 62:1 60:1 62:1 64:1 60:1 69:.5 69:.5 69:.5 69:.5 67:1.5 65:.5 64:1 62:1 60:2'},
@@ -69,7 +69,8 @@ const SONGS = [
 SONGS.forEach(s => s.n = parse(s.n));
 const SCALE = [60,62,64,65,67,69,71,72];
 const catFor = m => { let b=0; SCALE.forEach((s,i) => { if(Math.abs(s-m) < Math.abs(SCALE[b]-m)) b=i; }); return b; };
-const ROUNDS = [2,4,6,8];
+const ROUNDS = [1,2,3,4,5,6,7,8]; /* follow me: one more note every round */
+const note = k => SONGS[song].n[(SONGS[song].off||0)+k]; /* off: start the pattern part-way in when the opening is all one note */
 
 /* ============ CATS ============ low notes at the bottom of the tree, high notes at the top */
 const CATS = [
@@ -150,7 +151,7 @@ function twinkle(){ if(!ac) return; [84,88,91,96].forEach((m,i)=>tone('sine',hz(
 function kick(when){ const t=ac.currentTime+Math.max(0,when), o=tone('sine',150,t,.6,.004,.24); o.frequency.exponentialRampToValueAtTime(46,t+.12); tone('triangle',95,t,.18,.003,.1); }
 
 /* ============ GAME ============ */
-let T=0, state='idle', song=0, round=0, pos=0, queue=[], stateAt=0, partyAt=0, beat=.4, partyMix=0, partyStart=0;
+let T=0, state='idle', song=0, round=0, pos=0, queue=[], stateAt=0, partyAt=0, beat=.4, partyMix=0, dim=0, partyStart=0;
 const parts=[], rockets=[], flakes=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,1.4)}));
 const at = (dt,fn,look) => queue.push({t:T+dt, fn, look:!!look});
 const need = () => ROUNDS[round];
@@ -162,34 +163,34 @@ function go(s){
   $('swap').textContent = s==='party' ? 'Stop the party' : 'Other cats';
   if(s==='idle'){ pos=0; const n=CATS.filter(c=>c.hat).length;
     setHud('Carol of the Cats', n===8 ? 'All 8 carols sung. The whole choir has hats! Tap any cat for an encore.' :
-      'Tap a cat to start its carol, then sing it back. 8 in a row starts the party.' + (n?` ${n} of 8 carols sung.`:'')); }
+      'Tap a cat, then follow its tune. One more note each time. 8 in a row starts the party!' + (n?` ${n} of 8 carols sung.`:'')); }
 }
 function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-R*U,c.glow,1); }
 function start(i){ queue=[]; song=i; round=0; sleigh(); sleigh(.12); sleigh(.24); CATS[i].bump=1; CATS[i].sv+=5; playPhrase(.8); }
 function playPhrase(delay){
-  queue=[]; pos=0; go('listen'); setHud(SONGS[song].name, `Listen to ${need()} notes`);
+  queue=[]; pos=0; go('listen'); setHud(SONGS[song].name, 'Follow me…');
   const s=SONGS[song], b=60/Math.min(s.bpm,150); let t=delay;
   for(let k=0;k<need();k++){
-    const [m,d]=s.n[k], len=Math.min(Math.max(d*b,.34),1), ci=catFor(m);
+    const [m,d]=note(k), len=Math.min(Math.max(d*b,.34),1), ci=catFor(m);
     at(t, w=>meow(m,w,len*.85,ci), true); at(t, ()=>sing(ci)); t+=len+.03;
   }
   at(t+.12, ()=>{ go('turn'); turnMsg(); });
 }
-const turnMsg = () => setHud(SONGS[song].name, pos ? `${pos} of ${need()}` : `Your turn: ${need()} notes`);
+const turnMsg = () => setHud(SONGS[song].name, pos ? `${pos} of ${need()}` : need()===1 ? 'Your turn! Tap that cat' : `Your turn! Copy all ${need()}`);
 function tap(i){
   audio();
   if(state==='idle') return start(i);
   if(state==='party'){ meow(SCALE[i],0,.35,i,.7); sing(i); burst(X(CATS[i].x),Y(CATS[i].y),14); return; }
   if(state!=='turn') return;
-  const want=catFor(SONGS[song].n[pos][0]);
+  const want=catFor(note(pos)[0]);
   if(i!==want){
     badCat(); CATS[i].sad=1; CATS.forEach(c=>{c.sad=Math.max(c.sad,.6); c.sv+=rnd(-4,4);}); pos=0; go('miss');
-    setHud(SONGS[song].name,'Hiss! Wrong cat. Listen again.'); at(1.3,()=>playPhrase(.35)); return;
+    setHud(SONGS[song].name,'Hiss! Wrong cat. Watch again.'); at(1.3,()=>playPhrase(.35)); return;
   }
   meow(SCALE[i],0,.42,i); sing(i); pos++; turnMsg();
   if(pos>=need()){
     if(round===ROUNDS.length-1){ go('won'); setHud(SONGS[song].name,'8 in a row!'); at(.6,party); }
-    else{ go('won'); setHud(SONGS[song].name,['Purrfect!','Pawsome!','One more round!'][round]); at(.45,twinkle); at(1.3,()=>{ round++; playPhrase(.3); }); }
+    else{ go('won'); setHud(SONGS[song].name,['Purrfect!','Pawsome!','Keep going!','Halfway!','Clever cat!','Two to go!','Last one!'][round]); at(.3,twinkle); at(.85,()=>{ round++; playPhrase(.25); }); }
   }
 }
 function party(){
@@ -353,7 +354,11 @@ function frame(dt){
   const sr=U*(.062+.012*pm*Math.abs(Math.sin((T-partyAt)*Math.PI/beat))), hg=g.createRadialGradient(sx,sy,0,sx,sy,sr*3.4); hg.addColorStop(0,'rgba(255,226,130,.75)'); hg.addColorStop(1,'rgba(255,226,130,0)'); g.fillStyle=hg; g.fillRect(sx-sr*4,sy-sr*4,sr*8,sr*8);
   star(sx,sy,sr,pm*Math.sin(T*1.5)*.3); g.fillStyle='#ffcf5c'; g.strokeStyle='#fff1dc'; g.lineWidth=U*.007; g.lineJoin='round'; g.fill(); g.stroke();
   const order=CATS.map((c,i)=>i).sort((a,b)=>CATS[a].bump-CATS[b].bump);
-  order.forEach(i=>drawBauble(CATS[i],i,pm)); g.restore();
+  /* while the cats show the pattern, the room dims and only the singing cat stays lit */
+  dim += ((state==='listen'?1:0)-dim)*Math.min(1,dt*7); const lit=i=>dim>.01 && CATS[i].sing>.04;
+  order.forEach(i=>{ if(!lit(i)) drawBauble(CATS[i],i,pm); });
+  if(dim>.01){ g.fillStyle=`rgba(24,6,36,${.5*dim})`; g.fillRect(0,0,W,H); order.forEach(i=>{ if(lit(i)) drawBauble(CATS[i],i,pm); }); }
+  g.restore();
   gifts(pm);
   for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.l-=dt*(p.k==='c'?.9:1.1); if(p.l<=0||p.y>H+30){parts.splice(i,1);continue;} p.x+=p.vx*dt; p.y+=p.vy*dt; g.globalAlpha=Math.min(1,p.l*1.6); g.fillStyle=p.c;
     if(p.k==='c'){ p.vy+=U*.75*dt; p.vx*=1-1.6*dt; if(p.vy>U*.42) p.vy=U*.42; p.r+=p.vr*dt; g.save(); g.translate(p.x,p.y); g.rotate(p.r); g.scale(1,Math.cos(p.r*1.7)); g.fillRect(-p.s/2,-p.s,p.s,p.s*2); g.restore(); }
@@ -366,7 +371,7 @@ function step(dt){
   CATS.forEach(c=>{ c.sing=Math.max(0,c.sing-dt*2.3); c.bump*=Math.pow(.004,dt); c.sad=Math.max(0,c.sad-dt*.85); c.hatPop=Math.max(0,c.hatPop-dt*1.4); c.sv+=(-c.swing*70-c.sv*3)*dt; c.swing=Math.max(-.5,Math.min(.5,c.swing+c.sv*dt)); if((c.blink-=dt)<0) c.blink=rnd(2,6); });
 }
 let last=0; function loop(n){ const dt=Math.min((n-last)/1000||0,.12); last=n; for(let r=dt;r>0;r-=.03) step(Math.min(r,.03)); frame(dt); requestAnimationFrame(loop); }
-window.CAROL = { tap, songs:SONGS, catFor, get state(){return state}, get pos(){return pos}, get need(){return need()} };
+window.CAROL = { tap, songs:SONGS, catFor, get state(){return state}, get pos(){return pos}, get need(){return need()}, get want(){return catFor(note(pos)[0])} };
 resize(); go('idle'); requestAnimationFrame(loop);
 })();
 </script>
