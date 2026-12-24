@@ -1,0 +1,175 @@
+{
+  "title": "Saigon vintage shops",
+  "sub": "8 vintage and second-hand shops, best first, Dec 2026",
+  "tip": "Easy walk: Maintwo and Mayhem are close together, then the 90's and Inspirée share a street. Prices are rough. Hours can change over Christmas and New Year.",
+  "area": "Ho Chi Minh City, Vietnam",
+  "noteLabel": "Why go",
+  "home": {
+    "name": "Wink Hotel Saigon Centre",
+    "short": "Wink",
+    "ll": [
+      10.791172,
+      106.700455
+    ],
+    "addr": "75 Nguyễn Bỉnh Khiêm, Đa Kao, District 1"
+  },
+  "places": [
+    {
+      "name": "Vintage Maintwo (streetwear, sports jackets)",
+      "area": "Bến Thành",
+      "ll": [
+        10.773687,
+        106.695688
+      ],
+      "notes": [
+        "Best one for men: loads of tees, camo shorts, tracksuits, leather and windbreakers",
+        "Retro sports jackets around 470k (€15.60)",
+        "Shuts about 9pm; it's down an alley off Lý Tự Trọng"
+      ],
+      "tags": [
+        "streetwear",
+        "menswear",
+        "top pick"
+      ],
+      "addr": "156/4b Lý Tự Trọng, District 1"
+    },
+    {
+      "name": "TANCANG Vintage Compound (lots of sellers, 2 floors)",
+      "area": "Bình Thạnh",
+      "ll": [
+        10.802188,
+        106.723437
+      ],
+      "notes": [
+        "Biggest hunt: several sellers under one roof with workwear, military, sports shirts and boots",
+        "Mid to high prices, but well picked",
+        "Opens late: 1pm–9pm weekdays, 10am–9pm weekends. Gets hot at midday"
+      ],
+      "tags": [
+        "workwear",
+        "military",
+        "opens 1pm"
+      ],
+      "addr": "293/1 Ung Văn Khiêm, Bình Thạnh"
+    },
+    {
+      "name": "the 90's (tees, denim, 90s style)",
+      "area": "Bến Thành",
+      "ll": [
+        10.771437,
+        106.691687
+      ],
+      "notes": [
+        "90s tees, shirts, jeans and accessories, tidy and easy to browse",
+        "Tees around 315k (€10.40)",
+        "Shuts about 10pm; Inspirée is about 5 minutes' walk down the same street"
+      ],
+      "tags": [
+        "90s",
+        "tees",
+        "denim"
+      ],
+      "addr": "66 Lê Thị Riêng, District 1",
+      "url": "https://www.instagram.com/the90s.vn"
+    },
+    {
+      "name": "Inspirée Vintage + Poster Room",
+      "area": "Bến Thành",
+      "ll": [
+        10.770458,
+        106.68768
+      ],
+      "notes": [
+        "Vintage clothes and bags, with a room of Vietnamese propaganda posters and prints inside",
+        "Posters are reproductions on handmade dó paper",
+        "Open daily 9:30am–10:30pm"
+      ],
+      "tags": [
+        "posters",
+        "bags",
+        "open late"
+      ],
+      "addr": "121/12 Lê Thị Riêng, District 1",
+      "url": "https://inspireevintage.com/"
+    },
+    {
+      "name": "Mayhem Vintage Store (Japanese finds)",
+      "area": "Bến Thành",
+      "ll": [
+        10.773937,
+        106.698188
+      ],
+      "notes": [
+        "Second-hand picked mostly from Japan, over 2 floors; pricier than most",
+        "Tees around 395–525k (€13–€17), hats about 260k (€8.60)",
+        "Hidden: down the alley, right at the food stalls, up the white stairs. 10am–9pm"
+      ],
+      "tags": [
+        "Japan",
+        "hidden",
+        "denim"
+      ],
+      "addr": "136/1 Lê Thánh Tôn, District 1",
+      "url": "https://www.facebook.com/MayhemSG/"
+    },
+    {
+      "name": "Deeritage (vintage jewellery & watches)",
+      "area": "Tân Định",
+      "ll": [
+        10.793688,
+        106.688062
+      ],
+      "notes": [
+        "Treasure-hunt shop of old rings, brooches, tie clips and watches",
+        "They can resize rings",
+        "Open daily 9:30am–10pm; closest to Wink"
+      ],
+      "tags": [
+        "jewellery",
+        "watches",
+        "near Wink"
+      ],
+      "addr": "18/4 Trần Quý Khoách, Tân Định",
+      "url": "https://deerushouse.com/"
+    },
+    {
+      "name": "The Demor (small shop, shop cat)",
+      "area": "District 3",
+      "ll": [
+        10.785438,
+        106.679062
+      ],
+      "notes": [
+        "Small, well-picked and well-priced: workwear, knits, denim, patterned shirts",
+        "Hidden on the 3rd floor of Block A in an old apartment building",
+        "Has a cat called Whisky. 10:30am–8pm"
+      ],
+      "tags": [
+        "hidden",
+        "cheap",
+        "cat"
+      ],
+      "addr": "3rd floor, Trần Quang Diệu Apartments, District 3",
+      "url": "http://www.facebook.com/thevintagedemor"
+    },
+    {
+      "name": "Guten Tag curated vintage",
+      "area": "Thảo Điền",
+      "ll": [
+        10.804062,
+        106.729187
+      ],
+      "notes": [
+        "Mostly womenswear, bags and jewellery, plus Vietnamese designer pieces",
+        "Upstairs, above The Butter Bake",
+        "Usually shut Mondays; opens 10 or 11am"
+      ],
+      "tags": [
+        "womenswear",
+        "bags",
+        "closed Mon"
+      ],
+      "addr": "1st floor, 32A Nguyễn Bá Huân, Thảo Điền"
+    }
+  ]
+}
