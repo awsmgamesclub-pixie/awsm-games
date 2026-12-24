@@ -210,7 +210,7 @@ function go(s){
     [...$('lv').children].forEach((b,i)=>{ b.disabled=i>passed; b.className=i===level?'on':'alt'; b.setAttribute('aria-label',`Level ${i+1}, ${LEVELS[i].n} cats${i>passed?', locked':''}`); }); }
 }
 function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-c.r*U,c.glow,1); }
-function start(){ queue=[]; len=LEVELS[level].from; sleigh(); sleigh(.12); sleigh(.24); live().forEach((c,i)=>{ c.bump=.5; c.sv+=i%2?3:-3; }); playPhrase(.8); }
+function start(){ queue=[]; len=LEVELS[level].from; sleigh(); sleigh(.12); sleigh(.24); live().forEach((c,i)=>{ c.bump=.5; c.sv+=i%2?3:-3; }); playPhrase(1.1); }
 function playPhrase(delay){
   queue=[]; pos=0; go('listen'); setHud(SONGS[song].name, `Level ${level+1}: follow me…`);
   const s=SONGS[song], b=60/Math.min(s.bpm,110); let t=delay;
@@ -223,6 +223,7 @@ function playPhrase(delay){
 const turnMsg = () => setHud(SONGS[song].name, pos ? `${pos} of ${need()}` : need()===1 ? 'Your turn! Tap that cat' : `Your turn! Copy all ${need()}`);
 function tap(i){
   audio();
+  if(state==='party' && level<LEVELS.length-1){ if(canSkip()) advance(); return; }
   if(state==='idle') return start();
   if(i>=count) return;
   if(state==='party'){ meow(CATS[i].midi,0,.35,i,.7); sing(i); burst(X(CATS[i].x),Y(CATS[i].y),14); return; }
@@ -241,7 +242,7 @@ function tap(i){
 function party(){
   queue=[]; go('party'); partyStart=T; pos=GOAL;
   const s=SONGS[song]; if(level+1>passed){ passed=level+1; save(); } live().forEach(c=>{ if(!c.hat){ c.hat=true; c.hatPop=1; } });
-  setHud(level<LEVELS.length-1?`Level ${level+1} done!`:'You did it! All 5!', `Sing ${s.name}. Tap the cats to join in.`);
+  setHud(level<LEVELS.length-1?`Level ${level+1} done!`:'You did it! All 5!', level<LEVELS.length-1 ? `Tap anywhere for level ${level+2}` : `Sing ${s.name}. Tap the cats to join in.`);
   $('shout').firstChild.textContent=`${GOAL} in a row!`; $('shout').classList.add('on'); at(1.9,()=>$('shout').classList.remove('on'));
   twinkle(); for(let k=0;k<5;k++) burst(W*(k+.5)/5,H*.3,calm?6:22);
   beat=60/s.bpm; const t0=1.2; partyAt=T+t0;
@@ -271,13 +272,17 @@ $('go').onclick = () => { audio(); if(state==='idle') start(); };
 LEVELS.forEach((L,i)=>{ const b=document.createElement('button'); b.textContent=i+1; b.onclick=()=>{ audio(); setLevel(i); sleigh(); go('idle'); }; $('lv').append(b); });
 function nextUp(){ setLevel(Math.min(level+1,LEVELS.length-1)); if(count>0) sleigh(); go('idle'); }
 $('again').onclick = () => { audio(); if(state==='turn') playPhrase(.3); };
-$('swap').onclick = () => { const was=state; queue=[]; $('shout').classList.remove('on'); if(ac&&state==='party'){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } if(was==='party') nextUp(); else go('idle'); };
+function hush(){ queue=[]; $('shout').classList.remove('on'); if(ac){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } }
+/* once a level is done, any tap goes straight into the next one (short pause first, so the winning tap can't skip the party) */
+const canSkip = () => state==='party' && level<LEVELS.length-1 && T-partyStart>.8;
+function advance(){ hush(); setLevel(level+1); start(); }
+$('swap').onclick = () => { audio(); if(state==='party'){ if(level<LEVELS.length-1) return advance(); hush(); return nextUp(); } queue=[]; go('idle'); };
 $('mute').onclick = () => { audio(); muted=!muted; if(ac) master.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.02); $('mute').classList.toggle('off',muted); $('mute').setAttribute('aria-label', muted?'Turn sound on':'Turn sound off'); };
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); audio();
   const x = e.offsetX, y = e.offsetY; let best=-1, bd=LEVELS[level].r*U*1.4;
   live().forEach((c,i)=>{ const d=Math.hypot(x-X(c.x),y-Y(c.y)); if(d<bd){bd=d;best=i;} });
-  if(gate) return; if(best>=0) tap(best); else if(state==='party') burst(x,y,12);
+  if(gate) return; if(canSkip()) return advance(); if(best>=0) tap(best); else if(state==='party') burst(x,y,12);
 });
 cv.addEventListener('pointerup', audio); /* older iOS only unlocks sound on release */
 document.addEventListener('touchmove', e=>e.preventDefault(), {passive:false});
