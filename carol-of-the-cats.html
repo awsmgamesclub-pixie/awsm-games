@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#471a38">
-<title>Rob’s Carol of the Cats (WIP)</title>
+<title>The Rob Rob Christmas Cat Orchestra (WIP)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;900&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   #hud{position:absolute;left:14px;right:14px;top:0;padding-top:var(--top);text-align:center;pointer-events:none}
   #hud h1{margin-top:calc(var(--u)*.145);font-weight:900;font-size:calc(var(--u)*.096);line-height:.95;text-wrap:balance}
+  #hud h1.name{font-size:calc(var(--u)*.082);line-height:1}
   #hud p{font-weight:600;font-size:max(14px,calc(var(--u)*.04));line-height:1.25;margin:.4em auto 0;max-width:23em;color:#ffdcb8;text-wrap:balance}
   #btns{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom)*.6);display:flex;gap:8px;justify-content:center;align-items:center}
   button{font:600 max(13px,calc(var(--u)*.036))/1 Grandstander,"Trebuchet MS",sans-serif;color:#471a38;background:#ffcf5c;border:0;border-radius:99px;
@@ -159,13 +160,13 @@ const parts=[], rockets=[], flakes=Array.from({length:46},()=>({x:Math.random(),
 const at = (dt,fn,look) => queue.push({t:T+dt, fn, look:!!look});
 const need = () => ROUNDS[round];
 
-function setHud(t,m){ $('ttl').textContent=t; $('msg').textContent=m; }
+function setHud(t,m){ $('ttl').textContent=t; $('ttl').className=state==='idle'?'name':''; $('msg').textContent=m; }
 function go(s){
   state=s; stateAt=T;
   $('again').hidden = s!=='turn'; $('swap').hidden = s==='idle'; $('go').hidden = s!=='idle';
   $('swap').textContent = s==='party' ? 'Stop the party' : 'Other cats';
   if(s==='idle'){ pos=0; const n=CATS.filter(c=>c.hat).length; $('go').textContent = n ? 'One meow time!' : 'Right meow!';
-    setHud('Rob’s Carol of the Cats', n===8 ? 'All 8 sung! Fancy an encore?' : n ? `${n} of 8 carols sung. Ready for another?` : 'Copy the cats. 8 in a row starts the party!'); }
+    setHud('The Rob Rob Christmas Cat Orchestra', n===8 ? 'All 8 sung! Fancy an encore?' : n ? `${n} of 8 carols sung. Ready for another?` : 'Copy the cats. 8 in a row starts the party!'); }
 }
 function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-R*U,c.glow,1); }
 function start(i){ queue=[]; song=i; round=0; sleigh(); sleigh(.12); sleigh(.24); CATS[i].bump=1; CATS[i].sv+=5; playPhrase(.8); }
