@@ -20,6 +20,10 @@
   #hud h1{margin-top:calc(var(--u)*.145);font-weight:900;font-size:calc(var(--u)*.096);line-height:.95;text-wrap:balance}
   #hud h1.name{font-size:calc(var(--u)*.078);line-height:1}
   #hud p{font-weight:600;font-size:max(14px,calc(var(--u)*.04));line-height:1.25;margin:.4em auto 0;max-width:23em;color:#ffdcb8;text-wrap:balance}
+  #lv{display:flex;gap:7px}
+  #lv button{width:46px;height:46px;padding:4px 0 0;font-weight:900;font-size:20px}
+  #lv button:disabled{opacity:.4}
+  #lv .on{box-shadow:0 0 0 3px #fff1dc}
   #btns{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom)*.6);display:flex;gap:8px;justify-content:center;align-items:center}
   button{font:600 max(13px,calc(var(--u)*.036))/1 Grandstander,"Trebuchet MS",sans-serif;color:#471a38;background:#ffcf5c;border:0;border-radius:99px;
     min-height:44px;padding:4px 16px 0;white-space:nowrap;cursor:pointer;touch-action:manipulation}
@@ -42,9 +46,9 @@
 </head>
 <body>
 <div id="wrap">
-  <canvas id="c" aria-label="A Christmas tree with eight singing cat baubles. Keys 1 to 8 tap the cats."></canvas>
+  <canvas id="c" aria-label="A Christmas tree with singing cat baubles. "></canvas>
   <div id="hud" aria-live="polite"><h1 id="ttl"></h1><p id="msg"></p></div>
-  <div id="btns"><button id="mute" class="alt" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5q2 2.5 0 5M18.5 7q4 5 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="again" hidden>Hear it again</button><button id="swap" class="alt" hidden>Other cats</button></div>
+  <div id="btns"><button id="mute" class="alt" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5q2 2.5 0 5M18.5 7q4 5 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="again" hidden>Hear it again</button><button id="swap" class="alt" hidden>Levels</button><div id="lv" hidden></div></div>
   <button id="go">Meow, I’m ready!</button>
   <div id="shout" aria-hidden="true">8 in a row!<br>Party time</div>
 </div>
@@ -56,7 +60,7 @@ const wrap = $('wrap'), cv = $('c'), g = cv.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd = (a,b) => a + Math.random()*(b-a);
 
-/* ============ CAROLS (all traditional). "midi:beats", first 8 notes always sit on the 8 cats (C D E F G A B C) ============ */
+/* ============ CAROLS (all traditional tunes, cat names). "midi:beats", first 8 notes always sit on the 8 cats (C D E F G A B C) ============ */
 const parse = s => s.trim().split(/[\s|]+/).map(n => n.split(':').map(Number));
 const JB = '64:1 64:1 64:2 64:1 64:1 64:2 64:1 67:1 60:1.5 62:.5 64:4 65:1 65:1 65:1.5 65:.5 65:1 64:1 64:1 64:.5 64:.5 ';
 const DH = '67:1.5 65:.5 64:1 62:1 60:1 62:1 64:1 60:1 62:.5 64:.5 65:.5 62:.5 64:1.5 62:.5 60:1 59:1 60:2 ';
@@ -64,38 +68,71 @@ const GK = '65:1 65:1 65:1 67:1 65:1 65:1 60:2 62:1 60:1 62:1 64:1 65:2 65:2 ';
 const OT = '60:1 65:.75 65:.25 65:1 67:1 69:.75 69:.25 69:1.5 69:.5 67:.5 69:.5 70:1 64:1 67:1 65:1 ';
 const FN = '64:.5 62:.5 60:1.5 62:.5 64:.5 65:.5 67:2 69:.5 71:.5 72:1 71:1 69:1 67:2 69:.5 71:.5 72:1 71:1 69:1 67:1 69:1 71:1 72:1 67:1 65:1 64:2 ';
 const SONGS = [
-  {name:'O Christmas Tree', key:5, m:3, pick:1, bpm:112, n:OT+'72:1 72:.5 69:.5 74:1.5 72:.5 72:.5 70:.5 70:1.5 70:.5 70:.5 67:.5 72:1.5 70:.5 70:.5 69:.5 69:1 '+OT},
-  {name:'We Wish You a Merry Christmas', key:5, m:3, pick:1, bpm:168, n:'60:1 65:1 65:.5 67:.5 65:.5 64:.5 62:1 62:1 62:1 67:1 67:.5 69:.5 67:.5 65:.5 64:1 60:1 60:1 69:1 69:.5 70:.5 69:.5 67:.5 65:1 62:1 60:.5 60:.5 62:1 67:1 64:1 65:2 60:1 65:1 65:1 65:1 64:2 64:1 65:1 64:1 62:1 60:2 67:1 69:1 67:1 65:1 72:1 60:1 60:.5 60:.5 62:1 67:1 64:1 65:2'},
-  {name:'Jingle Bells', off:6, key:0, m:4, pick:0, bpm:190, n:JB+'64:1 62:1 62:1 64:1 62:2 67:2 '+JB+'67:1 67:1 65:1 62:1 60:4'},
-  {name:'Good King Wenceslas', key:5, m:4, pick:0, bpm:168, n:GK+GK+'72:1 70:1 69:1 67:1 69:1 67:1 65:2 62:1 60:1 62:1 64:1 65:2 65:2 60:1 60:1 62:1 64:1 65:1 65:1 67:2 72:1 70:1 69:1 67:1 65:2 70:2 65:4'},
-  {name:'Silent Night', key:0, m:3, pick:0, bpm:126, n:'67:1.5 69:.5 67:1 64:3 67:1.5 69:.5 67:1 64:3 74:2 74:1 71:3 72:2 72:1 67:3 69:2 69:1 72:1.5 71:.5 69:1 67:1.5 69:.5 67:1 64:3 69:2 69:1 72:1.5 71:.5 69:1 67:1.5 69:.5 67:1 64:3 74:2 74:1 77:1.5 74:.5 71:1 72:3 76:3 72:1.5 67:.5 64:1 67:1.5 65:.5 62:1 60:6'},
-  {name:'Deck the Halls', key:0, m:4, pick:0, bpm:172, n:DH+DH+'62:1.5 64:.5 65:1 62:1 64:1.5 65:.5 67:1 62:1 64:.5 66:.5 67:1 69:.5 71:.5 72:1 71:1 69:1 67:2 67:1.5 65:.5 64:1 62:1 60:1 62:1 64:1 60:1 69:.5 69:.5 69:.5 69:.5 67:1.5 65:.5 64:1 62:1 60:2'},
-  {name:'The First Noel', key:0, m:3, pick:1, bpm:138, n:FN+'64:.5 62:.5 60:1.5 62:.5 64:.5 65:.5 67:2 72:.5 71:.5 69:2 69:1 67:3 72:1 71:1 69:1 67:1 69:1 71:1 72:1 67:1 65:1 64:2'},
-  {name:'Joy to the World', key:0, m:4, pick:0, bpm:196, n:'72:2 71:1.5 69:.5 67:3 65:1 64:2 62:2 60:3 67:1 69:3 69:1 71:3 71:1 72:3 72:1 72:1 71:1 69:1 67:1 67:1.5 65:.5 64:1 72:1 72:1 71:1 69:1 67:1 67:1.5 65:.5 64:1 64:1 64:1 64:1 64:1 64:.5 65:.5 67:3 65:.5 64:.5 62:1 62:1 62:1 62:.5 64:.5 65:3 64:.5 62:.5 60:1 72:2 69:1 67:1.5 65:.5 64:1 65:1 64:2 62:2 60:4'}
+  {name:'O Christmas Kitty', key:5, m:3, pick:1, bpm:112, n:OT+'72:1 72:.5 69:.5 74:1.5 72:.5 72:.5 70:.5 70:1.5 70:.5 70:.5 67:.5 72:1.5 70:.5 70:.5 69:.5 69:1 '+OT},
+  {name:'We Fish You a Meowy Christmas', key:5, m:3, pick:1, bpm:168, n:'60:1 65:1 65:.5 67:.5 65:.5 64:.5 62:1 62:1 62:1 67:1 67:.5 69:.5 67:.5 65:.5 64:1 60:1 60:1 69:1 69:.5 70:.5 69:.5 67:.5 65:1 62:1 60:.5 60:.5 62:1 67:1 64:1 65:2 60:1 65:1 65:1 65:1 64:2 64:1 65:1 64:1 62:1 60:2 67:1 69:1 67:1 65:1 72:1 60:1 60:.5 60:.5 62:1 67:1 64:1 65:2'},
+  {name:'Jingle Claws', off:6, key:0, m:4, pick:0, bpm:190, n:JB+'64:1 62:1 62:1 64:1 62:2 67:2 '+JB+'67:1 67:1 65:1 62:1 60:4'},
+  {name:'Good King Whiskerslas', key:5, m:4, pick:0, bpm:168, n:GK+GK+'72:1 70:1 69:1 67:1 69:1 67:1 65:2 62:1 60:1 62:1 64:1 65:2 65:2 60:1 60:1 62:1 64:1 65:1 65:1 67:2 72:1 70:1 69:1 67:1 65:2 70:2 65:4'},
+  {name:'Silent Mice', key:0, m:3, pick:0, bpm:126, n:'67:1.5 69:.5 67:1 64:3 67:1.5 69:.5 67:1 64:3 74:2 74:1 71:3 72:2 72:1 67:3 69:2 69:1 72:1.5 71:.5 69:1 67:1.5 69:.5 67:1 64:3 69:2 69:1 72:1.5 71:.5 69:1 67:1.5 69:.5 67:1 64:3 74:2 74:1 77:1.5 74:.5 71:1 72:3 76:3 72:1.5 67:.5 64:1 67:1.5 65:.5 62:1 60:6'},
+  {name:'Deck the Paws', key:0, m:4, pick:0, bpm:172, n:DH+DH+'62:1.5 64:.5 65:1 62:1 64:1.5 65:.5 67:1 62:1 64:.5 66:.5 67:1 69:.5 71:.5 72:1 71:1 69:1 67:2 67:1.5 65:.5 64:1 62:1 60:1 62:1 64:1 60:1 69:.5 69:.5 69:.5 69:.5 67:1.5 65:.5 64:1 62:1 60:2'},
+  {name:'The First Meowel', key:0, m:3, pick:1, bpm:138, n:FN+'64:.5 62:.5 60:1.5 62:.5 64:.5 65:.5 67:2 72:.5 71:.5 69:2 69:1 67:3 72:1 71:1 69:1 67:1 69:1 71:1 72:1 67:1 65:1 64:2'},
+  {name:'Joy to the Purrld', key:0, m:4, pick:0, bpm:196, n:'72:2 71:1.5 69:.5 67:3 65:1 64:2 62:2 60:3 67:1 69:3 69:1 71:3 71:1 72:3 72:1 72:1 71:1 69:1 67:1 67:1.5 65:.5 64:1 72:1 72:1 71:1 69:1 67:1 67:1.5 65:.5 64:1 64:1 64:1 64:1 64:1 64:.5 65:.5 67:3 65:.5 64:.5 62:1 62:1 62:1 62:.5 64:.5 65:3 64:.5 62:.5 60:1 72:2 69:1 67:1.5 65:.5 64:1 65:1 64:2 62:2 60:4'}
 ];
 SONGS.forEach(s => s.n = parse(s.n));
 const SCALE = [60,62,64,65,67,69,71,72];
-const catFor = m => { let b=0; SCALE.forEach((s,i) => { if(Math.abs(s-m) < Math.abs(SCALE[b]-m)) b=i; }); return b; };
-const ROUNDS = [1,2,3,4,5,6,7,8]; /* follow me: one more note every round */
 const note = k => SONGS[song].n[(SONGS[song].off||0)+k]; /* off: start the pattern part-way in when the opening is all one note */
-
-/* ============ CATS ============ in note order (C to C), but hung in scattered spots so tunes hop around the tree instead of running along a row */
-const CATS = [
-  {n:'Ginger', a:'#ffb35c', b:'#d9651a', mark:'tabby',  mc:'#b84a0c', eye:'#2d6b3a', glow:'#ff9a3d', x:-0.265, y:0.69},
-  {n:'Soot',   a:'#5d5570', b:'#1d1828', mark:'none',   mc:'',        eye:'#f7d23e', glow:'#b9a4ff', x:0.265, y:0.69},
-  {n:'Snowy',  a:'#ffffff', b:'#c9d3e8', mark:'none',   mc:'',        eye:'#2f8fd0', glow:'#ffffff', x:-0.345, y:0.95},
-  {n:'Misty',  a:'#a9c4e8', b:'#4b6796', mark:'tabby',  mc:'#38507c', eye:'#ffe27a', glow:'#6db4ff', x:0.125, y:0.435},
-  {n:'Patch',  a:'#fff4e2', b:'#dcc3a2', mark:'calico', mc:'#e07b2a', eye:'#3f7a43', glow:'#ffe08a', x:0.345, y:0.95},
-  {n:'Mocha',  a:'#f7e3c4', b:'#cfa777', mark:'siam',   mc:'#5b3a29', eye:'#4aa8e8', glow:'#ffc9a0', x:-0.125, y:0.435},
-  {n:'Lilac',  a:'#efb6ff', b:'#a24bc9', mark:'tabby',  mc:'#8535ab', eye:'#fff0a8', glow:'#f08cff', x:0, y:0.95},
-  {n:'Ruby',   a:'#ff7d7d', b:'#bf1836', mark:'bib',    mc:'#ffe9e0', eye:'#ffe27a', glow:'#ff5a6e', x:0, y:0.69}
+const GOAL = 8;
+/* ============ LEVELS ============ n cats, r their size, at = where they hang, songs = carols to pick from, from = notes in the first round */
+const row = (y,...xs) => xs.map(x=>[x,y]);
+const LEVELS = [
+  {n:3,  r:.128, from:1, songs:[4],   at:[...row(.53,0), ...row(.89,-.23,.23)]},
+  {n:5,  r:.112, from:2, songs:[2,5], at:[...row(.55,-.15,.15), ...row(.9,-.32,0,.32)]},
+  {n:8,  r:.092, from:3, songs:[1,3], at:[...row(.435,-.125,.125), ...row(.69,-.265,0,.265), ...row(.95,-.345,0,.345)]},
+  {n:11, r:.079, from:3, songs:[0,6], at:[...row(.385,-.1,.1), ...row(.585,-.17,.17), ...row(.785,-.28,0,.28), ...row(.985,-.39,-.13,.13,.39)]},
+  {n:15, r:.07,  from:4, songs:[7],   at:[...row(.31,0), ...row(.485,-.105,.105), ...row(.66,-.21,0,.21), ...row(.83,-.31,-.105,.105,.31), ...row(1.0,-.4,-.2,0,.2,.4)]}
 ];
-CATS.forEach(c => Object.assign(c, {sing:0, bump:0, sad:0, swing:0, sv:0, blink:rnd(1,5), hat:false, hatPop:0}));
-const R = .092;
+/* ============ CATS ============ the first 3 are in level 1, then more join */
+const CATS = [
+  {n:'Ginger', a:'#ffb35c', b:'#d9651a', mark:'tabby',  mc:'#b84a0c', eye:'#2d6b3a', glow:'#ff9a3d'},
+  {n:'Snowy',  a:'#ffffff', b:'#c9d3e8', mark:'none',   mc:'',        eye:'#2f8fd0', glow:'#ffffff'},
+  {n:'Soot',   a:'#5d5570', b:'#1d1828', mark:'none',   mc:'',        eye:'#f7d23e', glow:'#b9a4ff', dk:1},
+  {n:'Patch',  a:'#fff4e2', b:'#dcc3a2', mark:'calico', mc:'#e07b2a', eye:'#3f7a43', glow:'#ffe08a'},
+  {n:'Ruby',   a:'#ff7d7d', b:'#bf1836', mark:'bib',    mc:'#ffe9e0', eye:'#ffe27a', glow:'#ff5a6e'},
+  {n:'Misty',  a:'#a9c4e8', b:'#4b6796', mark:'tabby',  mc:'#38507c', eye:'#ffe27a', glow:'#6db4ff'},
+  {n:'Mocha',  a:'#f7e3c4', b:'#cfa777', mark:'siam',   mc:'#5b3a29', eye:'#4aa8e8', glow:'#ffc9a0'},
+  {n:'Lilac',  a:'#efb6ff', b:'#a24bc9', mark:'tabby',  mc:'#8535ab', eye:'#fff0a8', glow:'#f08cff'},
+  {n:'Tux',    a:'#4d475c', b:'#17131f', mark:'bib',    mc:'#ffffff', eye:'#7ee0a8', glow:'#cfd6ff'},
+  {n:'Honey',  a:'#ffe98a', b:'#dd9d14', mark:'none',   mc:'',        eye:'#8a4b12', glow:'#ffe34d'},
+  {n:'Minty',  a:'#c9ffe4', b:'#5cc79b', mark:'tabby',  mc:'#2f9a70', eye:'#c2347a', glow:'#8dffc8'},
+  {n:'Cobalt', a:'#8ea6ff', b:'#2b3fc9', mark:'bib',    mc:'#e6ecff', eye:'#ffe27a', glow:'#7f9bff'},
+  {n:'Rosie',  a:'#ffd9e6', b:'#ef87ab', mark:'siam',   mc:'#b8326a', eye:'#fff0a8', glow:'#ff9ac0'},
+  {n:'Cocoa',  a:'#b98563', b:'#5a3420', mark:'tabby',  mc:'#3d2114', eye:'#a8e06a', glow:'#ffb98a', dk:1},
+  {n:'Smoke',  a:'#e2e2ea', b:'#8b8b9c', mark:'calico', mc:'#6b6b80', eye:'#ff9a3d', glow:'#dfe6ff'}
+];
+CATS.forEach(c => Object.assign(c, {sing:0, bump:0, sad:0, swing:0, sv:0, blink:rnd(1,5), hat:false, hatPop:0, x:0, y:.6, r:0, tx:0, ty:.6, tr:0, midi:60}));
 
-const KEY = 'awsm_carol_cats';
-try{ (JSON.parse(localStorage.getItem(KEY))||[]).forEach(i => { if(CATS[i]) CATS[i].hat = true; }); }catch(e){}
-const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(CATS.flatMap((c,i)=>c.hat?[i]:[]))); }catch(e){} };
+const KEY = 'awsm_cat_orchestra';
+let passed=0; try{ passed=Math.min(LEVELS.length,Math.max(0,parseInt(localStorage.getItem(KEY))||0)); }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, passed); }catch(e){} };
+let level=Math.min(passed,LEVELS.length-1), song=4, count=3, pattern=[], lastSong=-1;
+const live = () => CATS.slice(0,count);
+/* hang this level's cats, pick a carol, and choose who sings what so the pattern hops around */
+function setLevel(l){
+  level=l; const L=LEVELS[l]; count=L.n;
+  const pool=L.songs.filter(i=>i!==lastSong); song=(pool.length?pool:L.songs)[Math.random()*(pool.length||L.songs.length)|0]; lastSong=song;
+  CATS.forEach((c,i)=>{ if(i<count){ [c.tx,c.ty]=L.at[i]; if(c.r<.01){ c.x=c.tx; c.y=c.ty; } c.tr=L.r; } else c.tr=0; c.hat = passed>0 && i<LEVELS[passed-1].n; });
+  const tune=Array.from({length:GOAL},(_,k)=>note(k)[0]), used=[...new Set(tune)], rest=SCALE.filter(m=>!used.includes(m));
+  const notes=[...used,...rest].slice(0,count); /* past 8 cats, some share a note: same sound, different cat */
+  for(let k=0;notes.length<count;k++) notes.push(k<used.length?used[k]:SCALE[k%8]);
+  let best=null;
+  for(let t=0;t<400;t++){
+    const a=notes.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; }
+    const pat=tune.map(m=>{ const o=a.flatMap((v,i)=>v===m?[i]:[]); return o[Math.random()*o.length|0]; }); let sc=0, pv=null;
+    for(let k=1;k<GOAL;k++){ const p=L.at[pat[k-1]], q=L.at[pat[k]], dx=q[0]-p[0], dy=q[1]-p[1], d=Math.hypot(dx,dy); if(!d) continue; sc+=d; if(pv&&(dx*pv[0]+dy*pv[1])/d>.6) sc-=.5; pv=[dx/d,dy/d]; }
+    if(!best||sc>best.sc) best={sc,a,pat};
+  }
+  best.a.forEach((m,i)=>CATS[i].midi=m); pattern=best.pat;
+}
+const singer = m => { let b=[], bd=99; live().forEach((c,i)=>{ const d=Math.abs(c.midi-m); if(d<bd){bd=d;b=[i];} else if(d===bd) b.push(i); }); return b[Math.random()*b.length|0]; };
 
 /* ============ LAYOUT: always portrait. A phone held sideways gets the stage turned to match the phone, no rotate screen; a wide computer screen gets a centred column. ============ */
 let W=0, H=0, U=0, OY=0, TOP=0, DPR=1, bg, treeC;
@@ -158,59 +195,61 @@ function twinkle(){ if(!ac) return; [84,88,91,96].forEach((m,i)=>tone('sine',hz(
 function kick(when){ const t=ac.currentTime+Math.max(0,when), o=tone('sine',150,t,.6,.004,.24); o.frequency.exponentialRampToValueAtTime(46,t+.12); tone('triangle',95,t,.18,.003,.1); }
 
 /* ============ GAME ============ */
-let T=0, gate=true, state='idle', song=0, round=0, pos=0, queue=[], stateAt=0, partyAt=0, beat=.4, partyMix=0, dim=0, partyStart=0;
+let T=0, gate=true, state='idle', len=1, pos=0, queue=[], stateAt=0, partyAt=0, beat=.4, partyMix=0, dim=0, partyStart=0;
 const parts=[], rockets=[], flakes=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,1.4)}));
 const at = (dt,fn,look) => queue.push({t:T+dt, fn, look:!!look});
-const need = () => ROUNDS[round];
+const need = () => len;
 
 function setHud(t,m){ $('ttl').textContent=t; $('ttl').className=state==='idle'?'name':''; $('msg').textContent=m; }
-function go(s, pick){
-  state=s; gate = s==='idle' && !pick; /* gate: start screen with the big button. pick: browsing for another cat */ stateAt=T;
-  $('again').hidden = s!=='turn'; $('swap').hidden = s==='idle'; $('go').hidden = !gate;
-  $('swap').textContent = s==='party' ? 'Stop the party' : 'Other cats';
-  if(s==='idle'){ pos=0; const n=CATS.filter(c=>c.hat).length;
-    setHud('The Rob Rob Christmas Cat Orchestra', pick ? 'Tap a cat to pick its carol' : n===8 ? 'All 8 sung! Fancy an encore?' : n ? `${n} of 8 carols sung. Ready for another?` : 'Copy the cats. 8 in a row starts the party!'); }
+function go(s){
+  state=s; gate = s==='idle'; /* gate: start screen with the big button and the level picker */
+  $('again').hidden = s!=='turn'; $('swap').hidden = gate; $('go').hidden = !gate; $('lv').hidden = !gate;
+  $('swap').textContent = s!=='party' ? 'Levels' : level<LEVELS.length-1 ? 'Next level' : 'Stop the party';
+  if(gate){ pos=0;
+    setHud('The Rob Rob Christmas Cat Orchestra', `Level ${level+1} of ${LEVELS.length}: ${count} cats`);
+    [...$('lv').children].forEach((b,i)=>{ b.disabled=i>passed; b.className=i===level?'on':'alt'; b.setAttribute('aria-label',`Level ${i+1}, ${LEVELS[i].n} cats${i>passed?', locked':''}`); }); }
 }
-function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-R*U,c.glow,1); }
-function start(i){ queue=[]; song=i; round=0; sleigh(); sleigh(.12); sleigh(.24); CATS[i].bump=1; CATS[i].sv+=5; playPhrase(.8); }
+function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-c.r*U,c.glow,1); }
+function start(){ queue=[]; len=LEVELS[level].from; sleigh(); sleigh(.12); sleigh(.24); live().forEach((c,i)=>{ c.bump=.5; c.sv+=i%2?3:-3; }); playPhrase(.8); }
 function playPhrase(delay){
-  queue=[]; pos=0; go('listen'); setHud(SONGS[song].name, 'Follow me…');
-  const s=SONGS[song], b=60/Math.min(s.bpm,150); let t=delay;
+  queue=[]; pos=0; go('listen'); setHud(SONGS[song].name, `Level ${level+1}: follow me…`);
+  const s=SONGS[song], b=60/Math.min(s.bpm,150)/(1+level*.05); let t=delay;
   for(let k=0;k<need();k++){
-    const [m,d]=note(k), len=Math.min(Math.max(d*b,.34),1), ci=catFor(m);
-    at(t, w=>meow(m,w,len*.85,ci), true); at(t, ()=>sing(ci)); t+=len+.03;
+    const [m,d]=note(k), hold=Math.min(Math.max(d*b,.34),1), ci=pattern[k];
+    at(t, w=>meow(m,w,hold*.85,ci), true); at(t, ()=>sing(ci)); t+=hold+.03;
   }
   at(t+.12, ()=>{ go('turn'); turnMsg(); });
 }
 const turnMsg = () => setHud(SONGS[song].name, pos ? `${pos} of ${need()}` : need()===1 ? 'Your turn! Tap that cat' : `Your turn! Copy all ${need()}`);
 function tap(i){
   audio();
-  if(state==='idle') return start(i);
-  if(state==='party'){ meow(SCALE[i],0,.35,i,.7); sing(i); burst(X(CATS[i].x),Y(CATS[i].y),14); return; }
+  if(state==='idle') return start();
+  if(i>=count) return;
+  if(state==='party'){ meow(CATS[i].midi,0,.35,i,.7); sing(i); burst(X(CATS[i].x),Y(CATS[i].y),14); return; }
   if(state!=='turn') return;
-  const want=catFor(note(pos)[0]);
+  const want=pattern[pos];
   if(i!==want){
-    badCat(); CATS[i].sad=1; CATS.forEach(c=>{c.sad=Math.max(c.sad,.6); c.sv+=rnd(-4,4);}); pos=0; go('miss');
+    badCat(); CATS[i].sad=1; live().forEach(c=>{c.sad=Math.max(c.sad,.6); c.sv+=rnd(-4,4);}); pos=0; go('miss');
     setHud(SONGS[song].name,'Hiss! Wrong cat. Watch again.'); at(1.3,()=>playPhrase(.35)); return;
   }
-  meow(SCALE[i],0,.42,i); sing(i); pos++; turnMsg();
+  meow(CATS[i].midi,0,.42,i); sing(i); pos++; turnMsg();
   if(pos>=need()){
-    if(round===ROUNDS.length-1){ go('won'); setHud(SONGS[song].name,'8 in a row!'); at(.6,party); }
-    else{ go('won'); setHud(SONGS[song].name,['Purrfect!','Pawsome!','Keep going!','Halfway!','Clever cat!','Two to go!','Last one!'][round]); at(.3,twinkle); at(.85,()=>{ round++; playPhrase(.25); }); }
+    if(len===GOAL){ go('won'); setHud(SONGS[song].name,'8 in a row!'); at(.6,party); }
+    else{ go('won'); setHud(SONGS[song].name,['Purrfect!','Pawsome!','Keep going!','Halfway!','Clever cat!','Two to go!','Last one!'][len-1]); at(.3,twinkle); at(.85,()=>{ len++; playPhrase(.25); }); }
   }
 }
 function party(){
   queue=[]; go('party'); partyStart=T; pos=8;
-  const s=SONGS[song], c=CATS[song]; if(!c.hat){ c.hat=true; c.hatPop=1; save(); }
-  setHud('Christmas party!', `Everybody sing ${s.name}. Tap the cats to join in.`);
+  const s=SONGS[song]; if(level+1>passed){ passed=level+1; save(); } live().forEach(c=>{ if(!c.hat){ c.hat=true; c.hatPop=1; } });
+  setHud(level<LEVELS.length-1?`Level ${level+1} done!`:'You did it! All 5!', `Sing ${s.name}. Tap the cats to join in.`);
   $('shout').classList.add('on'); at(1.9,()=>$('shout').classList.remove('on'));
   twinkle(); for(let k=0;k<5;k++) burst(W*(k+.5)/5,H*.3,calm?6:22);
   beat=60/s.bpm; const t0=1.2; partyAt=T+t0;
   let b=0; const total=s.n.reduce((a,n)=>a+n[1],0), bars=Math.ceil((total-s.pick)/s.m)+(s.pick?1:0), W8=Array.from({length:bars+1},()=>[0,0,0]);
   const CH=[[0,4,7],[5,9,0],[7,11,2]], barOf = x => s.pick ? Math.floor((x-s.pick)/s.m)+1 : Math.floor(x/s.m);
   s.n.forEach(([m,d]) => {
-    const ci=catFor(m), when=t0+b*beat, len=d*beat;
-    at(when, w=>meow(m,w,len*.9,ci,.95), true); at(when, ()=>sing(ci));
+    const ci=singer(m), when=t0+b*beat, hold=d*beat;
+    at(when, w=>meow(m,w,hold*.9,ci,.95), true); at(when, ()=>sing(ci));
     const pc=((m-s.key)%12+12)%12, bar=barOf(b), on=((b-s.pick)%s.m+s.m)%s.m===0;
     CH.forEach((ch,j)=>{ if(ch.includes(pc)) W8[bar][j]+=d+(on?.6:0); }); b+=d;
   });
@@ -226,23 +265,23 @@ function party(){
   }
   const end=t0+total*beat;
   at(end, ()=>{ twinkle(); for(let k=0;k<6;k++){ burst(W*(k+.5)/6,H*.25,calm?5:20); rocket(); } });
-  at(end+2.6, ()=>go('idle'));
+  at(end+2.6, nextUp);
 }
-/* Let's go: picks a carol you haven't sung yet (Jingle Bells first). Tapping a cat still picks that cat's carol. */
-$('go').onclick = () => { audio(); if(state!=='idle') return; const left=CATS.flatMap((c,i)=>c.hat?[]:[i]);
-  start(left.length===8 ? 2 : left.length ? left[Math.random()*left.length|0] : Math.random()*8|0); };
+$('go').onclick = () => { audio(); if(state==='idle') start(); };
+LEVELS.forEach((L,i)=>{ const b=document.createElement('button'); b.textContent=i+1; b.onclick=()=>{ audio(); setLevel(i); sleigh(); go('idle'); }; $('lv').append(b); });
+function nextUp(){ setLevel(Math.min(level+1,LEVELS.length-1)); if(count>0) sleigh(); go('idle'); }
 $('again').onclick = () => { audio(); if(state==='turn') playPhrase(.3); };
-$('swap').onclick = () => { const pick=state!=='party'; queue=[]; $('shout').classList.remove('on'); if(ac&&state==='party'){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } go('idle',pick); };
+$('swap').onclick = () => { const was=state; queue=[]; $('shout').classList.remove('on'); if(ac&&state==='party'){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } if(was==='party') nextUp(); else go('idle'); };
 $('mute').onclick = () => { audio(); muted=!muted; if(ac) master.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.02); $('mute').classList.toggle('off',muted); $('mute').setAttribute('aria-label', muted?'Turn sound on':'Turn sound off'); };
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); audio();
-  const x = e.offsetX, y = e.offsetY; let best=-1, bd=U*.128;
-  CATS.forEach((c,i)=>{ const d=Math.hypot(x-X(c.x),y-Y(c.y)); if(d<bd){bd=d;best=i;} });
-  if(best>=0) tap(best); else if(state==='party') burst(x,y,12);
+  const x = e.offsetX, y = e.offsetY; let best=-1, bd=LEVELS[level].r*U*1.4;
+  live().forEach((c,i)=>{ const d=Math.hypot(x-X(c.x),y-Y(c.y)); if(d<bd){bd=d;best=i;} });
+  if(gate) return; if(best>=0) tap(best); else if(state==='party') burst(x,y,12);
 });
 cv.addEventListener('pointerup', audio); /* older iOS only unlocks sound on release */
 document.addEventListener('touchmove', e=>e.preventDefault(), {passive:false});
-addEventListener('keydown', e => { if(!e.repeat && e.key>='1' && e.key<='8') tap(+e.key-1); });
+addEventListener('keydown', e => { if(!e.repeat && e.key>='1' && e.key<='9' && !gate) tap(+e.key-1); });
 
 /* ============ PARTICLES ============ */
 const CONF=['#ffcf5c','#ff5a6e','#6db4ff','#f08cff','#7ee0a8','#fff1dc'];
@@ -296,21 +335,21 @@ function face(c,r,sg,sad,blink){
   if(c.mark==='bib'){ g.beginPath(); g.ellipse(0,r*.66,r*.58,r*.52,0,0,TAU); g.fill(); g.beginPath(); g.moveTo(0,-r*.7); g.lineTo(r*.2,r*.3); g.lineTo(-r*.2,r*.3); g.fill(); }
   g.restore();
   /* eyes */
-  const line=c.n==='Soot'?'#fff1dc':'#2a1420'; g.strokeStyle=line; g.lineCap='round'; g.lineWidth=r*.09;
+  const line=c.dk?'#fff1dc':'#2a1420'; g.strokeStyle=line; g.lineCap='round'; g.lineWidth=r*.09;
   [-1,1].forEach(s=>{ const ex=s*r*.4, ey=-r*.08;
     if(sg>.12){ g.beginPath(); g.arc(ex,ey+r*.09,r*.18,Math.PI*1.1,Math.PI*1.9); g.stroke(); }
     else if(blink){ g.beginPath(); g.moveTo(ex-r*.17,ey); g.lineTo(ex+r*.17,ey); g.stroke(); }
     else { g.fillStyle='#fff'; g.beginPath(); g.ellipse(ex,ey,r*.23,r*.25,0,0,TAU); g.fill(); g.fillStyle=c.eye; g.beginPath(); g.ellipse(ex,ey,r*.2,r*.22,0,0,TAU); g.fill(); g.fillStyle='#150a12'; g.beginPath(); g.ellipse(ex,ey,r*(sad>.2?.05:.1),r*.18,0,0,TAU); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.arc(ex-r*.06,ey-r*.09,r*.05,0,TAU); g.fill(); }
   });
   g.fillStyle='#ff7f95'; g.beginPath(); g.moveTo(-r*.1,r*.2); g.lineTo(r*.1,r*.2); g.lineTo(0,r*.32); g.fill();
-  const ml=c.mark==='siam'||c.n==='Soot'?'#fff1dc':'#2a1420'; g.strokeStyle=ml;
+  const ml=c.mark==='siam'||c.dk?'#fff1dc':'#2a1420'; g.strokeStyle=ml;
   if(sg>.12){ g.fillStyle='#6b1230'; g.beginPath(); g.ellipse(0,r*.56,r*(.15+.06*sg),r*(.1+.2*sg),0,0,TAU); g.fill(); g.fillStyle='#ff7f95'; g.beginPath(); g.ellipse(0,r*(.6+.09*sg),r*.11,r*.09*sg,0,0,TAU); g.fill(); }
   else { g.lineWidth=r*.065; g.beginPath(); if(sad>.2) g.arc(0,r*.62,r*.17,Math.PI*1.15,Math.PI*1.85); else { g.arc(-r*.12,r*.35,r*.12,.1,Math.PI*.9); g.moveTo(r*.24,r*.36); g.arc(r*.12,r*.35,r*.12,.1,Math.PI*.9); } g.stroke(); }
   g.strokeStyle='rgba(255,255,255,.75)'; g.lineWidth=r*.035; [-1,1].forEach(s=>[-.04,.1].forEach(q=>{ g.beginPath(); g.moveTo(s*r*.55,r*(.33+q)); g.lineTo(s*r*1.16,r*(.25+q*2.4)); g.stroke(); }));
 }
 function drawBauble(c,i,pm){
-  const x=X(c.x), y=Y(c.y), top=y-R*U*1.45, idle=state==='idle', dance=pm*Math.sin((T-partyAt)*Math.PI/beat+i)*.2;
-  const r=R*U*(1+.17*c.bump+(idle?.025*Math.sin(T*2.6-i*.8):0));
+  const x=X(c.x), y=Y(c.y), top=y-c.r*U*1.45, idle=state==='idle', dance=pm*Math.sin((T-partyAt)*Math.PI/beat+i)*.2;
+  if(c.r<.004) return; const r=c.r*U*(1+.17*c.bump+(idle?.025*Math.sin(T*2.6-i*.8):0));
   if(c.sing>.02){ const q=g.createRadialGradient(x,y,r*.7,x,y,r*2.5); q.addColorStop(0,c.glow); q.addColorStop(1,'rgba(255,255,255,0)'); g.globalAlpha=.85*c.sing; g.fillStyle=q; g.beginPath(); g.arc(x,y,r*2.5,0,TAU); g.fill(); g.globalAlpha=1; }
   g.save(); g.translate(x,top); g.rotate(c.swing+dance); g.translate(0,y-top);
   g.strokeStyle='#ffcf5c'; g.lineWidth=U*.004; g.beginPath(); g.arc(0,-r*1.32,r*.16,0,TAU); g.stroke();
@@ -377,11 +416,11 @@ function frame(dt){
 function step(dt){
   T+=dt;
   for(let i=0;i<queue.length;i++){ const e=queue[i]; if(e.t<=T+(e.look?.1:0)){ queue.splice(i--,1); const q=queue; e.fn(e.t-T); if(q!==queue) i=-1; } }
-  CATS.forEach(c=>{ c.sing=Math.max(0,c.sing-dt*2.3); c.bump*=Math.pow(.004,dt); c.sad=Math.max(0,c.sad-dt*.85); c.hatPop=Math.max(0,c.hatPop-dt*1.4); c.sv+=(-c.swing*70-c.sv*3)*dt; c.swing=Math.max(-.5,Math.min(.5,c.swing+c.sv*dt)); if((c.blink-=dt)<0) c.blink=rnd(2,6); });
+  const mv=1-Math.pow(.004,dt); CATS.forEach(c=>{ c.x+=(c.tx-c.x)*mv; c.y+=(c.ty-c.y)*mv; c.r+=(c.tr-c.r)*mv; c.sing=Math.max(0,c.sing-dt*2.3); c.bump*=Math.pow(.004,dt); c.sad=Math.max(0,c.sad-dt*.85); c.hatPop=Math.max(0,c.hatPop-dt*1.4); c.sv+=(-c.swing*70-c.sv*3)*dt; c.swing=Math.max(-.5,Math.min(.5,c.swing+c.sv*dt)); if((c.blink-=dt)<0) c.blink=rnd(2,6); });
 }
 let last=0; function loop(n){ const dt=Math.min((n-last)/1000||0,.12); last=n; for(let r=dt;r>0;r-=.03) step(Math.min(r,.03)); frame(dt); requestAnimationFrame(loop); }
-window.CAROL = { tap, songs:SONGS, catFor, get state(){return state}, get pos(){return pos}, get need(){return need()}, get want(){return catFor(note(pos)[0])} };
-resize(); go('idle'); requestAnimationFrame(loop);
+window.CAROL = { tap, cats:CATS, get pattern(){return pattern}, get level(){return level+1}, get count(){return count}, get state(){return state}, get pos(){return pos}, get need(){return need()}, get want(){return pattern[pos]} };
+setLevel(level); resize(); go('idle'); requestAnimationFrame(loop);
 })();
 </script>
 </body>
