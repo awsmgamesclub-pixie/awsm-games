@@ -22,6 +22,9 @@
   #hud p{font-weight:600;font-size:max(14px,calc(var(--u)*.04));line-height:1.25;margin:.4em auto 0;max-width:23em;color:#ffdcb8;text-wrap:balance}
   #lv{display:flex;gap:7px}
   #lv button{width:46px;height:46px;padding:4px 0 0;font-weight:900;font-size:20px}
+  .six{padding-left:52px}
+  .six #lv{gap:5px}
+  .six #lv button{width:42px;min-height:44px;height:44px;font-size:18px}
   #lv button:disabled{opacity:.4}
   #lv .on{box-shadow:0 0 0 3px #fff1dc}
   #btns{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom)*.6);display:flex;gap:8px;justify-content:center;align-items:center}
@@ -79,8 +82,8 @@ const SONGS = [
 ];
 SONGS.forEach(s => s.n = parse(s.n));
 const SCALE = [60,62,64,65,67,69,71,72];
-const note = k => SONGS[song].n[(SONGS[song].off||0)+k]; /* off: start the pattern part-way in when the opening is all one note */
-let GOAL = 3; /* longest pattern in this level, set from max below. Never more than 5 */
+const note = k => { const n=SONGS[song].n; return n[((SONGS[song].off||0)+k)%n.length]; }; /* off: start the pattern part-way in when the opening is all one note */
+let GOAL = 3; /* longest pattern in this level, set from max below. 5 is the most in the main levels, encore levels go on past that */
 /* ============ LEVELS ============ n cats, r their size, at = where they hang, songs = carols to pick from, from = notes in the first round, max = notes in the last */
 const row = (y,...xs) => xs.map(x=>[x,y]);
 const LEVELS = [
@@ -111,16 +114,20 @@ const CATS = [
 CATS.forEach(c => Object.assign(c, {sing:0, bump:0, sad:0, swing:0, sv:0, blink:rnd(1,5), hat:false, hatPop:0, x:0, y:.6, r:0, tx:0, ty:.6, tr:0, midi:60}));
 
 const KEY = 'awsm_cat_orchestra';
-let passed=0; try{ passed=Math.min(LEVELS.length,Math.max(0,parseInt(localStorage.getItem(KEY))||0)); }catch(e){}
+/* after the main levels it keeps going for as long as you can: level 6 is 6 notes, level 7 is 7 notes... */
+const MAIN = LEVELS.length, ALL = SONGS.map((_,i)=>i);
+const lvl = l => l<MAIN ? LEVELS[l] : {...LEVELS[MAIN-1], from:Math.max(1,l-2), max:l+1, songs:ALL};
+let passed=0; try{ passed=Math.min(998,Math.max(0,parseInt(localStorage.getItem(KEY))||0)); }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, passed); }catch(e){} };
-let level=Math.min(passed,LEVELS.length-1), song=4, count=3, pattern=[], lastSong=-1;
+let level=passed, song=4, count=3, pattern=[], lastSong=-1;
 const live = () => CATS.slice(0,count);
 /* hang this level's cats, pick a carol, and choose who sings what so the pattern hops around */
+const catPitch = m => SCALE.reduce((b,v,i)=>Math.abs(v-m)<Math.abs(SCALE[b]-m)?i:b,0); /* nearest note a cat can hold */
 function setLevel(l){
-  level=l; const L=LEVELS[l]; count=L.n; GOAL=L.max;
+  level=l; const L=lvl(l); count=L.n; GOAL=L.max;
   const pool=L.songs.filter(i=>i!==lastSong); song=(pool.length?pool:L.songs)[Math.random()*(pool.length||L.songs.length)|0]; lastSong=song;
-  CATS.forEach((c,i)=>{ if(i<count){ [c.tx,c.ty]=L.at[i]; if(c.r<.01){ c.x=c.tx; c.y=c.ty; } c.tr=L.r; } else c.tr=0; c.hat = passed>0 && i<LEVELS[passed-1].n; });
-  const tune=Array.from({length:GOAL},(_,k)=>note(k)[0]), used=[...new Set(tune)], rest=SCALE.filter(m=>!used.includes(m));
+  CATS.forEach((c,i)=>{ if(i<count){ [c.tx,c.ty]=L.at[i]; if(c.r<.01){ c.x=c.tx; c.y=c.ty; } c.tr=L.r; } else c.tr=0; c.hat = passed>0 && i<lvl(passed-1).n; });
+  const tune=Array.from({length:GOAL},(_,k)=>SCALE[catPitch(note(k)[0])]), used=[...new Set(tune)], rest=SCALE.filter(m=>!used.includes(m));
   const notes=[...used,...rest].slice(0,count); /* past 8 cats, some share a note: same sound, different cat */
   for(let k=0;notes.length<count;k++) notes.push(k<used.length?used[k]:SCALE[k%8]);
   let best=null;
@@ -204,13 +211,14 @@ function setHud(t,m){ $('ttl').textContent=t; $('ttl').className=state==='idle'?
 function go(s){
   state=s; gate = s==='idle'; /* gate: start screen with the big button and the level picker */
   $('again').hidden = s!=='turn'; $('swap').hidden = gate; $('go').hidden = !gate; $('lv').hidden = !gate;
-  $('swap').textContent = s!=='party' ? 'Levels' : level<LEVELS.length-1 ? 'Next level' : 'Stop the party';
+  $('swap').textContent = s!=='party' ? 'Levels' : level<MAIN-1 ? 'Next level' : 'Stop here';
   if(gate){ pos=0;
-    setHud('The Rob Rob Christmas Cat Orchestra', `Level ${level+1} of ${LEVELS.length}: ${count} cats`);
-    [...$('lv').children].forEach((b,i)=>{ b.disabled=i>passed; b.className=i===level?'on':'alt'; b.setAttribute('aria-label',`Level ${i+1}, ${LEVELS[i].n} cats${i>passed?', locked':''}`); }); }
+    setHud('The Rob Rob Christmas Cat Orchestra', level<MAIN ? `Level ${level+1} of ${MAIN}: ${count} cats` : `Level ${level+1}: can you copy ${GOAL} in a row?`);
+    const chips=[...$('lv').children], more=chips[MAIN]; more.hidden=passed<MAIN; more.textContent=Math.max(level,passed,MAIN)+1; $('btns').classList.toggle('six',passed>=MAIN);
+    chips.forEach((b,i)=>{ b.disabled=i>passed; b.className=i===Math.min(level,MAIN)?'on':'alt'; b.setAttribute('aria-label',i===MAIN?`Keep going, level ${b.textContent}`:`Level ${i+1}, ${LEVELS[i].n} cats${i>passed?', locked':''}`); }); }
 }
 function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-c.r*U,c.glow,1); }
-function start(){ queue=[]; len=LEVELS[level].from; sleigh(); sleigh(.12); sleigh(.24); live().forEach((c,i)=>{ c.bump=.5; c.sv+=i%2?3:-3; }); playPhrase(1.1); }
+function start(){ queue=[]; len=lvl(level).from; sleigh(); sleigh(.12); sleigh(.24); live().forEach((c,i)=>{ c.bump=.5; c.sv+=i%2?3:-3; }); playPhrase(1.1); }
 function playPhrase(delay){
   queue=[]; pos=0; go('listen'); setHud(SONGS[song].name, `Level ${level+1}: follow me…`);
   const s=SONGS[song], b=60/Math.min(s.bpm,110); let t=delay;
@@ -223,7 +231,7 @@ function playPhrase(delay){
 const turnMsg = () => setHud(SONGS[song].name, pos ? `${pos} of ${need()}` : need()===1 ? 'Your turn! Tap that cat' : `Your turn! Copy all ${need()}`);
 function tap(i){
   audio();
-  if(state==='party' && level<LEVELS.length-1){ if(canSkip()) advance(); return; }
+  if(state==='party'){ if(canSkip()) advance(); return; }
   if(state==='idle') return start();
   if(i>=count) return;
   if(state==='party'){ meow(CATS[i].midi,0,.35,i,.7); sing(i); burst(X(CATS[i].x),Y(CATS[i].y),14); return; }
@@ -233,16 +241,16 @@ function tap(i){
     badCat(); CATS[i].sad=1; live().forEach(c=>{c.sad=Math.max(c.sad,.6); c.sv+=rnd(-4,4);}); pos=0; go('miss');
     setHud(SONGS[song].name,'Hiss! Wrong cat. Watch again.'); at(1.3,()=>playPhrase(.35)); return;
   }
-  meow(CATS[i].midi,0,.42,i); sing(i); pos++; turnMsg();
+  meow(note(pos)[0],0,.42,i); sing(i); pos++; turnMsg();
   if(pos>=need()){
     if(len===GOAL){ go('won'); setHud(SONGS[song].name,`${GOAL} in a row!`); at(.6,party); }
-    else{ go('won'); setHud(SONGS[song].name,len===GOAL-1 ? 'Last one!' : ['Purrfect!','Pawsome!','Clever cat!'][len-1]); at(.3,twinkle); at(.85,()=>{ len++; playPhrase(.25); }); }
+    else{ go('won'); setHud(SONGS[song].name,len===GOAL-1 ? 'Last one!' : ['Purrfect!','Pawsome!','Clever cat!','Keep going!','Unbelievapurr!'][(len-1)%5]); at(.3,twinkle); at(.85,()=>{ len++; playPhrase(.25); }); }
   }
 }
 function party(){
   queue=[]; go('party'); partyStart=T; pos=GOAL;
   const s=SONGS[song]; if(level+1>passed){ passed=level+1; save(); } live().forEach(c=>{ if(!c.hat){ c.hat=true; c.hatPop=1; } });
-  setHud(level<LEVELS.length-1?`Level ${level+1} done!`:'You did it! All 5!', level<LEVELS.length-1 ? `Tap anywhere for level ${level+2}` : `Sing ${s.name}. Tap the cats to join in.`);
+  setHud(level===MAIN-1?'You did it! All 5!':`Level ${level+1} done!`, level===MAIN-1 ? 'Up for a challenge? Tap to keep going' : `Tap anywhere for level ${level+2}`);
   $('shout').firstChild.textContent=`${GOAL} in a row!`; $('shout').classList.add('on'); at(1.9,()=>$('shout').classList.remove('on'));
   twinkle(); for(let k=0;k<5;k++) burst(W*(k+.5)/5,H*.3,calm?6:22);
   beat=60/s.bpm; const t0=1.2; partyAt=T+t0;
@@ -269,18 +277,18 @@ function party(){
   at(end+2.6, nextUp);
 }
 $('go').onclick = () => { audio(); if(state==='idle') start(); };
-LEVELS.forEach((L,i)=>{ const b=document.createElement('button'); b.textContent=i+1; b.onclick=()=>{ audio(); setLevel(i); sleigh(); go('idle'); }; $('lv').append(b); });
-function nextUp(){ setLevel(Math.min(level+1,LEVELS.length-1)); if(count>0) sleigh(); go('idle'); }
+[...LEVELS,0].forEach((L,i)=>{ const b=document.createElement('button'); b.textContent=i+1; b.onclick=()=>{ audio(); setLevel(i<MAIN?i:Math.max(passed,MAIN)); sleigh(); go('idle'); }; $('lv').append(b); });
+function nextUp(){ setLevel(level+1); if(count>0) sleigh(); go('idle'); }
 $('again').onclick = () => { audio(); if(state==='turn') playPhrase(.3); };
 function hush(){ queue=[]; $('shout').classList.remove('on'); if(ac){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } }
 /* once a level is done, any tap goes straight into the next one (short pause first, so the winning tap can't skip the party) */
-const canSkip = () => state==='party' && level<LEVELS.length-1 && T-partyStart>.8;
+const canSkip = () => state==='party' && T-partyStart>.8;
 function advance(){ hush(); setLevel(level+1); start(); }
-$('swap').onclick = () => { audio(); if(state==='party'){ if(level<LEVELS.length-1) return advance(); hush(); return nextUp(); } queue=[]; go('idle'); };
+$('swap').onclick = () => { audio(); if(state==='party'){ if(level<MAIN-1) return advance(); hush(); return nextUp(); } queue=[]; go('idle'); };
 $('mute').onclick = () => { audio(); muted=!muted; if(ac) master.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.02); $('mute').classList.toggle('off',muted); $('mute').setAttribute('aria-label', muted?'Turn sound on':'Turn sound off'); };
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); audio();
-  const x = e.offsetX, y = e.offsetY; let best=-1, bd=LEVELS[level].r*U*1.4;
+  const x = e.offsetX, y = e.offsetY; let best=-1, bd=lvl(level).r*U*1.4;
   live().forEach((c,i)=>{ const d=Math.hypot(x-X(c.x),y-Y(c.y)); if(d<bd){bd=d;best=i;} });
   if(gate) return; if(canSkip()) return advance(); if(best>=0) tap(best); else if(state==='party') burst(x,y,12);
 });
@@ -370,7 +378,7 @@ function wire(pm){
   const L=[[-4,TOP+U*.005,W+4,TOP+U*.005]];
   L.forEach(([x0,y0,x1,y1],s)=>{ const cx=(x0+x1)/2, cy=y0+U*.085, pt=t=>[(1-t)*(1-t)*x0+2*t*(1-t)*cx+t*t*x1,(1-t)*(1-t)*y0+2*t*(1-t)*cy+t*t*y1];
     g.strokeStyle='#2b1026'; g.lineWidth=U*.007; g.beginPath(); g.moveTo(x0,y0); g.quadraticCurveTo(cx,cy,x1,y1); g.stroke();
-    for(let n=0;n<GOAL;n++){ const [x,y]=pt((n+.5)/GOAL), on=pm>.3 || n<pos, col=CATS[n].glow, r=U*.021;
+    for(let n=0;n<GOAL;n++){ const [x,y]=pt((n+.5)/GOAL), on=pm>.3 || n<pos, col=CATS[n%15].glow, r=U*Math.min(.021,.17/GOAL);
       if(on){ g.globalAlpha=.55; const q=g.createRadialGradient(x,y+r*1.6,0,x,y+r*1.6,r*4); q.addColorStop(0,col); q.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=q; g.fillRect(x-r*4,y-r*3,r*8,r*9); g.globalAlpha=1; }
       g.fillStyle='#2b1026'; g.fillRect(x-r*.45,y-r*.2,r*.9,r*.8); g.fillStyle=on?col:'#8d5a7c'; g.beginPath(); g.moveTo(x-r*.55,y+r*.5); g.bezierCurveTo(x-r*1.5,y+r*1.7,x-r*.5,y+r*2.8,x,y+r*3); g.bezierCurveTo(x+r*.5,y+r*2.8,x+r*1.5,y+r*1.7,x+r*.55,y+r*.5); g.fill(); } });
 }
