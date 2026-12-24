@@ -515,7 +515,7 @@
         <div class="info">
           <div class="title-row"><span class="gname">THE ROB ROB CHRISTMAS CAT ORCHESTRA</span><span class="num" style="white-space:nowrap">№ 06</span></div>
           <div class="chips"><span class="chip">Memory</span><span class="chip">5 Levels</span><span class="chip">Portrait</span></div>
-          <div class="blurb">Copy the singing cat baubles, 8 in a row for a full Christmas party. Starts with 3 cats, ends with 15.</div>
+          <div class="blurb">Copy the singing cat baubles to set off a full Christmas party. Starts with 3 cats, ends with 15.</div>
           <div class="meta"><span class="plays">▶ <b class="count">0</b> <span class="plabel">plays</span></span><span class="pubdate">Published Dec 24, 2026</span></div>
           <div class="cta"><span class="play">▶ PLAY</span><span class="arrow">➜</span></div>
         </div>
@@ -807,17 +807,14 @@ function drawADV(g){
   g.fillStyle='#38bdf8'; g.fillRect(W*0.4, H-13, W*0.2, 5);
 }
 
-/* ---------- ROB ROB CHRISTMAS CAT ORCHESTRA : Robot Pens style tree with googly-eyed cat baubles ---------- */
+/* ---------- ROB ROB CHRISTMAS CAT ORCHESTRA : tree with cat baubles ---------- */
 function drawCC(g){
-  const ink=(f,w)=>{ if(f){ g.fillStyle=f; g.fill(); } g.strokeStyle='#141214'; g.lineWidth=w||2; g.lineJoin=g.lineCap='round'; g.stroke(); };
-  g.fillStyle='#fcfbf7'; g.fillRect(0,0,200,125); g.beginPath(); g.rect(-4,106,208,24); ink('#ffd21f');
-  [['#148a4f',58,117,76],['#21ad62',34,88,58],['#2bbd6c',12,58,38]].forEach(([c,t,b,w])=>{ g.beginPath(); g.moveTo(100,t); g.lineTo(100+w,b); for(let i=1;i<8;i++) g.lineTo(100+w-w*2*i/8,b+(i%2?6:0)); g.lineTo(100-w,b); g.closePath(); ink(c); });
-  g.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5,q=i%2?5:10; g.lineTo(100+Math.cos(a)*q,12+Math.sin(a)*q); } g.closePath(); ink('#ffd21f',1.8);
-  [[100,42,'#f7861f'],[76,72,'#ffffff'],[124,72,'#34303b'],[50,103,'#dc2743'],[100,103,'#a05bd6'],[150,103,'#2f8fe3']].forEach(([x,y,c],i)=>{
-    [-1,1].forEach(s=>{ g.beginPath(); g.moveTo(x+s*2,y-9); g.lineTo(x+s*10,y-19); g.lineTo(x+s*13,y-3); g.closePath(); ink(c); });
-    g.beginPath(); g.arc(x,y,14,0,7); ink(c,2.2);
-    [[-5,i%2?4:5],[5,i%2?5.2:4]].forEach(([dx,r])=>{ g.beginPath(); g.arc(x+dx,y-4,r,0,7); ink('#fff',1.4); g.fillStyle='#141214'; g.beginPath(); g.arc(x+dx+1,y-3.5,1.2,0,7); g.fill(); });
-    for(let k=0;k<4;k++){ g.beginPath(); g.rect(x-7+k*3.6,y+4,3.4,4.5); ink('#fff',1.1); } });
+  g.fillStyle='#5e2449'; g.fillRect(0,0,200,125); g.fillStyle='#8c4a35'; g.fillRect(0,108,200,17);
+  [[62,114,72],[38,84,54],[16,54,34]].forEach(([t,b,w],i)=>{ g.fillStyle=['#1a7a5e','#17705a','#136353'][i]; g.beginPath(); g.moveTo(100,t-6); g.lineTo(100+w,b); g.lineTo(100-w,b); g.fill(); });
+  g.fillStyle='#ffcf5c'; g.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5,q=i%2?4:9; g.lineTo(100+Math.cos(a)*q,12+Math.sin(a)*q); } g.fill();
+  [[86,44,'#d58cf0'],[114,44,'#e8425a'],[66,72,'#7d9cc8'],[100,72,'#fff1dc'],[134,72,'#d9b585'],[50,101,'#f08a2c'],[100,101,'#2b2438'],[150,101,'#eef2ff']].forEach(([x,y,c])=>{
+    g.fillStyle=c; g.beginPath(); g.arc(x,y,10,0,7); g.fill(); [-1,1].forEach(s=>{ g.beginPath(); g.moveTo(x+s*2,y-9); g.lineTo(x+s*9,y-15); g.lineTo(x+s*10,y-3); g.fill(); });
+    const d=c==='#2b2438'?'#ffcf5c':'#1d0f1a'; pxr(g,x-5,y-3,3,4,d); pxr(g,x+3,y-3,3,4,d); pxr(g,x-1,y+3,3,2,'#ff7f95'); });
 }
 
 (function(){
