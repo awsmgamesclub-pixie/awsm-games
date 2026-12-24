@@ -19,12 +19,12 @@
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   #hud{position:absolute;left:14px;right:14px;top:0;padding-top:var(--top);text-align:center;pointer-events:none}
   #hud h1{margin-top:calc(var(--u)*.145);font-weight:900;font-size:calc(var(--u)*.096);line-height:.95;text-wrap:balance}
-  #hud h1.name{font-size:calc(var(--u)*.082);line-height:1}
+  #hud h1.name{font-size:calc(var(--u)*.078);line-height:1}
   #hud p{font-weight:600;font-size:max(14px,calc(var(--u)*.04));line-height:1.25;margin:.4em auto 0;max-width:23em;color:#ffdcb8;text-wrap:balance}
   #btns{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom)*.6);display:flex;gap:8px;justify-content:center;align-items:center}
   button{font:600 max(13px,calc(var(--u)*.036))/1 Grandstander,"Trebuchet MS",sans-serif;color:#471a38;background:#ffcf5c;border:0;border-radius:99px;
     min-height:44px;padding:4px 16px 0;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-  #go{font-weight:900;font-size:max(22px,calc(var(--u)*.066));min-height:54px;padding:6px 26px 0;animation:nudge 1.6s ease-in-out infinite}
+  #go{position:absolute;left:50%;top:50%;translate:-50% -50%;font-weight:900;font-size:calc(var(--u)*.088);min-height:calc(var(--u)*.23);padding:.15em .85em 0;box-shadow:0 0 0 calc(var(--u)*.016) #471a38,0 0 calc(var(--u)*.2) #ffcf5c;animation:nudge 1.6s ease-in-out infinite}
   @keyframes nudge{50%{transform:scale(1.06)}}
   @media (prefers-reduced-motion:reduce){#go{animation:none}}
   #mute{position:absolute;left:4px;bottom:0;width:46px;height:46px;padding:0;display:grid;place-items:center}
@@ -46,7 +46,8 @@
 <div id="wrap">
   <canvas id="c" aria-label="A Christmas tree with eight singing cat baubles. Keys 1 to 8 tap the cats."></canvas>
   <div id="hud" aria-live="polite"><h1 id="ttl"></h1><p id="msg"></p></div>
-  <div id="btns"><button id="mute" class="alt" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5q2 2.5 0 5M18.5 7q4 5 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="go">Meow, I’m ready!</button><button id="again" hidden>Hear it again</button><button id="swap" class="alt" hidden>Other cats</button></div>
+  <div id="btns"><button id="mute" class="alt" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5q2 2.5 0 5M18.5 7q4 5 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="again" hidden>Hear it again</button><button id="swap" class="alt" hidden>Other cats</button></div>
+  <button id="go">Meow, I’m ready!</button>
   <div id="wip">WIP</div>
   <div id="shout" aria-hidden="true">8 in a row!<br>Party time</div>
 </div>
@@ -160,18 +161,18 @@ function twinkle(){ if(!ac) return; [84,88,91,96].forEach((m,i)=>tone('sine',hz(
 function kick(when){ const t=ac.currentTime+Math.max(0,when), o=tone('sine',150,t,.6,.004,.24); o.frequency.exponentialRampToValueAtTime(46,t+.12); tone('triangle',95,t,.18,.003,.1); }
 
 /* ============ GAME ============ */
-let T=0, state='idle', song=0, round=0, pos=0, queue=[], stateAt=0, partyAt=0, beat=.4, partyMix=0, dim=0, partyStart=0;
+let T=0, gate=true, state='idle', song=0, round=0, pos=0, queue=[], stateAt=0, partyAt=0, beat=.4, partyMix=0, dim=0, partyStart=0;
 const parts=[], rockets=[], flakes=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,1.4)}));
 const at = (dt,fn,look) => queue.push({t:T+dt, fn, look:!!look});
 const need = () => ROUNDS[round];
 
 function setHud(t,m){ $('ttl').textContent=t; $('ttl').className=state==='idle'?'name':''; $('msg').textContent=m; }
-function go(s){
-  state=s; stateAt=T;
-  $('again').hidden = s!=='turn'; $('swap').hidden = s==='idle'; $('go').hidden = s!=='idle';
+function go(s, pick){
+  state=s; gate = s==='idle' && !pick; /* gate: start screen with the big button. pick: browsing for another cat */ stateAt=T;
+  $('again').hidden = s!=='turn'; $('swap').hidden = s==='idle'; $('go').hidden = !gate;
   $('swap').textContent = s==='party' ? 'Stop the party' : 'Other cats';
   if(s==='idle'){ pos=0; const n=CATS.filter(c=>c.hat).length;
-    setHud('The Rob Rob Christmas Cat Orchestra', n===8 ? 'All 8 sung! Fancy an encore?' : n ? `${n} of 8 carols sung. Ready for another?` : 'Copy the cats. 8 in a row starts the party!'); }
+    setHud('The Rob Rob Christmas Cat Orchestra', pick ? 'Tap a cat to pick its carol' : n===8 ? 'All 8 sung! Fancy an encore?' : n ? `${n} of 8 carols sung. Ready for another?` : 'Copy the cats. 8 in a row starts the party!'); }
 }
 function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-R*U,c.glow,1); }
 function start(i){ queue=[]; song=i; round=0; sleigh(); sleigh(.12); sleigh(.24); CATS[i].bump=1; CATS[i].sv+=5; playPhrase(.8); }
@@ -234,7 +235,7 @@ function party(){
 $('go').onclick = () => { audio(); if(state!=='idle') return; const left=CATS.flatMap((c,i)=>c.hat?[]:[i]);
   start(left.length===8 ? 2 : left.length ? left[Math.random()*left.length|0] : Math.random()*8|0); };
 $('again').onclick = () => { audio(); if(state==='turn') playPhrase(.3); };
-$('swap').onclick = () => { queue=[]; $('shout').classList.remove('on'); if(ac&&state==='party'){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } go('idle'); };
+$('swap').onclick = () => { const pick=state!=='party'; queue=[]; $('shout').classList.remove('on'); if(ac&&state==='party'){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } go('idle',pick); };
 $('mute').onclick = () => { audio(); muted=!muted; if(ac) master.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.02); $('mute').classList.toggle('off',muted); $('mute').setAttribute('aria-label', muted?'Turn sound on':'Turn sound off'); };
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); audio();
@@ -366,7 +367,7 @@ function frame(dt){
   star(sx,sy,sr,pm*Math.sin(T*1.5)*.3); g.fillStyle='#ffcf5c'; g.strokeStyle='#fff1dc'; g.lineWidth=U*.007; g.lineJoin='round'; g.fill(); g.stroke();
   const order=CATS.map((c,i)=>i).sort((a,b)=>CATS[a].bump-CATS[b].bump);
   /* while the cats show the pattern, the room dims and only the singing cat stays lit */
-  dim += ((state==='listen'?1:0)-dim)*Math.min(1,dt*7); const lit=i=>dim>.01 && CATS[i].sing>.04;
+  dim += ((state==='listen'?1:gate?.85:0)-dim)*Math.min(1,dt*7); const lit=i=>dim>.01 && CATS[i].sing>.04;
   order.forEach(i=>{ if(!lit(i)) drawBauble(CATS[i],i,pm); });
   if(dim>.01){ g.fillStyle=`rgba(24,6,36,${.5*dim})`; g.fillRect(0,0,W,H); order.forEach(i=>{ if(lit(i)) drawBauble(CATS[i],i,pm); }); }
   g.restore();
