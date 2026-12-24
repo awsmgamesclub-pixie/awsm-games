@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#471a38">
-<title>The Rob Rob Christmas Cat Orchestra (WIP)</title>
+<title>The Rob Rob Christmas Cat Orchestra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;900&display=swap" rel="stylesheet">
@@ -36,7 +35,6 @@
   button:active{transform:scale(.95)}
   button:focus-visible{outline:3px solid #fff}
   [hidden]{display:none!important}
-  #wip{position:absolute;right:calc(50% - var(--u)*.47);top:calc(var(--oy) + var(--u)*.035);background:#e0562c;color:#fff;font-weight:900;font-size:13px;line-height:1;padding:7px 10px 4px;border-radius:6px;pointer-events:none}
   #shout{position:absolute;left:0;right:0;top:42%;text-align:center;font-weight:900;font-size:calc(var(--u)*.165);line-height:.9;color:#fff1dc;
     -webkit-text-stroke:calc(var(--u)*.035) #471a38;paint-order:stroke fill;pointer-events:none;opacity:0;transform:scale(.5);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
   #shout.on{opacity:1;transform:none}
@@ -48,7 +46,6 @@
   <div id="hud" aria-live="polite"><h1 id="ttl"></h1><p id="msg"></p></div>
   <div id="btns"><button id="mute" class="alt" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5q2 2.5 0 5M18.5 7q4 5 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="again" hidden>Hear it again</button><button id="swap" class="alt" hidden>Other cats</button></div>
   <button id="go">Meow, I’m ready!</button>
-  <div id="wip">WIP</div>
   <div id="shout" aria-hidden="true">8 in a row!<br>Party time</div>
 </div>
 <script>
