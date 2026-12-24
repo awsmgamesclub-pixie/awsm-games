@@ -24,9 +24,14 @@
   #btns{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom)*.6);display:flex;gap:8px;justify-content:center;align-items:center}
   button{font:600 max(13px,calc(var(--u)*.036))/1 Grandstander,"Trebuchet MS",sans-serif;color:#471a38;background:#ffcf5c;border:0;border-radius:99px;
     min-height:44px;padding:4px 16px 0;white-space:nowrap;cursor:pointer;touch-action:manipulation}
-  #go{font-weight:900;font-size:max(22px,calc(var(--u)*.066));min-height:52px;padding:6px 38px 0;animation:nudge 1.6s ease-in-out infinite}
+  #go{font-weight:900;font-size:max(22px,calc(var(--u)*.066));min-height:54px;padding:6px 26px 0;animation:nudge 1.6s ease-in-out infinite}
   @keyframes nudge{50%{transform:scale(1.06)}}
   @media (prefers-reduced-motion:reduce){#go{animation:none}}
+  #mute{position:absolute;left:4px;bottom:0;width:46px;height:46px;padding:0;display:grid;place-items:center}
+  #mute svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  #mute .w,#mute.off .x{fill:none}
+  #mute .x,#mute.off .w{display:none}
+  #mute.off .x{display:inline}
   button.alt{background:#7d3158;color:#fff1dc}
   button:active{transform:scale(.95)}
   button:focus-visible{outline:3px solid #fff}
@@ -41,7 +46,7 @@
 <div id="wrap">
   <canvas id="c" aria-label="A Christmas tree with eight singing cat baubles. Keys 1 to 8 tap the cats."></canvas>
   <div id="hud" aria-live="polite"><h1 id="ttl"></h1><p id="msg"></p></div>
-  <div id="btns"><button id="mute" class="alt">Sound on</button><button id="go">Right meow!</button><button id="again" hidden>Hear it again</button><button id="swap" class="alt" hidden>Other cats</button></div>
+  <div id="btns"><button id="mute" class="alt" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5q2 2.5 0 5M18.5 7q4 5 0 10"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="go">Meow, I’m ready!</button><button id="again" hidden>Hear it again</button><button id="swap" class="alt" hidden>Other cats</button></div>
   <div id="wip">WIP</div>
   <div id="shout" aria-hidden="true">8 in a row!<br>Party time</div>
 </div>
@@ -165,7 +170,7 @@ function go(s){
   state=s; stateAt=T;
   $('again').hidden = s!=='turn'; $('swap').hidden = s==='idle'; $('go').hidden = s!=='idle';
   $('swap').textContent = s==='party' ? 'Stop the party' : 'Other cats';
-  if(s==='idle'){ pos=0; const n=CATS.filter(c=>c.hat).length; $('go').textContent = n ? 'One meow time!' : 'Right meow!';
+  if(s==='idle'){ pos=0; const n=CATS.filter(c=>c.hat).length;
     setHud('The Rob Rob Christmas Cat Orchestra', n===8 ? 'All 8 sung! Fancy an encore?' : n ? `${n} of 8 carols sung. Ready for another?` : 'Copy the cats. 8 in a row starts the party!'); }
 }
 function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-R*U,c.glow,1); }
@@ -230,7 +235,7 @@ $('go').onclick = () => { audio(); if(state!=='idle') return; const left=CATS.fl
   start(left.length===8 ? 2 : left.length ? left[Math.random()*left.length|0] : Math.random()*8|0); };
 $('again').onclick = () => { audio(); if(state==='turn') playPhrase(.3); };
 $('swap').onclick = () => { queue=[]; $('shout').classList.remove('on'); if(ac&&state==='party'){ const m=master; m.gain.setTargetAtTime(0,ac.currentTime,.04); setTimeout(()=>m.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.03),350); } go('idle'); };
-$('mute').onclick = () => { audio(); muted=!muted; if(ac) master.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.02); $('mute').textContent = muted?'Sound off':'Sound on'; };
+$('mute').onclick = () => { audio(); muted=!muted; if(ac) master.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.02); $('mute').classList.toggle('off',muted); $('mute').setAttribute('aria-label', muted?'Turn sound on':'Turn sound off'); };
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); audio();
   const x = e.offsetX, y = e.offsetY; let best=-1, bd=U*.128;
