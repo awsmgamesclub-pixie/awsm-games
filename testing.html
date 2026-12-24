@@ -45,6 +45,18 @@
   </header>
 
   <main>
+    <a class="cab" href="./carol-of-the-cats.html">
+      <div class="screen">
+        <canvas id="cv-cc" width="200" height="125"></canvas>
+        <span class="ribbon">WIP</span>
+      </div>
+      <div class="info">
+        <div class="gname">CAROL OF THE CATS</div>
+        <div class="blurb">Christmas memory melody — tap a cat bauble, sing its carol back. 8 in a row sets off the party.</div>
+        <span class="play">▶ TEST PLAY</span>
+      </div>
+    </a>
+
     <a class="cab" href="./the-salmon-run.html">
       <div class="screen">
         <canvas id="cv-sr" width="200" height="125"></canvas>
@@ -174,8 +186,19 @@ function drawWW(g){
   g.fillText('WOOF!',12,78); g.fillText('WOOF!',158,70);
 }
 
+/* ---------- CAROL OF THE CATS : tree with cat baubles ---------- */
+function drawCC(g){
+  g.fillStyle='#5e2449'; g.fillRect(0,0,200,125); g.fillStyle='#8c4a35'; g.fillRect(0,108,200,17);
+  [[62,114,72],[38,84,54],[16,54,34]].forEach(([t,b,w],i)=>{ g.fillStyle=['#1a7a5e','#17705a','#136353'][i]; g.beginPath(); g.moveTo(100,t-6); g.lineTo(100+w,b); g.lineTo(100-w,b); g.fill(); });
+  g.fillStyle='#ffcf5c'; g.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5,q=i%2?4:9; g.lineTo(100+Math.cos(a)*q,12+Math.sin(a)*q); } g.fill();
+  [[86,44,'#d58cf0'],[114,44,'#e8425a'],[66,72,'#7d9cc8'],[100,72,'#fff1dc'],[134,72,'#d9b585'],[50,101,'#f08a2c'],[100,101,'#2b2438'],[150,101,'#eef2ff']].forEach(([x,y,c])=>{
+    g.fillStyle=c; g.beginPath(); g.arc(x,y,10,0,7); g.fill(); [-1,1].forEach(s=>{ g.beginPath(); g.moveTo(x+s*2,y-9); g.lineTo(x+s*9,y-15); g.lineTo(x+s*10,y-3); g.fill(); });
+    const d=c==='#2b2438'?'#ffcf5c':'#1d0f1a'; pxr(g,x-5,y-3,3,4,d); pxr(g,x+3,y-3,3,4,d); pxr(g,x-1,y+3,3,2,'#ff7f95'); });
+}
+
 (function(){
   function paint(id,fn){ const c=document.getElementById(id); if(!c) return; const g=c.getContext('2d'); g.imageSmoothingEnabled=false; fn(g); }
+  paint('cv-cc', drawCC);
   paint('cv-sr', drawSR);
   paint('cv-ww', drawWW);
 })();
