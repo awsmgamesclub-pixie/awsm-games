@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#471a38">
-<title>Carol of the Cats (WIP)</title>
+<title>Rob’s Carol of the Cats (WIP)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;900&display=swap" rel="stylesheet">
@@ -165,8 +165,7 @@ function go(s){
   $('again').hidden = s!=='turn'; $('swap').hidden = s==='idle'; $('go').hidden = s!=='idle';
   $('swap').textContent = s==='party' ? 'Stop the party' : 'Other cats';
   if(s==='idle'){ pos=0; const n=CATS.filter(c=>c.hat).length; $('go').textContent = n ? 'One meow time!' : 'Right meow!';
-    setHud('Carol of the Cats', n===8 ? 'All 8 carols sung. The whole choir has hats! Fancy an encore?' :
-      'Follow the cats, one more note each time. 8 in a row starts the party!' + (n?` ${n} of 8 carols sung.`:'')); }
+    setHud('Rob’s Carol of the Cats', n===8 ? 'All 8 sung! Fancy an encore?' : n ? `${n} of 8 carols sung. Ready for another?` : 'Copy the cats. 8 in a row starts the party!'); }
 }
 function sing(i, vol=1){ const c=CATS[i]; c.sing=1; c.bump=1; c.sv+=(i%2?1:-1)*3.2; for(let k=0;k<(calm?1:3);k++) spark(X(c.x),Y(c.y)-R*U,c.glow,1); }
 function start(i){ queue=[]; song=i; round=0; sleigh(); sleigh(.12); sleigh(.24); CATS[i].bump=1; CATS[i].sv+=5; playPhrase(.8); }
